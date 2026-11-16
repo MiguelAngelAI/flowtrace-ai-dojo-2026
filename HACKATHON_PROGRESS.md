@@ -1,0 +1,197 @@
+# Hackathon Progress and Baseline Record
+
+**T00.6 context, 2026-11-16:** this file preserves the original project history/disclosures. Statements below about earlier main SHAs, original worktrees, local audit artifacts and the historical personal-path blocker describe the original repository at those dates. This candidate is a separately authorized documentation snapshot with no inherited commits; no existing branch or commit was changed. See [PUBLIC_BASELINE.md](PUBLIC_BASELINE.md). T01 remains pre-event and private; the actual competitive baseline is still NOT CAPTURED. T00.6 adds no application implementation.
+
+Project: FlowTrace AI (temporary name). Timezone: America/Costa_Rica (UTC−06:00).
+
+## Current status
+
+**This `main` branch contains the T00 planning baseline, protective `.gitignore`, and documentation of this separation only.** T01 was implemented before the event on 2026-11-16 and is preserved in local backup branches; it is absent from this branch and its ancestry. This separation does not erase prior work or change its eligibility. T02–T13 remain planned and unstarted. No publication, deployment or submission was performed. See the separation record below for the exact local state.
+
+The initial 2026-11-15 inspection found an empty working directory at the original project root, with zero entries and no Git repository in this directory or its ancestors. No existing repository files required preservation. This is a historical observation; future sessions must inspect current state again. T00 did not initialize Git, install dependencies, push, or deploy.
+
+## Pre-event work
+
+| Local date | Task | State | Actual work | Engineering credit |
+|---|---|---|---|---|
+| 2026-11-15–16 | T00 — product and technical blueprint | Planning documents completed; local document audit passed | Read user brief, inspected empty workspace, consulted primary technical/product sources, wrote and reviewed nine planning documents | None: pre-event planning, not application implementation |
+| 2026-11-16 | T01 — first deterministic slice and subsequent pending correction | completed in the historical T01 record; correction preserved without revalidation here | Existing code, tests, locks and pending changes preserved locally; absent from main | Pre-event implementation; exclude from event implementation credit |
+
+T00 deliverables:
+
+- `docs/PRD.md`
+- `docs/ARCHITECTURE.md`
+- `docs/INVESTIGATION_ENGINE.md`
+- `docs/MVP_SCOPE.md`
+- `docs/ROADMAP.md`
+- `docs/DEMO_SCENARIOS.md`
+- `docs/PRODUCT_POSITIONING.md`
+- `AGENTS.md`
+- `HACKATHON_PROGRESS.md`
+
+At the T00 planning baseline, external research informed proposed choices, not compatibility verification, and no package versions had been installed/tested. Later pre-event T01 installation and verification records are preserved separately. No market demand, revenue, organizer approval, Marketplace acceptance or buyer interest has been validated.
+
+## Event boundary and eligibility
+
+Per the user's brief: start **2026-11-20 09:00 −06:00**, deadline **2026-11-22 23:59 −06:00**; only progress during the event is evaluated. Projects may pre-exist. Treat these detailed eligibility rules as user-provided until confirmed with the organizer. The public [Dojo page](https://www.trydojo.io/) advertises the event dates but is not a substitute for the full submission rules.
+
+UTC boundary: start 2026-11-20 15:00Z, deadline 2026-11-23 05:59Z. Event-start baseline has **not** been captured. Do not label the T00 document inventory as the event-start Git baseline.
+
+## Initial baseline recording procedure — NOT YET EXECUTED
+
+Perform immediately before the first event code change; if earlier implementation is authorized, record that separately and capture a new boundary snapshot at event start.
+
+1. Record actual local timestamp and UTC equivalent, event rule reference and host/runtime versions. If starting late, use the actual time; never backdate.
+2. Inspect workspace, parent instructions and Git state. Preserve dirty/untracked files. If Git is still absent, initialize only this workspace as part of the authorized implementation task and review `.gitignore` before staging anything. Exclude secrets, local DBs and real evidence.
+3. Record current commit, branch, clean/dirty state, tracked diff, untracked inventory and relevant file SHA-256 hashes. If there is no commit, explicitly record `no commit` and use a complete reviewed file manifest. Do not record fictitious commit IDs.
+4. Preserve pre-event documentation and any pre-event code as the baseline. A local baseline commit/tag is useful when within the authorized engineering task; inspect/stage only reviewed files. No remote push is implied. Never use broad staging that might include secrets.
+5. Record which commands actually work at baseline, test outputs if any, screenshots if an application already exists, and limitations. For this planning-only state, “no executable application; application tests not applicable” is correct.
+6. Save a sanitized baseline artifact under future ignored `artifacts/hackathon/baseline/`; put its inventory/digests and reference in this file or a reviewed tracked evidence record. Do not publish a private artifact path as a reviewer-accessible link. Assemble a sanitized copy in the submission package later.
+7. At event end, compare baseline and final tracked changes, include new/untracked artifacts intended for delivery, and identify pre-event versus event contributions. Filesystem modification times alone are not reliable proof of eligibility.
+
+Suggested read-only capture commands once Git exists: `git status --short`, `git rev-parse HEAD`, `git diff --stat`, `git diff --name-status`, and `git ls-files --others --exclude-standard`. On Windows use `Get-FileHash -Algorithm SHA256` for the reviewed file inventory. These are suggested procedures, **not commands claimed to have run for an event baseline**.
+
+## Event task ledger
+
+| Task | Priority | Status | Evidence |
+|---|---|---|---|
+| T01 first deterministic slice + baseline | P0 | historical pre-event completion reported; absent from main | Original record and pending correction preserved privately; not revalidated by T00.5; event-branch gate remains required |
+| T02 persisted bounded imports | P0 | planned | None |
+| T03 correlation and graph | P0 | planned | None |
+| T04 REST/MCP parity | P0 | planned | None |
+| T05 visual workspace | P0 | planned | None |
+| T06 executed synthetic demo | P0 | planned | None |
+| T07 release gates | P0 | planned | None |
+| T08 rehearsal | P0 | planned | None |
+| T09 packaging | P0 | planned | None |
+| T10 FastAPI AST discovery | P1 | planned; unscheduled unless ahead | None |
+| T11 explanation levels/report | P1 | planned; candidate for one optional slot | None |
+| T12 request builder/export | P1 | planned; alternative optional slot | None |
+| T13 expected/actual graph | P1 | planned; alternative optional slot | None |
+
+No P1 task is committed for delivery. Integrated HTTP execution, Postman export, hotel XML and production deployment are not scheduled.
+
+## Dated milestone template
+
+Copy this template for actual work. Do not fill evidence fields with expected outcomes.
+
+```text
+Milestone ID / task ID:
+Phase: pre-event | event | post-event
+Started at (America/Costa_Rica, with offset):
+Finished at (America/Costa_Rica, with offset), or still in progress:
+Status: planned | in_progress | blocked | completed | cut
+Objective and acceptance gates:
+Baseline/revision before work:
+Changed files and reason:
+Final revision or reviewed file digest manifest:
+Commands/checks actually run:
+Results: PASS | FAIL | NOT RUN, exit codes and counts where measured:
+Observed behavior / screenshots / run artifact references:
+Evidence and verification scope:
+Limitations, failures, unresolved assumptions:
+Scope decisions and reason for cuts:
+Pre-event dependencies reused:
+Next task and any user authorization needed:
+```
+
+## T00 documentation audit
+
+Audit date: 2026-11-16, using the current client date in America/Costa_Rica. Planning began with the 2026-11-15 client date; the session crossed the date boundary.
+
+Executed a local PowerShell document audit using `Get-ChildItem`, `Test-Path`, Markdown link/fence matching, and `ConvertFrom-Json` on JSON examples. Result: exit code 0; all nine requested files exist; nine files total; zero non-Markdown files; zero broken local links, unbalanced fences or invalid JSON examples. Reviewed scope/API/engine/task consistency; corrected baseline comparison to P1 and clarified that P0 verification evidence comes from executed harness reports, not uploaded claims or an execution endpoint.
+
+Application tests, SDK compatibility checks, benchmarks and demo executions: **NOT RUN during T00 — no implementation existed in that inspected state**. No engineering acceptance gate is marked complete. Document checks are rerun after final edits before delivery.
+
+## Submission record — NOT SUBMITTED
+
+Organizer rules URL/reference: pending confirmation.
+
+Required delivery format: pending confirmation.
+
+User authorization for external submission/publication: not provided in T00.
+
+Final revision and sanitized package digest: not available.
+
+Submitted at / receipt / public URL: not available. Record only after observing an actual authorized submission.
+
+## T00-R1 — Independent blueprint review
+
+Date: 2026-11-16 (America/Costa_Rica; client date). Phase: pre-event. Status: completed (review only).
+
+Objective: compare the reported T00 outcome with the nine workspace documents and identify delivery risks before authorizing engineering.
+
+Observed baseline: nine Markdown files; no application files in the inspected workspace; `git status --short` returned exit 128 because this directory is not a Git repository. No revision exists for this review. No Git initialization or dependency installation was performed.
+
+Checks executed: PowerShell recursive Markdown inventory, local Markdown link resolution with `Test-Path`, code-fence balance, JSON fenced-example parsing with `ConvertFrom-Json`, and roadmap task-heading count. Audit exit code 0: 9 Markdown files, 6 local links checked, 2 JSON examples parsed, 13 task headings, 0 structural errors. Read the planning documents and repository instructions for semantic review. Application tests, SDK compatibility, performance and demo execution: NOT RUN — no implementation exists. External organizer rules and current dependency documentation were not revalidated in this review.
+
+Findings pending design decisions:
+
+- Delivery risk: the 27 required hours include dual OpenAPI dialect handling, persistence/security, correlation/workflows, two graph projections, REST/MCP and browser tests. T03 allocates 3h and T05 4h. These remain estimates without implementation evidence; existing P1 cuts do not reduce this mandatory workload.
+- Contract selection: the engine requires operator-selected applicable contracts and conflict handling, but REST v1 and the import manifest do not explicitly define how a selection is submitted or changed and how that change creates a reproducible revision. Define this before T02/T03; this is a specification gap, not an observed implementation defect.
+- Performance gate: the documents require import plus analysis of 5,000 events within 10 seconds while an analysis graph is limited to 200 events. Specify transaction distribution and whether the timer includes one selected transaction or all transaction analyses before claiming this gate passes. These bounds can coexist, but the benchmark workload is currently underspecified.
+
+Changed file: HACKATHON_PROGRESS.md only, to preserve the review record. Product scope and acceptance gates were not changed. Next step: resolve the documented planning gaps within an explicitly selected task; T01 remains planned and has not been started. Review completion is not engineering acceptance or authorization to publish.
+
+
+## T00-T01-SEPARATION — documentation-only main and local T01 backup
+
+Phase: pre-event. Status: completed (local preparation and verification only).
+Started/captured at: 2026-11-16T01:47:10.156515-06:00 (America/Costa_Rica, UTC-06:00).
+Objective: prepare a T00-only main while preserving every existing T01 commit and pending file, without publication or destructive changes.
+
+### Observed baseline and preservation
+
+- Original branch: `main`; HEAD: `2c9ae0f4bd05e54c2b42319c95cfa19dea4eb7c6`.
+- Six modified tracked files, six untracked files, no staged changes and no configured remotes.
+- Baseline T00 commit: `e69fa9990fa5c4f7832775570d2e4e4bdf6d5134`, originally committed at 2026-11-16T01:18:13-06:00. Its ten files are the nine planning documents plus protective `.gitignore`.
+- Original T01 implementation: `32db00a635e3deaee6162cbad020ce62f0a0cafd`, 2026-11-16T01:30:03-06:00. Original verification record: `2c9ae0f4bd05e54c2b42319c95cfa19dea4eb7c6`, 2026-11-16T01:30:17-06:00. These commits and dates remain unchanged.
+- Local backup branch: `codex/backup-t01-pre-event-20261116`, snapshot `4d153836b1d6037c7d24a5bcc2f2d0877c02dec7`. This new preservation commit includes the twelve pending files and a snapshot-only progress entry, with the original T01 HEAD as parent. It does not claim new engineering or a new test pass.
+- Original working branch renamed to `codex/t01-working-pre-event`. Its files, pending changes, index and HEAD were preserved. Renaming keeps the old branch history intact; no reset, rebase, amend or force update was used.
+- Byte copies and SHA-256 manifest preserve all 41 tracked/untracked files plus five ignored run records. A local Git bundle preserves the backup commit and its full ancestry. Local backup directory: `.git/local-backups/t01-20261116-014710/` relative to the original workspace. These local artifacts are not public reviewer links.
+- `main` was created from the original T00 baseline in the separate worktree `artifacts/t00-main/` within the original workspace. It adds only this updated progress record and a planning README.
+
+### Attribution and limitations
+
+T01 remains pre-event implementation, including its pending corrections captured today. If any of it is reused later, disclose that reuse; moving work between branches does not turn it into event-period work. The November 20 09:00 Costa Rica event-start baseline still needs to be captured at the actual event boundary. Detailed organizer rules remain unconfirmed; this Git operation makes no eligibility determination.
+
+The original T01 record reports 66 passing tests; the pending cross-check reports 74. Those are preserved historical claims, not results rerun by this task. Application tests: **NOT RUN — this task changes only Git organization and documentation**. No application behavior was implemented or repaired. Environments and caches remain in place and are not part of the portable bundle. The backup is local to this device, not an off-device disaster-recovery copy.
+
+No remote is configured, and no push, deployment, publication or submission occurred. A local branch name is not a remote privacy boundary: any later authorized publication must include only the reviewed `main` branch, never all branches or a mirror of this repository. Publication requires the user's explicit confirmation and destination.
+
+Changed files: `README.md` (new planning entry point) and `HACKATHON_PROGRESS.md` on main; existing pending T01 files plus the preservation record in the local snapshot commit. Main's final commit is the commit containing this record; its identifier is captured in the local audit artifact and final task report.
+
+Next step: user review of the prepared main and, only if requested, approval of a specific publication destination. No T02 work was started.
+
+### Executed separation checks
+
+Checked at: 2026-11-16T01:50:33.142912-06:00, America/Costa_Rica. Environment: Windows; Git 2.51.0.windows.2; Python 3.12.6.
+
+- `git status --porcelain=v1`, `git log --format=fuller`, `git ls-tree`, `git worktree list`, and `git remote -v`: inspected actual state before changes. No remotes were configured.
+- `git bundle verify` and `git bundle unbundle` with an isolated object directory: exit 0. Restored all four commits in the snapshot ancestry and compared all saved source blobs with the captured files. This used the existing repository, not a newly initialized repository.
+- `py -3.12 .git/local-backups/t01-20261116-014710/verify_separation.py` from the original workspace: exit 0, PASS. All 41 original files and five run artifacts retain their SHA-256 hashes; the original index and pending Git status are unchanged.
+- Documentation audit: PASS; 11 main files (10 Markdown and `.gitignore`), 15 valid local links, two valid JSON examples, 13 roadmap task headings and balanced code fences.
+- `git diff --check` and `git diff --cached --check`: exit 0. Every commit inspected in main's reachable history contains documentation and `.gitignore` only; no T01 commit is reachable. The verification script also reruns this assertion after committing the final documents.
+- Initial audit attempt: exit 1 because one audit read used Windows cp1252 for a UTF-8 document. Corrected the audit to specify UTF-8; the rerun passed. No source content needed correction for that error.
+- Application tests, release suite, demo, push, deployment and submission: NOT RUN; outside this documentation and Git organization task.
+
+Local machine-readable results and final revisions: `.git/local-backups/t01-20261116-014710/audit.json` and `final-state.json`, relative to the original workspace. These are local records, not public evidence links.
+
+
+## T00.5 — Pre-hackathon release readiness
+
+Date: 2026-11-16 (America/Costa_Rica, client date). Phase: pre-event. Status: documentation preparation completed and pre-commit audit passed with the known historical publication blocker; no engineering task completed by this work. Final ref/preservation checks are recorded after the local commit.
+
+Original main: `c84c3b0f66718d55b388e263130108ed4d3f0d1c`. Preparation branch: `codex/t00-5-release-readiness`, created from that commit in the existing T00 worktree. Only documentation and protective ignore rules are changed. After successful validation, main advances by a normal fast-forward; no existing commit is rewritten. The final SHA is the main commit containing this record and is recorded in the local final-state artifact and task report.
+
+Preservation checks compare the original working branch/HEAD, dirty status, index digest, all 41 tracked/untracked working files, five prior run artifacts and 58 existing backup files. The original working directory remains on `codex/t01-working-pre-event`; the backup reference remains `4d153836b1d6037c7d24a5bcc2f2d0877c02dec7`. No implementation was copied, merged, cherry-picked, changed or published. Historical T01 test reports remain historical; application tests were not rerun for this documentation audit.
+
+Prepared artifacts: concise README; expanded `.gitignore`; runbook, task queue, baseline procedure, submission requirements, publication procedure and release audit; five reusable T01–T05 prompts. Updated stale branch-scoped status wording, documented the T01 prerequisite before T02, and clarified existing contract-selection and performance-test semantics. These are specifications, not features.
+
+Publication finding: a personal absolute path was removed from the current progress file, but remains in two reachable historical versions. No history rewrite was performed. Normal main publication is blocked pending explicit review/acceptance of that historical disclosure or a separately approved independent sanitized snapshot. No credential values are included in the audit report. No license was added.
+
+GitHub CLI was not found; connected GitHub identity and a saved Git Credential Manager account were verified, but Git push authorization remains untested. No remote exists, no repository was created and no push/deploy/submission occurred. Full organizer requirements remain unresolved. See [release audit](docs/T00_5_RELEASE_AUDIT.md), [publication readiness](docs/PUBLICATION_READINESS.md) and [submission requirements](docs/SUBMISSION_REQUIREMENTS.md).
+
+The actual November 20 competitive baseline remains NOT CAPTURED. The first event action is that capture, followed by T01 on a separately authorized event branch from reviewed main; T02 is gated on that branch's accepted T01. No prepared prompt was executed.
+
+Executed document/integrity audit at 2026-11-16T02:12:03-06:00: exit 0, 22 files, 99 local links, two JSON examples, 13 roadmap/queue tasks, five prompts and 40 ignore probes. All original file/index/status/backup comparisons passed. Current-tree scan has no findings; two historical personal-path versions remain. An initial audit required explicit provenance wording in three prompts; clarified and rerun successfully. Actual application tests: NOT RUN. The same audit is rerun after final edits and main's local fast-forward.
