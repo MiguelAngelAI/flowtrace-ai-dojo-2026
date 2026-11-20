@@ -1,5 +1,7 @@
 # T00.6 — Clean Public Baseline
 
+**Day 1 update, 2026-11-20:** the competitive baseline was captured as `LATE_CAPTURE` at 2026-11-20T17:44:20.159143-06:00. See the [actual baseline and readiness record](docs/EVENT_BASELINE_20261120.md). The November 16 preparation statements below remain historical, including the then-unpublished state; GitHub main is now verified at `8fd506fccaa617f0dd47f9db4d455c5e695f044d`. No application implementation has begun on the event branch.
+
 Prepared 2026-11-16, America/Costa_Rica. This repository is a new, independent documentation snapshot, prepared locally for publication review. **No remote repository has been created, no push has occurred, and no implementation task has begun in T00.6.**
 
 ## Provenance and scope

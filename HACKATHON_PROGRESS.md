@@ -1,5 +1,7 @@
 # Hackathon Progress and Baseline Record
 
+**Current event record, 2026-11-20:** DAY1-STARTUP is completed; competitive baseline captured as **LATE_CAPTURE** at `2026-11-20T17:44:20.159143-06:00`. Work proceeds only in `codex/event-20261120` of the independent public repository. See [the captured baseline and engineering readiness](docs/EVENT_BASELINE_20261120.md). Earlier uncaptured/unpublished/main statements below describe their dated pre-event state. Public main is verified at `8fd506fccaa617f0dd47f9db4d455c5e695f044d`; it remains unchanged. T01 is **not started on the event branch**.
+
 **T00.6 context, 2026-11-16:** this file preserves the original project history/disclosures. Statements below about earlier main SHAs, original worktrees, local audit artifacts and the historical personal-path blocker describe the original repository at those dates. This candidate is a separately authorized documentation snapshot with no inherited commits; no existing branch or commit was changed. See [PUBLIC_BASELINE.md](PUBLIC_BASELINE.md). T01 remains pre-event and private; the actual competitive baseline is still NOT CAPTURED. T00.6 adds no application implementation.
 
 Project: FlowTrace AI (temporary name). Timezone: America/Costa_Rica (UTC−06:00).
@@ -195,3 +197,20 @@ GitHub CLI was not found; connected GitHub identity and a saved Git Credential M
 The actual November 20 competitive baseline remains NOT CAPTURED. The first event action is that capture, followed by T01 on a separately authorized event branch from reviewed main; T02 is gated on that branch's accepted T01. No prepared prompt was executed.
 
 Executed document/integrity audit at 2026-11-16T02:12:03-06:00: exit 0, 22 files, 99 local links, two JSON examples, 13 roadmap/queue tasks, five prompts and 40 ignore probes. All original file/index/status/backup comparisons passed. Current-tree scan has no findings; two historical personal-path versions remain. An initial audit required explicit provenance wording in three prompts; clarified and rerun successfully. Actual application tests: NOT RUN. The same audit is rerun after final edits and main's local fast-forward.
+
+
+## DAY1-STARTUP ? competitive workspace and readiness
+
+Phase: event. Status: completed for startup only. Baseline captured at `2026-11-20T17:44:20.159143-06:00` (`LATE_CAPTURE`); startup report prepared at `2026-11-20T17:46:04.439357-06:00`. No application functionality was implemented.
+
+Starting main: `8fd506fccaa617f0dd47f9db4d455c5e695f044d`. Initial event branch: `codex/event-20261120`, worktree `artifacts/event-20261120` relative to the clean repository, initial HEAD identical to main. Both initial snapshots were clean with 23 documentation/ignore files. Actual public tree and remote main match; no remote is configured locally.
+
+Changed tracked files on the event branch: this progress record, `PUBLIC_BASELINE.md` context notice, and `docs/EVENT_BASELINE_20261120.md`. They preserve actual timing, environment, pre-event disclosure and the T01 handoff. A reviewed local documentation commit records startup; its SHA is reported separately rather than embedded self-referentially. Main and all original private work/backup references remain unchanged.
+
+Checks: Git identity/history/inventory/object isolation and integrity, remote main/tree comparison, environment version commands, and SHA-256 manifests passed. Final link/secret-pattern/scoped-diff/preservation checks are captured in the local verification artifact. Application tests, SDK smoke and demo: NOT RUN ? no implementation on this branch; private historical results do not satisfy T01 acceptance.
+
+Python 3.12.6, pip 25.1.1, Node 22.20.0, npm 10.9.3, Git 2.51.0.windows.2 and Corepack 0.34.0 are available. uv/pnpm are absent and optional. Exact dependency selection/locks/compatibility remain T01 work. W32Time is unsynchronized; GitHub HTTPS response dates corroborated the clock within a second. This late snapshot does not reconstruct 09:00.
+
+The November 16 private T01 prototype and pending corrections remain explicitly disclosed and outside the clean repository. No private code or history was imported. Detailed organizer eligibility/submission/licensing confirmation remains open. No push, deployment, merge or publication occurred during startup.
+
+Next action: obtain an explicit instruction to execute only [T01_FOUNDATION.md](docs/prompts/T01_FOUNDATION.md) in this event worktree. Recheck state, implement from the published specification, run the required real tests and SDK smoke, then make a reviewed local commit. Stop before T02. Startup completion is not T01 completion or authorization to execute it now.
