@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Icon } from "./icon";
 import type { CaseData, ImportManifest } from "../lib/transport";
 import type { FileEntry } from "../lib/generated";
 type Upload = { id: string; file: File; kind: FileEntry["kind"]; service: string; environment: string; api_version: string; redact: string };
@@ -22,7 +23,7 @@ export function Intake({ data, disabled, onImport }: { data: CaseData; disabled:
     const key=JSON.stringify([source.service,source.environment,source.api_version]);groups.set(key,[...(groups.get(key)||[]),source]);
   }
   return <details className="intake-panel" open={data.sources.length===0}>
-    <summary>Import evidence <span className="muted">JSON / JSONL / OpenAPI</span></summary>
+    <summary><span><Icon name="upload"/>Import evidence</span><span className="muted">JSON / JSONL / OpenAPI</span></summary>
     <form onSubmit={submit} className="stack">
       <p className="muted">Declare each file’s type and service binding. Contracts require a service, environment and API version. Logs use the <code>flowtrace-v1</code> mapping.</p>
       <label className="file-picker">Evidence files<input type="file" multiple accept=".json,.jsonl,application/json" disabled={disabled} onChange={event=>{
@@ -47,7 +48,7 @@ export function Intake({ data, disabled, onImport }: { data: CaseData; disabled:
         </label>)}
       </details>}
       {error&&<p role="alert" className="error">{error}</p>}
-      <div className="flex gap-3 items-center flex-wrap"><button className="primary" disabled={disabled||(!uploads.length&&!Object.values(selections).some(Boolean))}>Import into revision {data.revision}</button><span className="hint">The backend preserves earlier revisions.</span></div>
+      <div className="flex gap-3 items-center flex-wrap"><button className="primary" disabled={disabled||(!uploads.length&&!Object.values(selections).some(Boolean))}><Icon name="upload"/>Import into revision {data.revision}</button><span className="hint">The backend preserves earlier revisions.</span></div>
       <details><summary>Supported event mapping</summary><p className="muted">Each record is an event object: event_type, direction, timestamp, trace_id, span_id, parent_span_id, request_id, parent_request_id, attempt and http. Supply service/environment/version as file bindings. A captured body uses state, media_type and value; not_captured has no value. Arbitrary log formats are not automatically mapped.</p><pre>{JSON.stringify({event_type:"request",direction:"request",trace_id:"your-trace",request_id:"your-request",http:{method:"POST",path:"/your-operation",request:{body:{state:"present",media_type:"application/json",value:{}}}}},null,2)}</pre></details>
     </form>
   </details>;

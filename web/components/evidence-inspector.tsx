@@ -1,12 +1,14 @@
 "use client";
+import { Icon } from "./icon";
 import { formatExcerpt, pointerLabel, sourceRole } from "../lib/evidence-format";
 import { useEffect, useRef } from "react";
 import type { CaseData, EvidenceResult, EvidenceSelection } from "../lib/transport";
 export function EvidenceInspector({data,selection,result,error,loading,offset,onPage,onClose}:{data:CaseData;selection:EvidenceSelection;result:EvidenceResult|null;error:string;loading:boolean;offset:number;onPage:(offset:number)=>void;onClose:()=>void}) {
   const heading=useRef<HTMLHeadingElement>(null);
   useEffect(()=>{heading.current?.scrollIntoView({block:"nearest"}); heading.current?.focus({preventScroll:true});},[selection]);
+  useEffect(()=>{if(loading){heading.current?.scrollIntoView({block:"nearest"});heading.current?.focus({preventScroll:true});}},[loading]);
   return <section className="evidence-inspector" aria-label="Evidence inspector" onKeyDown={e=>{if(e.key==="Escape")onClose();}}>
-    <div className="section-heading"><div><h2 tabIndex={-1} ref={heading}>Evidence inspector</h2><p className="muted">{selection.role} · Revision {data.revision}</p></div><button onClick={onClose} aria-label="Close evidence inspector">Close</button></div>
+    <div className="section-heading"><div><h2 tabIndex={-1} ref={heading}><Icon name="inspect"/>Evidence inspector</h2><p className="muted">{selection.role} · Revision {data.revision}</p></div><button onClick={onClose} aria-label="Close evidence inspector"><Icon name="close"/>Close</button></div>
     <p className="selection-label">{selection.label}</p>
     <p className="hint mono">Case {data.id}</p>
     {loading&&<p role="status">Loading exact source references…</p>}

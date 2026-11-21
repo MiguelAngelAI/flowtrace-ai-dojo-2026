@@ -1,5 +1,7 @@
 # T05 standalone investigation workspace
 
+**UI refinement:** a subsequent user-authorized product/interaction pass is recorded in [T05_UI_REFINEMENT.md](T05_UI_REFINEMENT.md). The original 14-test acceptance and artifact hashes below remain a dated snapshot.
+
 T05 is implemented on `codex/event-20261120`, from accepted T04 `cdd71b5c37e836c1b9dda0d621479675974a4221`. Main remains the documentation baseline. See the [canonical task](prompts/T05_VISUAL_WORKSPACE.md), [design](../web/DESIGN.md) and [run manifest](evidence/T05_VERIFICATION.json).
 
 ## Local setup and journey

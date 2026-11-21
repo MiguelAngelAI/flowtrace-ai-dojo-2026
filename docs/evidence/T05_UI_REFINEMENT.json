@@ -1,0 +1,263 @@
+{
+  "task": "T05 UI refinement",
+  "status": "completed",
+  "acceptance": "PASS",
+  "recorded_at": "2026-11-21T17:56:51.947198-06:00",
+  "timezone": "America/Costa_Rica",
+  "base_commit": "c97360932eb58319a7881a50c9df35518feba19e",
+  "branch": "codex/event-20261120",
+  "main_unchanged": "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+  "commands": [
+    {
+      "command": "npm.cmd --prefix web run schemas:check",
+      "exit_code": 0,
+      "started": "2026-11-21T17:51:29.124215-06:00",
+      "seconds": 3.169,
+      "log": "artifacts/t05-refinement/final-1.log"
+    },
+    {
+      "command": "npm.cmd --prefix web run typecheck",
+      "exit_code": 0,
+      "started": "2026-11-21T17:51:32.294267-06:00",
+      "seconds": 4.795,
+      "log": "artifacts/t05-refinement/final-2.log"
+    },
+    {
+      "command": "npm.cmd --prefix web run test:unit",
+      "exit_code": 0,
+      "started": "2026-11-21T17:51:37.090720-06:00",
+      "seconds": 1.471,
+      "log": "artifacts/t05-refinement/final-3.log"
+    },
+    {
+      "command": "npm.cmd --prefix web run build",
+      "exit_code": 0,
+      "started": "2026-11-21T17:51:38.562878-06:00",
+      "seconds": 12.406,
+      "log": "artifacts/t05-refinement/final-4.log"
+    },
+    {
+      "command": "npm.cmd --prefix web run test:e2e",
+      "exit_code": 0,
+      "started": "2026-11-21T17:52:49.962952-06:00",
+      "seconds": 59.576,
+      "log": "artifacts/t05-refinement/final-5.log"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q --junitxml=artifacts/t05-refinement/backend.xml",
+      "exit_code": 0,
+      "started": "2026-11-21T17:53:49.540826-06:00",
+      "seconds": 59.792,
+      "log": "artifacts/t05-refinement/final-6.log"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pip check",
+      "exit_code": 0,
+      "started": "2026-11-21T17:54:49.334121-06:00",
+      "seconds": 1.132,
+      "log": "artifacts/t05-refinement/final-7.log"
+    },
+    {
+      "command": "npm.cmd --prefix web audit --json",
+      "exit_code": 0,
+      "started": "2026-11-21T17:54:50.467170-06:00",
+      "seconds": 2.807,
+      "log": "artifacts/t05-refinement/final-8.log"
+    }
+  ],
+  "unit": {
+    "passed": 8,
+    "failed": 0
+  },
+  "browser": {
+    "startTime": "2026-11-21T23:52:51.894Z",
+    "duration": 57488.736,
+    "expected": 22,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "backend": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "277",
+    "time": "57.823",
+    "timestamp": "2026-11-21T17:53:50.821946-06:00"
+  },
+  "environment": {
+    "node": "22.20.0",
+    "npm": "10.9.3",
+    "python": "3.12.6",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "platform": "Windows"
+  },
+  "dependencies_changed": false,
+  "backend_changed": false,
+  "changed_files": [
+    "HACKATHON_PROGRESS.md",
+    "docs/T05_UI_REFINEMENT.md",
+    "docs/T05_WORKSPACE.md",
+    "docs/evidence/T05_UI_REFINEMENT.json",
+    "web/DESIGN.md",
+    "web/app/globals.css",
+    "web/components/evidence-inspector.tsx",
+    "web/components/flow-graph.tsx",
+    "web/components/icon.tsx",
+    "web/components/intake.tsx",
+    "web/components/investigation.tsx",
+    "web/components/workspace.tsx",
+    "web/e2e/workspace.spec.ts",
+    "web/playwright.config.ts"
+  ],
+  "audit": {
+    "files": 14,
+    "patterns": [
+      "private_path",
+      "private_key",
+      "github_token",
+      "cloud_key",
+      "api_key",
+      "jwt",
+      "url_credentials"
+    ],
+    "findings": [],
+    "local_markdown_targets": 189,
+    "npm_vulnerabilities": 0,
+    "impeccable_changed_detector_findings": 0,
+    "limitation": "Scoped pattern scan, not universal secret detection"
+  },
+  "accessibility": {
+    "axe_violations": 0,
+    "scope": "D01 WCAG2 A/AA and WCAG2.1 AA",
+    "contrast": [
+      {
+        "label": "Body",
+        "foreground": "#e8eef7",
+        "background": "#121b27",
+        "ratio": 14.86,
+        "minimum": 4.5
+      },
+      {
+        "label": "Secondary",
+        "foreground": "#a7b6ca",
+        "background": "#142032",
+        "ratio": 7.94,
+        "minimum": 4.5
+      },
+      {
+        "label": "Selection",
+        "foreground": "#a9caff",
+        "background": "#203752",
+        "ratio": 7.27,
+        "minimum": 4.5
+      },
+      {
+        "label": "Warning",
+        "foreground": "#f3cb86",
+        "background": "#2c251d",
+        "ratio": 9.86,
+        "minimum": 4.5
+      },
+      {
+        "label": "Failure",
+        "foreground": "#ffb8b0",
+        "background": "#362327",
+        "ratio": 8.93,
+        "minimum": 4.5
+      },
+      {
+        "label": "Control border",
+        "foreground": "#607a9c",
+        "background": "#1b2839",
+        "ratio": 3.38,
+        "minimum": 3
+      },
+      {
+        "label": "Graph edge",
+        "foreground": "#8ea9ca",
+        "background": "#0d1520",
+        "ratio": 7.58,
+        "minimum": 3
+      },
+      {
+        "label": "Primary",
+        "foreground": "#102034",
+        "background": "#b1cefb",
+        "ratio": 10.24,
+        "minimum": 4.5
+      },
+      {
+        "label": "Focus",
+        "foreground": "#c7ddff",
+        "background": "#172335",
+        "ratio": 11.45,
+        "minimum": 3
+      }
+    ],
+    "keyboard": "PASS",
+    "css_zoom_2x": "PASS",
+    "reflow_640x450": "PASS",
+    "manual_browser_zoom": "NOT RUN",
+    "manual_screen_reader": "NOT RUN"
+  },
+  "screenshots_sha256": {
+    "output/playwright/t05-refinement/screenshots/backend-unavailable.png": "a3d994637829882289fcc2fb4cae8b26d8f24856fd45c58a829fed98db6b506f",
+    "output/playwright/t05-refinement/screenshots/d01-contract-expectation.png": "d0ffc44dd6e18073cfaf22e59538f9121f27423e2383f0bae4ac71fdb8e07338",
+    "output/playwright/t05-refinement/screenshots/d01-investigation.png": "d8015791aeba094e2311519953472c9f8fb4f8f56bf1a576a735eade9f368692",
+    "output/playwright/t05-refinement/screenshots/d01-observed-evidence.png": "18a36b8af1255e35cbf2fd9cbbf5e3c0b5dfbde8628bd5812920241baa610f37",
+    "output/playwright/t05-refinement/screenshots/d01-transaction-flow.png": "8b733d9708d92f35ba31e29f98e5269090d32fb8add227d1d68ae5d891b44c74",
+    "output/playwright/t05-refinement/screenshots/d01-understand-it.png": "ab22b5c410abeaa0e3c9800b51b466b82fbd35a3de360492f41e3db1a6bc0dcc",
+    "output/playwright/t05-refinement/screenshots/d02-supported-checks.png": "c1ab95719a70fa1df1a602f38380db87eddd7cc4e4f529ad3536995b53225a14",
+    "output/playwright/t05-refinement/screenshots/empty-investigation.png": "ddbd29c0df96b6ce738372719034a00367e5a3a5105225158f4137a401e5bb90",
+    "output/playwright/t05-refinement/screenshots/evidence-unavailable.png": "cc38e1b62b67a48769c96e5bb644c2e4b5bc509a1b1dc40dab975951ebe8e2d1",
+    "output/playwright/t05-refinement/screenshots/hostile-labels-inert.png": "bcd589de6395fad0f48033a773142ce2c736b3c1a8f30c695e4eafe212b90165",
+    "output/playwright/t05-refinement/screenshots/insufficient-evidence.png": "ee75e74998cd5d81f00b97aa7ed573c11f7f5dc3a0e40f240ea7b029866b96cc",
+    "output/playwright/t05-refinement/screenshots/mobile-investigation.png": "2213f9835389c5a642ec67d53175da23733980e2b346e3d07a849f0b750a206c",
+    "output/playwright/t05-refinement/screenshots/rejected-import.png": "fa8cee0fadc9944d0df6a526d091fa1743b11a2b39a87fbe3256ba5f3dc5e9f7",
+    "output/playwright/t05-refinement/screenshots/stale-revision.png": "f0f46444653e55aad2c8699b716c3529d70672618b077b7e02ef963f8e1dd1b1",
+    "output/playwright/t05-refinement/screenshots/workspace-entry.png": "5ee7bc0249f5155b27ed28e6e91dff2f43fe41c8f99b274b4b85731ad30c51c1"
+  },
+  "original_t05_screenshots_preserved": 12,
+  "source_sha256": {
+    "web/app/globals.css": "a8ad314b4ade5ddba6a412fd2b8df6af646c26904e345813b3326c6e40198c2a",
+    "web/components/evidence-inspector.tsx": "cb8a9c3f3d216f0fa9f785d5d5e133ccf6d8dcce6e8dcaf3302500f954eb03ab",
+    "web/components/flow-graph.tsx": "996c12c9c071acf33e345247a1d7e16a73fd7a773060be4d9fa55dda2b2e2706",
+    "web/components/icon.tsx": "456d04b7ea70c80c9b0c80c31eb012ada7cfa4c067f9fd929ec0c4ed9fbdb75a",
+    "web/components/intake.tsx": "787054296849973e9aeff9a10475537a935ae673fdd1a804025e5d5a2a66b2f9",
+    "web/components/investigation.tsx": "ed0e48730ec0120304308224bbdd365a9f4920bb225392f105f7fd0f77de6bd2",
+    "web/components/workspace.tsx": "0a49ec7f1b8f7c037ca762abb90494e8d3cd85f93a1faa4fc2f0a47de0063866",
+    "web/e2e/workspace.spec.ts": "73a5e312c3d926e8bfe4a3e4f2c547431dff22e2da44511b7afec6ce72b8c550",
+    "web/playwright.config.ts": "2c6737ca571ba8687d6c6c592104d51981e39486f433b9e92452e5116af75bc5"
+  },
+  "run_artifacts_sha256": {
+    "artifacts/t05-refinement/final-1.log": "4bb4c34a7b0db71814052941dd2c1ddcf407f0fa73b7d31fc508e299d1f6c0d7",
+    "artifacts/t05-refinement/final-2.log": "28b8fd2f42f8540c0e672f17737f3b71468613f29b5c6b5e84335676024b247a",
+    "artifacts/t05-refinement/final-3.log": "a541c81dd42f6f385322b8d31552a991c88e4072fa295250b72a0904e6cefb3e",
+    "artifacts/t05-refinement/final-4.log": "17ff963420f52748842e77d7bb33e90ddc46e7e0711565e8b83b8d9ee2c96bdd",
+    "artifacts/t05-refinement/final-5.log": "ac77fa3a3c0caade2896e642c072f7177df2388b1ecf252cb6869916869883b8",
+    "artifacts/t05-refinement/final-6.log": "14a900c0bb0621151710b49196d6126ac67ea94eb5d320dd32fbc77a5c4b2f83",
+    "artifacts/t05-refinement/final-7.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "artifacts/t05-refinement/final-8.log": "40422363f71a5af3abff2c21a5a9e081696ac6ec7c5a1199bcc988e9723e1955",
+    "artifacts/t05-refinement/playwright.json": "88b503ab6f2956e897cd6e553eee4128669c57532dff967253fd542c44795e83",
+    "artifacts/t05-refinement/backend.xml": "a45edc3d3d8c6716fe2fc17da92498dd7fd08bfa2e675f728702c034fe00e46d",
+    "artifacts/t05-refinement/accessibility.json": "46c6e406291e941129321f3fe90c7f9781acddf6d2412c44da727dbca0947dd1"
+  },
+  "limitations": [
+    "Chromium/Windows only",
+    "P0 English Technical explanations",
+    "No full performance/release gate",
+    "No T06 service execution",
+    "No push, merge, deploy, publication or submission"
+  ],
+  "review_fixes": [
+    "Visible associated token guidance",
+    "Keyboard clipboard fallback and fresh feedback",
+    "Evidence retry focus and Escape return",
+    "Disclosure chevrons",
+    "Actual fit bounds and reflow assertions"
+  ],
+  "pre_event_disclosure": "Private pre-event prototype not accessed or imported; original repositories and LATE_CAPTURE record unchanged."
+}

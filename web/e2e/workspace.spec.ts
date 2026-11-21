@@ -6,11 +6,14 @@ import { execFileSync } from "node:child_process";
 import type { AnalysisResult } from "../lib/generated";
 const token=process.env.FLOWTRACE_E2E_TOKEN!;
 const api="http://127.0.0.1:8000/api/v1";
-const shots=resolve("../output/playwright/screenshots");
+const run = process.env.FLOWTRACE_E2E_RUN;
+if(run && !/^[a-z0-9-]+$/.test(run)) throw new Error("Invalid local test run name");
+const artifacts=resolve(`../artifacts/${run || "t05"}`);
+const shots=resolve(run ? `../output/playwright/${run}/screenshots` : "../output/playwright/screenshots");
 
 test.beforeAll(async()=>{
  execFileSync(resolve("../.venv/Scripts/python.exe"),["scripts/t05_browser_fixtures.py"],{cwd:".."});
- await mkdir(shots,{recursive:true});
+ await mkdir(shots,{recursive:true});await mkdir(artifacts,{recursive:true});
 });
 test.beforeEach(async({page})=>{
  await page.route("**/*",route=>{
@@ -75,7 +78,7 @@ test("D01 JSONL import, graph, finding and exact observation/contract provenance
  expect(result.findings.some(f=>f.rule_id==="WORKFLOW_EXPECTED_BUT_NOT_OBSERVED")).toBeFalsy();
  const finding=await selectViolation(page,result);
  await screenshot(page,"d01-investigation");
- await page.locator(".reasoning-grid").screenshot({path:resolve(shots,"d01-understand-it.png"),animations:"disabled"});
+ await page.locator(".understand-panel").screenshot({path:resolve(shots,"d01-understand-it.png"),animations:"disabled"});
  await page.locator(".trace-panel").screenshot({path:resolve(shots,"d01-transaction-flow.png"),animations:"disabled"});
  for(const [button,ids,role] of [["Inspect observation",finding.observation_evidence_ids,"Observed evidence"],["Inspect expectation",finding.expectation_evidence_ids!,"Contract expectation"]] as const){
   const response=page.waitForResponse(r=>r.url().includes("/evidence?"));
@@ -94,7 +97,7 @@ test("D01 JSONL import, graph, finding and exact observation/contract provenance
  await page.locator(".operation-list button").filter({hasText:"payments"}).click();
  await expect(page.getByRole("region",{name:"Evidence inspector"})).toContainText("requestBody");
  expect(errors).toEqual([]);
- await writeFile(resolve("../artifacts/t05/browser-version.json"),JSON.stringify({browser:browser.version(),engine:result.engine_version,case:result.investigation_id,revision:result.revision},null,2));
+ await writeFile(resolve(artifacts,"browser-version.json"),JSON.stringify({browser:browser.version(),engine:result.engine_version,case:result.investigation_id,revision:result.revision},null,2));
 });
 
 test("D02 JSON import keeps supported checks and verification scope honest",async({page})=>{
@@ -184,7 +187,7 @@ test("keyboard evidence navigation, automated accessibility and responsive layou
  const heading=page.getByRole("heading",{name:"Evidence inspector",exact:true});await expect(heading).toBeFocused();
  await expect(page.locator(".evidence-item")).toHaveCount(result.graph.nodes[0].evidence_ids.length);await page.keyboard.press("Escape");await expect(heading).toHaveCount(0);await expect(first).toBeFocused();
  const accessibility=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
- await writeFile(resolve("../artifacts/t05/accessibility.json"),JSON.stringify(accessibility,null,2));expect(accessibility.violations).toEqual([]);
+ await writeFile(resolve(artifacts,"accessibility.json"),JSON.stringify(accessibility,null,2));expect(accessibility.violations).toEqual([]);
  await page.setViewportSize({width:390,height:844});
  await expect.poll(()=>page.evaluate(()=>{
   const graph=document.querySelector(".graph")!.getBoundingClientRect();
@@ -257,4 +260,117 @@ test("a late analysis cannot replace a different transaction in the same revisio
  const second=page.waitForResponse(r=>r.url().endsWith("/analyses")&&r.request().postData()?.includes("second-trace")===true);await page.locator(".transaction-list button").filter({hasText:"second-trace"}).click();await second;
  await expect(page.locator(".transaction-value")).toHaveText("second-trace");release();
  await expect(page.locator(".transaction-list button[aria-pressed=true]")).toContainText("second-trace");await expect(page.locator(".transaction-value")).toHaveText("second-trace");
+});
+
+
+test("case identity can be copied and reopened at an immutable revision",async({page,context})=>{
+ await context.grantPermissions(["clipboard-read","clipboard-write"]);
+ await load(page,"D01");const analysis=await analyze(page);
+ await page.getByRole("button",{name:"Copy case ID",exact:true}).click();
+ await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe(analysis.investigation_id);
+ await expect(page.getByText("Case ID copied",{exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Clear session",exact:true}).click();await session(page);
+ await page.locator(".case-toolbar details>summary").click();
+ await page.getByLabel("Case ID",{exact:true}).fill(analysis.investigation_id);
+ await page.getByLabel("Revision (optional)",{exact:true}).fill("0");await page.getByRole("button",{name:"Open case",exact:true}).click();
+ await expect(page.locator(".case-identity")).toContainText("Revision 0");await expect(page.locator(".transaction-list button")).toHaveCount(0);
+ await page.getByRole("button",{name:"Refresh case",exact:true}).click();await expect(page.locator(".case-identity")).toContainText("Revision 1");await expect(page.locator(".transaction-list button")).toHaveCount(1);
+});
+
+
+test("graph zoom, fit, relationship inspection and evidence retry use real data",async({page})=>{
+ await load(page,"D01");const result=await analyze(page);
+ const viewport=page.locator(".react-flow__viewport");const before=await viewport.getAttribute("style");
+ await page.locator(".react-flow__controls-zoomin").click();await expect(viewport).not.toHaveAttribute("style",before!);
+ const zoomed=await viewport.getAttribute("style");await page.locator(".react-flow__controls-zoomout").click();await expect(viewport).not.toHaveAttribute("style",zoomed!);
+ const graph=await page.locator(".graph").boundingBox();
+ const beforePan=await viewport.getAttribute("style");await page.mouse.move(graph!.x+20,graph!.y+20);await page.mouse.down();await page.mouse.move(graph!.x+170,graph!.y+60,{steps:10});await page.mouse.up();await expect(viewport).not.toHaveAttribute("style",beforePan!);
+ await page.locator(".react-flow__controls-fitview").click();
+ await expect.poll(()=>page.evaluate(()=>{const g=document.querySelector(".graph")!.getBoundingClientRect();return [...document.querySelectorAll(".react-flow__node")].every(node=>{const r=node.getBoundingClientRect();return r.left>=g.left&&r.right<=g.right&&r.top>=g.top&&r.bottom<=g.bottom;});})).toBeTruthy();
+ const edge=result.graph.edges[0];await page.locator(`.react-flow__edge[data-id="${edge.id}"]`).click();
+ const inspector=page.getByRole("region",{name:"Evidence inspector"});
+ await expect(inspector.locator(".evidence-item")).toHaveCount(edge.supporting_evidence_ids.length);
+ for(const id of edge.supporting_evidence_ids)await expect(inspector.locator(`[data-evidence-id="${id}"]`)).toBeVisible();
+ await page.getByRole("button",{name:"Close evidence inspector"}).click();
+ await page.route("**/evidence?*",route=>route.abort("connectionrefused"));
+ await page.locator(".event-list>summary").click();const trigger=page.locator(".event-list button").first();await trigger.focus();await page.keyboard.press("Enter");await expect(inspector).toContainText("Evidence unavailable");
+ await page.unroute("**/evidence?*");await page.getByRole("button",{name:"Retry evidence",exact:true}).focus();await page.keyboard.press("Enter");
+ await expect(inspector.locator(".evidence-item").first()).toBeVisible();await expect(inspector.getByRole("alert")).toHaveCount(0);await expect(inspector.getByRole("heading",{name:"Evidence inspector",exact:true})).toBeFocused();await page.keyboard.press("Escape");await expect(trigger).toBeFocused();
+});
+
+test("session switching and explicit contract selection preserve case revisions",async({page})=>{
+ await load(page,"D01");const original=await analyze(page);
+ await page.locator(".case-manager>summary").click();await create(page,"Second case");
+ await expect(page.locator(".transaction-list button")).toHaveCount(0);
+ await page.locator(".case-manager>summary").click();await page.getByRole("combobox",{name:"This session",exact:true}).selectOption(original.investigation_id);
+ await expect(page.locator(".case-identity")).toContainText(original.investigation_id);await expect(page.locator(".transaction-list button")).toHaveCount(1);
+ const contract=JSON.parse(await readFile(resolve("../artifacts/t05/fixtures/D01/payments.openapi.json"),"utf8"));contract.info.description="Alternative imported contract revision";
+ await page.locator(".intake-panel>summary").click();await page.getByLabel("Evidence files",{exact:true}).setInputFiles({name:"alternative.openapi.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(contract))});
+ const row=page.getByRole("group",{name:"alternative.openapi.json",exact:true});await row.getByRole("combobox",{name:"File type",exact:true}).selectOption("openapi_json");
+ for(const [label,value] of [["Service","payments"],["Environment","demo"],["API version","1"]])await row.getByLabel(label,{exact:true}).fill(value);
+ await page.getByRole("button",{name:"Import into revision 1",exact:true}).click();await expect(page.locator(".case-identity")).toContainText("Revision 2");
+ await page.locator(".intake-panel>summary").click();await page.getByText("Contract selection for the next revision",{exact:true}).click();
+ const select=page.getByRole("combobox",{name:"payments / demo / 1",exact:true});
+ const option=select.locator("option").filter({hasText:"alternative.openapi.json"});const sourceId=await option.getAttribute("value");await select.selectOption(sourceId!);
+ await page.getByRole("button",{name:"Import into revision 2",exact:true}).click();await expect(page.locator(".case-identity")).toContainText("Revision 3");
+ await page.locator(".source-inventory>summary").click();await expect(page.locator(".source-inventory .mono").filter({hasText:"payments / demo / 1"})).toContainText(`${sourceId}`);await expect(page.locator(".source-inventory .mono").filter({hasText:"payments / demo / 1"})).toContainText("explicit");
+});
+
+test("operation catalog pagination opens the exact selected contract operation",async({page})=>{
+ await session(page);await create(page,"Operation catalog");
+ const paths=Object.fromEntries(Array.from({length:55},(_,i)=>[`/op-${String(i).padStart(2,"0")}`,{get:{responses:{"200":{description:"OK"}}}}]));
+ const contract={openapi:"3.0.3",info:{title:"Synthetic catalog",version:"1"},paths};
+ await page.getByLabel("Evidence files",{exact:true}).setInputFiles({name:"catalog.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(contract))});
+ const row=page.getByRole("group",{name:"catalog.json",exact:true});await row.getByRole("combobox",{name:"File type",exact:true}).selectOption("openapi_json");
+ for(const [label,value] of [["Service","catalog"],["Environment","demo"],["API version","1"]])await row.getByLabel(label,{exact:true}).fill(value);
+ await page.getByRole("button",{name:"Import into revision 0",exact:true}).click();await expect(page.locator(".operation-list button")).toHaveCount(50);
+ await page.getByRole("button",{name:"Load more operations",exact:true}).click();await expect(page.locator(".operation-list button")).toHaveCount(55);await expect(page.getByRole("button",{name:"Load more operations",exact:true})).toHaveCount(0);
+ const operation=page.locator(".operation-list button").last();const path=await operation.locator("strong").innerText();await operation.click();
+ const inspector=page.getByRole("region",{name:"Evidence inspector"});await expect(inspector).toContainText("Contract expectation");await expect(inspector.locator('[data-testid="source-locator"]')).toContainText(`/paths/${path.replace("GET ","").replaceAll("/","~1")}/get`);
+});
+
+test("custom redaction and paged workflow references retain exact evidence",async({page})=>{
+ await session(page);await create(page,"Redacted workflow evidence");
+ const rows=Array.from({length:55},(_,i)=>({event_type:"request",direction:"request",trace_id:"shared",request_id:`r-${i}`,http:{method:"POST",path:"/payments",request:{body:{state:"present",media_type:"application/json",value:{private_note:"REDACTION_SENTINEL",amount:1}}}}}));
+ const workflow={schema_version:"1.0",workflow_id:"single-step",environment:"demo",steps:[{id:"payment",service:"payments",method:"POST",path:"/payments"}],dependencies:[]};
+ await page.getByLabel("Evidence files",{exact:true}).setInputFiles([{name:"records.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(rows))},{name:"workflow.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(workflow))}]);
+ const row=page.getByRole("group",{name:"records.json",exact:true});for(const [label,value] of [["Service","payments"],["Environment","demo"],["API version","1"]])await row.getByLabel(label,{exact:true}).fill(value);
+ await row.getByText("Additional redaction pointers",{exact:true}).click();await row.getByLabel("JSON pointers, one per line",{exact:true}).fill("/http/request/body/value/private_note");
+ await page.getByRole("group",{name:"workflow.json",exact:true}).getByRole("combobox",{name:"File type",exact:true}).selectOption("workflow_json");
+ await page.getByRole("button",{name:"Import into revision 0",exact:true}).click();await expect(page.locator(".transaction-list button")).toHaveCount(1);const result=await analyze(page);
+ const ids=result.workflow[0].evidence_ids;expect(ids.length).toBeGreaterThan(50);await page.getByRole("button",{name:"Inspect step payment",exact:true}).click();
+ const inspector=page.getByRole("region",{name:"Evidence inspector"});await expect(inspector.locator(".evidence-item")).toHaveCount(50);await expect(inspector).not.toContainText("REDACTION_SENTINEL");
+ await expect(inspector).toContainText("Redacted fields remain unavailable");await page.getByRole("button",{name:"More references",exact:true}).click();await expect(inspector.locator(".evidence-item")).toHaveCount(ids.length-50);
+ for(const id of ids.slice(50))await expect(inspector.locator(`[data-evidence-id="${id}"]`)).toBeVisible();
+ await page.getByRole("button",{name:"Previous references",exact:true}).click();await expect(inspector.locator(".evidence-item")).toHaveCount(50);await expect(inspector.locator(`[data-evidence-id="${ids[0]}"]`)).toBeVisible();
+});
+
+test("clipboard denial has an actionable state and the workspace survives zoom",async({page})=>{
+ await load(page,"D01");await analyze(page);
+ await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:{writeText:()=>Promise.reject(new Error("Permission denied"))},configurable:true}));
+ await page.getByRole("button",{name:"Copy case ID",exact:true}).click();await expect(page.getByText("Copy unavailable. Select the case ID to copy it manually.",{exact:true})).toBeVisible();
+ const manual=page.getByLabel("Case ID for manual copy",{exact:true});await expect(manual).toBeFocused();expect(await manual.evaluate((el:HTMLInputElement)=>el.selectionStart===0&&el.selectionEnd===el.value.length)).toBeTruthy();
+ await page.setViewportSize({width:1280,height:900});await page.evaluate(()=>document.documentElement.style.zoom="2");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+ await page.evaluate(()=>document.documentElement.style.zoom="1");await page.setViewportSize({width:640,height:450});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+ await page.locator(".event-list>summary").click();const event=page.locator(".event-list button").first();await event.focus();await page.keyboard.press("Enter");await expect(page.getByRole("heading",{name:"Evidence inspector",exact:true})).toBeInViewport();await page.keyboard.press("Escape");await expect(event).toBeFocused();
+});
+
+
+test("entry guidance, empty workspace and rejected imports stay actionable",async({page})=>{
+ await expect(page.getByText("Paste the token from your local backend. Reloading clears it.",{exact:true})).toBeVisible();await expect(page.getByRole("button",{name:"Create case",exact:true})).toBeDisabled();
+ await expect(page.getByLabel("Local session token",{exact:true})).toHaveValue("");await page.screenshot({path:resolve(shots,"workspace-entry.png"),fullPage:true});
+ await session(page);await create(page,"New investigation");await expect(page.getByText("No transactions yet. Import event observations to populate this list.",{exact:true})).toBeVisible();await screenshot(page,"empty-investigation");
+ await page.getByLabel("Evidence files",{exact:true}).setInputFiles({name:"invalid.json",mimeType:"application/json",buffer:Buffer.from("not-json")});
+ await page.getByRole("button",{name:"Import into revision 0",exact:true}).click();await expect(page.locator(".global-error[role=alert]")).toContainText("The request was rejected");await expect(page.locator(".case-identity")).toContainText("Revision 0");await expect(page.locator(".transaction-list button")).toHaveCount(0);
+ await screenshot(page,"rejected-import");
+});
+
+test("HTTP example import remains excluded from observed transactions",async({page})=>{
+ await session(page);await create(page,"Example intake");
+ const example={event_type:"request",direction:"request",trace_id:"example-only",http:{method:"POST",path:"/payments",request:{body:{state:"present",media_type:"application/json",value:{amount:1}}}}};
+ await page.getByLabel("Evidence files",{exact:true}).setInputFiles({name:"example.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(example))});
+ const row=page.getByRole("group",{name:"example.json",exact:true});await row.getByRole("combobox",{name:"File type",exact:true}).selectOption("http_example_json");for(const [label,value] of [["Service","payments"],["Environment","demo"],["API version","1"]])await row.getByLabel(label,{exact:true}).fill(value);
+ await page.getByRole("button",{name:"Import into revision 0",exact:true}).click();await expect(page.getByText(/Import: 1 accepted/)).toBeVisible();await expect(page.locator(".transaction-list button")).toHaveCount(0);await expect(page.getByText(/1 examples excluded/)).toBeVisible();
+ await page.locator(".source-inventory>summary").click();await expect(page.locator(".source-inventory")).toContainText("http_example_json");
 });

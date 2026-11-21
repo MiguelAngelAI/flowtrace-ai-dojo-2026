@@ -17,7 +17,9 @@ export function FlowGraph({ result, onInspect }: {result:AnalysisResult;onInspec
   const {nodes,edges}=useMemo(()=>{
     const services=[...new Set(result.graph.nodes.map(n=>n.service))].sort((a,b)=>(a||"").localeCompare(b||""));
     const rows=new Map<string|null,number>();
-    const nodes:Node[]=result.graph.nodes.map(node=>{
+    // Presentation order only; edges and membership remain exactly as supplied.
+    const ordered=[...result.graph.nodes].sort((a,b)=>(a.timestamp||"~").localeCompare(b.timestamp||"~")||a.label.localeCompare(b.label)||a.id.localeCompare(b.id));
+    const nodes:Node[]=ordered.map(node=>{
       const row=rows.get(node.service)||0;rows.set(node.service,row+1);
       const findings=result.findings.filter(f=>f.affected_event_ids.some(id=>node.event_ids.includes(id)));
       return {id:node.id,position:{x:services.indexOf(node.service)*310,y:row*145+(node.lane==="unordered"?35:0)},
