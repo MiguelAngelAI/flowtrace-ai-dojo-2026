@@ -1,5 +1,9 @@
 # Investigation Engine Specification
 
+**T01 implementation profile, 2026-11-20:** [actual foundation and limitations](T01_FOUNDATION_RECORD.md) now implement the one-operation body slice of this specification. `backend/flowtrace/domain/models.py` owns the strict DTOs. `OperationAnalysis` is deliberately narrower than the future transaction-wide `AnalysisResult` below: no graph, workflow or transaction correlation is claimed. `JsonDocument` holds immutable supplied bytes and declared case/revision/service/environment bindings; source-byte and excerpt digests plus RFC 6901 locators support verifiable evidence. Capture/event IDs are derived by the adapter, not accepted as trusted input evidence claims.
+
+The T01 input envelope has `event_type`, explicit `direction`, and optional `http` with `method`, service-relative `path`, and request/response `body` captures (response also carries status). Captures accept the specified states; only `present` has a `value`, including null. The generated schema enforces this distinction. Result events are summaries with evidence references, not raw payload copies. Partially redacted bodies skip validation conservatively. Directional required/readOnly/writeOnly checks are tested in both dialects; unsupported schemas never claim a pass. Full source/import/event fields and transaction DTOs below remain the design for later scoped tasks.
+
 Status: design only, 2026-11-15. All example records below are illustrative planned inputs/outputs, not results of executed software. Schema version: `1.0`. Python/Pydantic is the implementation source of truth once T01 creates models; changes to those models must update this document and schema compatibility tests.
 
 ## Core invariants

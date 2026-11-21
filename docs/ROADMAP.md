@@ -1,5 +1,7 @@
 # Three-Day Implementation Roadmap
 
+**Event status, 2026-11-20:** canonical T01 passed on `codex/event-20261120`; see [verification and limits](T01_FOUNDATION_RECORD.md). T02 and subsequent tasks have not started. Main remains unchanged; the task contracts below retain their scope and dependency order.
+
 Status: proposed public-branch execution plan. Main contains documentation only. T01 was developed separately before the event; its historical completion and pending corrections do not constitute an accepted implementation on main. T02–T13 are not started. Dates and times use America/Costa_Rica (UTC−06:00). See [HACKATHON_RUNBOOK.md](HACKATHON_RUNBOOK.md) for the T00.5 branch/dependency gate.
 
 User-specified event: Friday November 20, 2026 at 09:00 through Sunday November 22 at 23:59. UTC equivalents: November 20 at 15:00 through November 23 at 05:59. Public event publicity confirms the dates, but detailed eligibility/deadline/Marketplace requirements still need organizer confirmation. Do not treat this plan as organizer policy.

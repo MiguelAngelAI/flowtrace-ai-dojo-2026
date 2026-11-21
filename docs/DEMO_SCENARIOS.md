@@ -1,5 +1,7 @@
 # Synthetic Demonstration and Evaluation Plan
 
+**T01 implementation update:** the saved synthetic invalid/valid/uncaptured body controls and dialect/security regressions now exist; see [actual results](T01_FOUNDATION_RECORD.md). The full three-service D01/D02 executions and transaction/UI/MCP-product scenarios below remain future work. The control script does not execute an integration fix.
+
 Status: specifications only on main. This branch includes no executable datasets, services, test results or recordings. Separate pre-event T01 fixtures/tests are disclosed in [HACKATHON_PROGRESS.md](../HACKATHON_PROGRESS.md); the full demonstration below is unimplemented. All IDs and values here are synthetic illustrative design data. Expected results are test oracles, not achieved findings.
 
 ## Primary domain and service contracts

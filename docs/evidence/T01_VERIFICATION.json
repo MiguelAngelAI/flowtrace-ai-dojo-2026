@@ -1,0 +1,195 @@
+{
+  "task": "T01",
+  "status": "completed",
+  "recorded_at_cr": "2026-11-20T18:08:17.152917-06:00",
+  "started_at_cr": "2026-11-20T17:52:39.554895-06:00",
+  "starting_revision": "8d1b0c5f3f8932eb45b4f61a8bfc93e64fc07526",
+  "baseline_main": "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+  "branch": "codex/event-20261120",
+  "implementation_revision": "The normal local commit containing this evidence record; reported after commit.",
+  "python": "3.12.6",
+  "platform": "Windows x64 / CPython 3.12",
+  "versions": {
+    "pip": "24.2",
+    "setuptools": "84.2.1",
+    "pydantic": "2.14.4",
+    "openapi-schema-validator": "0.9.0",
+    "openapi-spec-validator": "0.9.0",
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0",
+    "mcp": "2.3.0",
+    "mcp-types": "2.3.0",
+    "pytest": "9.2.0",
+    "anyio": "4.16.0"
+  },
+  "test_suites": {
+    "development": {
+      "tests": "105",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.127",
+      "timestamp": "2026-11-20T18:06:00.187853-06:00"
+    },
+    "fresh_wheel": {
+      "tests": "105",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.466",
+      "timestamp": "2026-11-20T18:07:14.231147-06:00"
+    }
+  },
+  "mcp_smoke": {
+    "status": "PASS",
+    "transport": "stdio subprocess",
+    "mcp_version": "2.3.0",
+    "protocol_version": "2026-07-28",
+    "server": "FlowTrace T01 SDK compatibility",
+    "tool": "foundation_probe",
+    "input_schema_valid": true,
+    "output_schema_valid": true,
+    "round_trip": {
+      "received": 41,
+      "incremented": 42
+    },
+    "invalid_input_rejected": true,
+    "scope": "SDK compatibility only; no product tools or desktop host tested"
+  },
+  "dependency_check": "PASS in development and fresh wheel environments",
+  "fresh_install": "Offline from downloaded, hash-verified pinned wheels; no pre-event environment reused.",
+  "frontend_selection": {
+    "node": "22.20.0",
+    "npm": "10.9.3",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "validation": "Node engine and package peer metadata checked; UI build NOT RUN, deferred to T05."
+  },
+  "previous_failures": [
+    "Initial test collection failed on a non-ASCII bytes literal in a generated fixture; corrected.",
+    "26 tests initially failed, including offline network guards: jsonschema.extend did not retain the OpenAPI class offline check_schema override. Fixed by checking with the original dialect class.",
+    "Three remaining failures exposed custom-dialect classification, default response reference traversal, and an invalid template fixture missing its declared path parameter; corrected and revalidated."
+  ],
+  "pre_event_disclosure": "Separate November 16 private prototype/design work is disclosed. It was not accessed, copied, merged or cherry-picked in this task.",
+  "not_implemented": [
+    "T02 intake/persistence",
+    "REST product API",
+    "T04 MCP product tools or desktop host compatibility",
+    "UI",
+    "transaction correlation/workflows",
+    "executed integration fix",
+    "full OpenAPI conformance"
+  ],
+  "code_fixture_config_sha256": {
+    ".node-version": "a0e27aeeac42d6102f4ff2bce40d8fb011c07e5cb28eff3c9d77e68df29e5dd6",
+    ".python-version": "bd867648bab22fce24d12e0faa50af6ee5c1d81fcb33ef4083e73dbaa913589f",
+    "backend/flowtrace/__init__.py": "b1cf19f02ba3ddb11aaeb33ff50da6e5aa2c9a0e639a3600b8bc812a6b7ad949",
+    "backend/flowtrace/adapters/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/flowtrace/adapters/evidence.py": "cb04271c7238b80821db7066ccbd39238651fa539a3541a7b5847ae53b262da6",
+    "backend/flowtrace/adapters/openapi.py": "56e6b16f4f99c9066857b8e379e82cf30ce044620b51ccc818d94ceef49952e3",
+    "backend/flowtrace/application/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/flowtrace/application/analyze.py": "ad121bb73c56ed788e32e99de0c9f997e9acd3058115c15fd289b9dc5d585f3a",
+    "backend/flowtrace/domain/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/flowtrace/domain/models.py": "6329b5cbf774a750caf34f2c29a710fabafbd99e051384888d067e0b3e20bfee",
+    "pyproject.toml": "8157e4c6c72a5c042bf6bd1e22b8daae66d12423e4f06bb3e8e4ef7205c068d0",
+    "requirements-win-py312.lock": "57a4a7a8712ac51381e471627bf2115a5d32e4fb2ab76acbc56e5ac4742b5d55",
+    "scripts/mcp_smoke.py": "3f8f30e7d9dcf4fd241a65088ae5e682e512c8eb8381b347ce78f86e645aa7e7",
+    "scripts/mcp_smoke_server.py": "1a277d6167eb86d0f9f41fe3d18b94ffcdda2b4dc839215e6324f5fe1ebab175",
+    "scripts/t01_demo.py": "e742c385301ab64b92ea750ecc06e2e4117c7af8e9f9ef11c70dfd493d9a150c",
+    "tests/conftest.py": "c224e57b1a0a60f81f49a045daf4aa7197fd70492ea080eb70b92fb37cc9520a",
+    "tests/fixtures/contracts/payments.openapi.json": "a1361e95754d57c42185ac1603a92adfaffc3749856c345e7f97c1087932f3d3",
+    "tests/fixtures/requests/invalid.json": "21a98e29c8976ead50a2d973b97877de6fdb599077a7643eb941fc414653d81d",
+    "tests/fixtures/requests/unknown.json": "b4fa280a20e2b389e51f79343e10e83b1d795414b205a0e1ff96043de38fc99d",
+    "tests/fixtures/requests/valid.json": "e047414201982dfd9c5c66a05461878d020eaeb55d425f59942b70188c5616a7",
+    "tests/test_foundation.py": "1bc42f658f6670040dc480f5b141491851993801e9f44e9142e355d6d2c0488b",
+    "tests/test_mcp.py": "83ccda79a1d06b90de52550064b8530ba57d2b6c38158ae1c47d0fdcdbbf5667"
+  },
+  "locked_dependency_count": 46,
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q --tb=short --junitxml=artifacts/t01/pytest-final.xml",
+      "exit_code": 0,
+      "result": "105 passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pip --isolated --disable-pip-version-check wheel --no-deps --no-build-isolation . --wheel-dir artifacts/t01/wheels",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv-verify/Scripts/python.exe -m pip --isolated --disable-pip-version-check install --no-index --find-links artifacts/t01/wheels --require-hashes --only-binary=:all: -r requirements-win-py312.lock",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv-verify/Scripts/python.exe -m pip --isolated --disable-pip-version-check install --no-index --no-deps artifacts/t01/wheels/flowtrace_ai-0.1.0-py3-none-any.whl",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv-verify/Scripts/python.exe -m pytest -q --tb=short --junitxml=artifacts/t01/pytest-fresh.xml",
+      "exit_code": 0,
+      "result": "105 passed"
+    },
+    {
+      "command": ".venv-verify/Scripts/python.exe -m pip --isolated --disable-pip-version-check check",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "scripts/mcp_smoke.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "scripts/t01_demo.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "changed_files": [
+    ".node-version",
+    ".python-version",
+    "HACKATHON_PROGRESS.md",
+    "PUBLIC_BASELINE.md",
+    "README.md",
+    "backend/flowtrace/__init__.py",
+    "backend/flowtrace/adapters/__init__.py",
+    "backend/flowtrace/adapters/evidence.py",
+    "backend/flowtrace/adapters/openapi.py",
+    "backend/flowtrace/application/__init__.py",
+    "backend/flowtrace/application/analyze.py",
+    "backend/flowtrace/domain/__init__.py",
+    "backend/flowtrace/domain/models.py",
+    "docs/ARCHITECTURE.md",
+    "docs/DEMO_SCENARIOS.md",
+    "docs/INVESTIGATION_ENGINE.md",
+    "docs/ROADMAP.md",
+    "docs/T01_FOUNDATION_RECORD.md",
+    "docs/evidence/T01_VERIFICATION.json",
+    "pyproject.toml",
+    "requirements-win-py312.lock",
+    "scripts/mcp_smoke.py",
+    "scripts/mcp_smoke_server.py",
+    "scripts/t01_demo.py",
+    "tests/conftest.py",
+    "tests/fixtures/contracts/payments.openapi.json",
+    "tests/fixtures/requests/invalid.json",
+    "tests/fixtures/requests/unknown.json",
+    "tests/fixtures/requests/valid.json",
+    "tests/test_foundation.py",
+    "tests/test_mcp.py"
+  ]
+}

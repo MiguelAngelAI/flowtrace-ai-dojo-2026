@@ -1,0 +1,13 @@
+{
+  "event_type": "request",
+  "direction": "request",
+  "http": {
+    "method": "POST",
+    "path": "/payments",
+    "request": {
+      "body": {
+        "state": "not_captured"
+      }
+    }
+  }
+}

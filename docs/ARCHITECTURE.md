@@ -1,5 +1,7 @@
 # Architecture and Decision Record
 
+**T01 dependency decision, 2026-11-20:** the tested foundation pins Python 3.12.6, Pydantic 2.14.4, both OpenAPI validators 0.9.0 and official MCP 2.3.0. The exact Windows dependency graph has a hashed lock. Next.js 16.4.6 / React 19.3.1 / React DOM 19.3.1 are selected by Node/peer compatibility; actual UI build verification remains T05. See [dependency selection and tests](T01_FOUNDATION_RECORD.md). No REST server, persistence or product MCP adapter is implemented by T01.
+
 Status: planned architecture, originally 2026-11-15; T00.5 clarifications dated 2026-11-16. No components are included on main. Separate pre-event T01 work is disclosed in [HACKATHON_PROGRESS.md](../HACKATHON_PROGRESS.md). Decisions below are defaults for execution, not invitations to redesign the stack during every task.
 
 ## A local modular monolith

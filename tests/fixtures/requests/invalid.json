@@ -1,0 +1,18 @@
+{
+  "event_type": "request",
+  "direction": "request",
+  "http": {
+    "method": "POST",
+    "path": "/payments",
+    "request": {
+      "body": {
+        "state": "present",
+        "media_type": "application/json",
+        "value": {
+          "order_id": "o-17",
+          "amount": 1250
+        }
+      }
+    }
+  }
+}

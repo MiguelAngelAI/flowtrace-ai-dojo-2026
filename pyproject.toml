@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowtrace-ai"
+version = "0.1.0"
+description = "Deterministic, evidence-backed OpenAPI investigation foundation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pydantic==2.14.4",
+  "openapi-spec-validator==0.9.0",
+  "openapi-schema-validator==0.9.0",
+  "jsonschema==4.26.0",
+  "referencing==0.37.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "mcp==2.3.0", "anyio==4.16.0"]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["mcp: actual official SDK subprocess compatibility"]

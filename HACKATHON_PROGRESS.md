@@ -1,6 +1,6 @@
 # Hackathon Progress and Baseline Record
 
-**Current event record, 2026-11-20:** DAY1-STARTUP is completed; competitive baseline captured as **LATE_CAPTURE** at `2026-11-20T17:44:20.159143-06:00`. Work proceeds only in `codex/event-20261120` of the independent public repository. See [the captured baseline and engineering readiness](docs/EVENT_BASELINE_20261120.md). Earlier uncaptured/unpublished/main statements below describe their dated pre-event state. Public main is verified at `8fd506fccaa617f0dd47f9db4d455c5e695f044d`; it remains unchanged. T01 is **not started on the event branch**.
+**Current event record, 2026-11-20:** DAY1-STARTUP is completed; competitive baseline captured as **LATE_CAPTURE** at `2026-11-20T17:44:20.159143-06:00`. Work proceeds only in `codex/event-20261120` of the independent public repository. See [the captured baseline and engineering readiness](docs/EVENT_BASELINE_20261120.md). Earlier uncaptured/unpublished/main statements below describe their dated pre-event state. Public main is verified at `8fd506fccaa617f0dd47f9db4d455c5e695f044d`; it remains unchanged. T01 is now **completed on the event branch**; see [the T01 verification record](docs/T01_FOUNDATION_RECORD.md).
 
 **T00.6 context, 2026-11-16:** this file preserves the original project history/disclosures. Statements below about earlier main SHAs, original worktrees, local audit artifacts and the historical personal-path blocker describe the original repository at those dates. This candidate is a separately authorized documentation snapshot with no inherited commits; no existing branch or commit was changed. See [PUBLIC_BASELINE.md](PUBLIC_BASELINE.md). T01 remains pre-event and private; the actual competitive baseline is still NOT CAPTURED. T00.6 adds no application implementation.
 
@@ -57,7 +57,7 @@ Suggested read-only capture commands once Git exists: `git status --short`, `git
 
 | Task | Priority | Status | Evidence |
 |---|---|---|---|
-| T01 first deterministic slice + baseline | P0 | historical pre-event completion reported; absent from main | Original record and pending correction preserved privately; not revalidated by T00.5; event-branch gate remains required |
+| T01 first deterministic slice + baseline | P0 | completed on event branch; main unchanged | [105 passing tests, fresh wheel reproduction and real SDK smoke](docs/T01_FOUNDATION_RECORD.md); private pre-event work remains separately disclosed |
 | T02 persisted bounded imports | P0 | planned | None |
 | T03 correlation and graph | P0 | planned | None |
 | T04 REST/MCP parity | P0 | planned | None |
@@ -214,3 +214,24 @@ Python 3.12.6, pip 25.1.1, Node 22.20.0, npm 10.9.3, Git 2.51.0.windows.2 and Co
 The November 16 private T01 prototype and pending corrections remain explicitly disclosed and outside the clean repository. No private code or history was imported. Detailed organizer eligibility/submission/licensing confirmation remains open. No push, deployment, merge or publication occurred during startup.
 
 Next action: obtain an explicit instruction to execute only [T01_FOUNDATION.md](docs/prompts/T01_FOUNDATION.md) in this event worktree. Recheck state, implement from the published specification, run the required real tests and SDK smoke, then make a reviewed local commit. Stop before T02. Startup completion is not T01 completion or authorization to execute it now.
+
+
+## T01 - Deterministic Foundation on the competitive branch
+
+Phase: event. Status: completed within canonical T01. Started at `2026-11-20T17:52:39.554895-06:00`; verified record prepared at `2026-11-20T18:08:17.152917-06:00`, America/Costa_Rica. Base event revision: `8d1b0c5f3f8932eb45b4f61a8bfc93e64fc07526`; competitive main remains `8fd506fccaa617f0dd47f9db4d455c5e695f044d`.
+
+Implemented backend packaging; strict minimal Pydantic models; immutable in-memory JSON evidence with source/locator/excerpt digests; deterministic one-operation OpenAPI 3.0/3.1 validation; valid/invalid/unavailable distinctions; local-only bounded references; explicit unsupported coverage; original-schema finding pointers; synthetic controls and a real official MCP SDK subprocess smoke. No scenario IDs select diagnoses. Fix verification remains `not_tested`.
+
+Changed files include `pyproject.toml`, version markers, a hashed Windows/Python dependency lock, `backend/flowtrace/`, `tests/`, three diagnostic/SDK scripts, the [T01 record](docs/T01_FOUNDATION_RECORD.md), [sanitized verification manifest](docs/evidence/T01_VERIFICATION.json), and current-context notices in README, PUBLIC_BASELINE, architecture, engine, scenarios and roadmap documents. A normal local commit contains the reviewed files; its final SHA is reported after commit. No existing history is amended.
+
+Executed checks: development Pytest **105 passed**, zero failed/errors/skipped; fresh hash-locked offline dependency installation and project-wheel Pytest **105 passed**; `pip check` passed in both environments. Standalone official MCP 2.3.0 smoke passed over actual stdio subprocess pipes with discovery, generated schemas, typed 41-to-42 round trip and invalid-input rejection; protocol `2026-07-28`. Saved invalid/valid/uncaptured controls produced respectively issues_detected/no_issues_in_supported_checks/insufficient_evidence. Actual commands, versions, suite metadata and code/fixture/config SHA-256 hashes are in the linked verification record; raw local run artifacts are ignored under `artifacts/t01/` and are not public evidence links.
+
+Failures addressed: initial generated test bytes-literal encoding error; offline tests blocked a meta-schema retrieval attempt caused by a directional validator extension losing the library's offline schema-check override; default-response reference traversal, unsupported custom-dialect classification and an invalid path-template test fixture were corrected. All final checks passed without weakening the no-network guards. The 105-test runs are repetitions of the same suite, not 210 unique tests.
+
+Pinned/tested selections: Python 3.12.6; Pydantic 2.14.4; document/schema validators 0.9.0; jsonschema 4.26.0; referencing 0.37.0; MCP/mcp-types 2.3.0; Pytest 9.2.0; AnyIO 4.16.0; setuptools 84.2.1. Future frontend selection is Next.js 16.4.6 with React/React DOM 19.3.1 on Node 22.20.0; registry engine/peer metadata checked, UI build NOT RUN.
+
+Pre-event disclosure: a separate November 16 T01 prototype and prior design knowledge exist. That private prototype was not accessed, copied, merged, cherry-picked or used as a dependency in this task. Work stayed in the competitive worktree; main was not modified. No push, merge, deployment or publication occurred.
+
+Limits: one-operation sanitized JSON-body analysis only; no general import/redaction pipeline, persistence, workflow/correlation, REST product API, product MCP tools, desktop-host verification, UI, three-service execution, performance benchmark or full OpenAPI conformance. Redacted/unsupported bodies are conservatively unknown; private historical tests provide no event acceptance credit. Organizer eligibility and delivery rules still require confirmation.
+
+Acceptance: **PASS for T01**. The full MVP/release gates are NOT RUN and are not implied. Next task is canonical T02 only after a separate user instruction. Stop after this local T01 commit/report.
