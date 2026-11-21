@@ -54,7 +54,17 @@ class Boundary:
         headers = dict(pairs)
         origin = headers.get(b"origin")
         async def reject(code, status):
-            await response(request, error=code, status=status)(scope, receive, send)
+            result = response(request, error=code, status=status)
+            result.headers["Cache-Control"] = "no-store"
+            result.headers["X-Content-Type-Options"] = "nosniff"
+            # A trusted local browser must be able to read a sanitized rejection.
+            # Untrusted or duplicate Host/Origin headers never receive CORS access.
+            if (origin is not None and origin.decode("latin1") in self.origins
+                    and headers.get(b"host", b"").decode("latin1") in self.hosts
+                    and all(sum(k == name for k, _ in pairs) == 1 for name in (b"host", b"origin"))):
+                result.headers["Access-Control-Allow-Origin"] = origin.decode("latin1")
+                result.headers["Vary"] = "Origin"
+            await result(scope, receive, send)
         if any(sum(k == name for k, _ in pairs) > 1 for name in (b"host", b"origin", b"authorization", b"content-length")):
             return await reject("FORBIDDEN", 403)
         if headers.get(b"host", b"").decode("latin1") not in self.hosts or (origin is not None and origin.decode("latin1") not in self.origins):

@@ -1,0 +1,1276 @@
+{
+  "$defs": {
+    "AnalysisRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "$ref": "#/$defs/CorrelationConfig",
+          "default": {
+            "business_namespace": "business",
+            "business_pointer": null,
+            "candidate_rules": [],
+            "candidate_window_seconds": 2,
+            "propagated_parent_requests": false,
+            "workflow_source_id": null
+          }
+        },
+        "revision": {
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "selector": {
+          "$ref": "#/$defs/TransactionSelector"
+        }
+      },
+      "required": [
+        "revision",
+        "selector"
+      ],
+      "title": "AnalysisRequest",
+      "type": "object"
+    },
+    "AnalysisResult": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "completeness": {
+          "const": "partial",
+          "default": "partial",
+          "title": "Completeness",
+          "type": "string"
+        },
+        "config": {
+          "$ref": "#/$defs/CorrelationConfig"
+        },
+        "coverage": {
+          "items": {
+            "$ref": "#/$defs/EventCoverage"
+          },
+          "title": "Coverage",
+          "type": "array"
+        },
+        "engine_version": {
+          "const": "0.3.0",
+          "default": "0.3.0",
+          "title": "Engine Version",
+          "type": "string"
+        },
+        "event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Event Ids",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/ReasoningFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "graph": {
+          "$ref": "#/$defs/InvestigationGraph"
+        },
+        "investigation_id": {
+          "title": "Investigation Id",
+          "type": "string"
+        },
+        "limitations": {
+          "default": [
+            "Imported observations do not establish authenticity or capture completeness.",
+            "Shared identifiers establish membership, not causality; time is presentation only.",
+            "Missing observations do not prove a service was never invoked or failed.",
+            "Fix verification remains not_tested; no target code or requests were executed.",
+            "Only T01 body validation is evaluated; parameter serialization remains unsupported."
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "mermaid": {
+          "title": "Mermaid",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "issues_detected",
+            "no_issues_in_supported_checks",
+            "insufficient_evidence"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "selector": {
+          "$ref": "#/$defs/TransactionSelector"
+        },
+        "technical_explanation": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Technical Explanation",
+          "type": "array"
+        },
+        "workflow": {
+          "items": {
+            "$ref": "#/$defs/WorkflowState"
+          },
+          "title": "Workflow",
+          "type": "array"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "investigation_id",
+        "revision",
+        "selector",
+        "config",
+        "outcome",
+        "event_ids",
+        "findings",
+        "coverage",
+        "graph",
+        "workflow",
+        "evidence",
+        "mermaid",
+        "technical_explanation"
+      ],
+      "title": "AnalysisResult",
+      "type": "object"
+    },
+    "Assertion": {
+      "additionalProperties": false,
+      "properties": {
+        "constraint": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "pointer": {
+          "title": "Pointer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "evidence_ids",
+        "pointer"
+      ],
+      "title": "Assertion",
+      "type": "object"
+    },
+    "CandidateRule": {
+      "additionalProperties": false,
+      "properties": {
+        "source_method": {
+          "title": "Source Method",
+          "type": "string"
+        },
+        "source_path": {
+          "title": "Source Path",
+          "type": "string"
+        },
+        "source_service": {
+          "title": "Source Service",
+          "type": "string"
+        },
+        "target_method": {
+          "title": "Target Method",
+          "type": "string"
+        },
+        "target_path": {
+          "title": "Target Path",
+          "type": "string"
+        },
+        "target_service": {
+          "title": "Target Service",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_service",
+        "source_method",
+        "source_path",
+        "target_service",
+        "target_method",
+        "target_path"
+      ],
+      "title": "CandidateRule",
+      "type": "object"
+    },
+    "ContractSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "api_version": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Api Version",
+          "type": "string"
+        },
+        "environment": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Environment",
+          "type": "string"
+        },
+        "service": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Service",
+          "type": "string"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "upload_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upload Id"
+        }
+      },
+      "required": [
+        "service",
+        "environment",
+        "api_version"
+      ],
+      "title": "ContractSelection",
+      "type": "object"
+    },
+    "CorrelationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "business_namespace": {
+          "default": "business",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Business Namespace",
+          "type": "string"
+        },
+        "business_pointer": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Business Pointer"
+        },
+        "candidate_rules": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CandidateRule"
+          },
+          "maxItems": 50,
+          "title": "Candidate Rules",
+          "type": "array"
+        },
+        "candidate_window_seconds": {
+          "default": 2,
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Candidate Window Seconds",
+          "type": "number"
+        },
+        "propagated_parent_requests": {
+          "default": false,
+          "title": "Propagated Parent Requests",
+          "type": "boolean"
+        },
+        "workflow_source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Source Id"
+        }
+      },
+      "title": "CorrelationConfig",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "scope": {
+          "default": "selected_operation_json_body",
+          "title": "Scope",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_evaluated",
+            "unsupported"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "evidence_ids"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "CreateCase": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "CreateCase",
+      "type": "object"
+    },
+    "Envelope": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "investigation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Investigation Id"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id"
+      ],
+      "title": "Envelope",
+      "type": "object"
+    },
+    "EventCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/Coverage"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "checks"
+      ],
+      "title": "EventCoverage",
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "availability": {
+          "default": "complete",
+          "enum": [
+            "complete",
+            "partial",
+            "redacted",
+            "unavailable"
+          ],
+          "title": "Availability",
+          "type": "string"
+        },
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "excerpt_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Excerpt Sha256",
+          "type": "string"
+        },
+        "investigation_id": {
+          "title": "Investigation Id",
+          "type": "string"
+        },
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "investigation_id",
+        "revision",
+        "source_id",
+        "source_sha256",
+        "locator",
+        "excerpt_sha256"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "FileEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "api_version": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api Version"
+        },
+        "environment": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Environment"
+        },
+        "kind": {
+          "enum": [
+            "events_json",
+            "events_jsonl",
+            "openapi_json",
+            "http_example_json",
+            "workflow_json"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "redact_pointers": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Redact Pointers",
+          "type": "array"
+        },
+        "service": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Service"
+        },
+        "upload_id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "title": "Upload Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "upload_id",
+        "kind"
+      ],
+      "title": "FileEntry",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "affected_event_id": {
+          "title": "Affected Event Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "contract_violation",
+            "unexpected_response"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "epistemic_status": {
+          "const": "verified_fact",
+          "default": "verified_fact",
+          "title": "Epistemic Status",
+          "type": "string"
+        },
+        "expected": {
+          "$ref": "#/$defs/Assertion"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "instance_pointer": {
+          "title": "Instance Pointer",
+          "type": "string"
+        },
+        "keyword": {
+          "title": "Keyword",
+          "type": "string"
+        },
+        "next_steps": {
+          "default": [
+            "Inspect the cited observation and contract; execute a separate controlled test for any proposed correction."
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Next Steps",
+          "type": "array"
+        },
+        "observed": {
+          "$ref": "#/$defs/Assertion"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "schema_pointer": {
+          "title": "Schema Pointer",
+          "type": "string"
+        },
+        "severity": {
+          "const": "error",
+          "default": "error",
+          "title": "Severity",
+          "type": "string"
+        },
+        "supporting_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Supporting Evidence Ids",
+          "type": "array"
+        },
+        "uncertainty": {
+          "default": [
+            "Supplied evidence is not proof of authenticity or deployment identity."
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainty",
+          "type": "array"
+        },
+        "verification": {
+          "$ref": "#/$defs/Verification"
+        }
+      },
+      "required": [
+        "id",
+        "rule_id",
+        "category",
+        "keyword",
+        "instance_pointer",
+        "schema_pointer",
+        "observed",
+        "expected",
+        "affected_event_id",
+        "supporting_evidence_ids"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "GraphEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "certainty": {
+          "enum": [
+            "confirmed",
+            "inferred"
+          ],
+          "title": "Certainty",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "reason_code": {
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "request_response",
+            "parent_call",
+            "inferred_association"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "supporting_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Supporting Evidence Ids",
+          "type": "array"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "target",
+        "relation",
+        "certainty",
+        "reason_code",
+        "supporting_evidence_ids"
+      ],
+      "title": "GraphEdge",
+      "type": "object"
+    },
+    "GraphNode": {
+      "additionalProperties": false,
+      "properties": {
+        "event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Event Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "observed_event",
+          "default": "observed_event",
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "lane": {
+          "enum": [
+            "timed",
+            "unordered"
+          ],
+          "title": "Lane",
+          "type": "string"
+        },
+        "service": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Service"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "event_ids",
+        "label",
+        "service",
+        "timestamp",
+        "lane",
+        "evidence_ids"
+      ],
+      "title": "GraphNode",
+      "type": "object"
+    },
+    "ImportManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "base_revision": {
+          "minimum": 0,
+          "title": "Base Revision",
+          "type": "integer"
+        },
+        "contract_selections": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ContractSelection"
+          },
+          "maxItems": 100,
+          "title": "Contract Selections",
+          "type": "array"
+        },
+        "files": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/FileEntry"
+          },
+          "maxItems": 20,
+          "title": "Files",
+          "type": "array"
+        },
+        "mapping_profile": {
+          "const": "flowtrace-v1",
+          "default": "flowtrace-v1",
+          "title": "Mapping Profile",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "base_revision"
+      ],
+      "title": "ImportManifest",
+      "type": "object"
+    },
+    "InvestigationGraph": {
+      "additionalProperties": false,
+      "properties": {
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/GraphEdge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/GraphNode"
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "unresolved_links": {
+          "items": {
+            "$ref": "#/$defs/UnresolvedLink"
+          },
+          "title": "Unresolved Links",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nodes",
+        "edges",
+        "unresolved_links"
+      ],
+      "title": "InvestigationGraph",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "ReasoningFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "affected_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Event Ids",
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "contract_violation",
+            "unexpected_response",
+            "observed_failure",
+            "data_quality",
+            "expectation_conflict",
+            "insufficient_evidence",
+            "hypothesis"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "contract_detail": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Finding"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "epistemic_status": {
+          "enum": [
+            "verified_fact",
+            "inferred_hypothesis",
+            "unknown"
+          ],
+          "title": "Epistemic Status",
+          "type": "string"
+        },
+        "expectation_evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Expectation Evidence Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "observation_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observation Evidence Ids",
+          "type": "array"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "verification": {
+          "$ref": "#/$defs/Verification",
+          "default": {
+            "scope": "schema_only",
+            "status": "not_tested"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "rule_id",
+        "description",
+        "affected_event_ids",
+        "observation_evidence_ids",
+        "epistemic_status"
+      ],
+      "title": "ReasoningFinding",
+      "type": "object"
+    },
+    "TransactionEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "ambiguous": {
+          "title": "Ambiguous",
+          "type": "boolean"
+        },
+        "event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Event Ids",
+          "type": "array"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "selector": {
+          "$ref": "#/$defs/TransactionSelector"
+        }
+      },
+      "required": [
+        "selector",
+        "event_ids",
+        "ambiguous",
+        "reasons"
+      ],
+      "title": "TransactionEntry",
+      "type": "object"
+    },
+    "TransactionSelector": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "environment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Environment"
+        },
+        "identifier_namespace": {
+          "title": "Identifier Namespace",
+          "type": "string"
+        },
+        "identifier_value": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Identifier Value",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        }
+      },
+      "required": [
+        "environment",
+        "identifier_namespace",
+        "identifier_value"
+      ],
+      "title": "TransactionSelector",
+      "type": "object"
+    },
+    "UnresolvedLink": {
+      "additionalProperties": false,
+      "properties": {
+        "event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Event Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "event_ids",
+        "evidence_ids"
+      ],
+      "title": "UnresolvedLink",
+      "type": "object"
+    },
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "const": "schema_only",
+          "default": "schema_only",
+          "title": "Scope",
+          "type": "string"
+        },
+        "status": {
+          "const": "not_tested",
+          "default": "not_tested",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "title": "Verification",
+      "type": "object"
+    },
+    "WorkflowState": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "observed_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observed Event Ids",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "expected_but_not_observed",
+            "not_applicable",
+            "unknown",
+            "conflict"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "step_id": {
+          "title": "Step Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step_id",
+        "status",
+        "reason",
+        "observed_event_ids",
+        "evidence_ids"
+      ],
+      "title": "WorkflowState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysis": {
+      "$ref": "#/$defs/AnalysisResult"
+    },
+    "analysis_request": {
+      "$ref": "#/$defs/AnalysisRequest"
+    },
+    "create_case": {
+      "$ref": "#/$defs/CreateCase"
+    },
+    "envelope": {
+      "$ref": "#/$defs/Envelope"
+    },
+    "manifest": {
+      "$ref": "#/$defs/ImportManifest"
+    },
+    "transaction": {
+      "$ref": "#/$defs/TransactionEntry"
+    }
+  },
+  "required": [
+    "analysis",
+    "transaction",
+    "envelope",
+    "analysis_request",
+    "manifest",
+    "create_case"
+  ],
+  "title": "WebContracts",
+  "type": "object"
+}

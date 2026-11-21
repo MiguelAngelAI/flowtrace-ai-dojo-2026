@@ -1,5 +1,7 @@
 # Three-Day Implementation Roadmap
 
+**T05 event update, 2026-11-21:** the standalone Next.js workspace consumes the shared REST engine with import, transaction graph, findings, exact evidence and Understand It. See [setup, real browser verification and limitations](T05_WORKSPACE.md). Main remains unchanged. T06 has not started; older notices below are historical snapshots.
+
 **T04 event update:** shared REST and exactly three official-SDK stdio tools are implemented and tested against a fixed authenticated local backend. See [configuration, verification and limitations](T04_INTERFACES.md). T05 has not started; main remains unchanged. Earlier notices below are dated snapshots.
 
 **T03 event update, 2026-11-20:** canonical transaction reconstruction passed on `codex/event-20261120`; see [executed T03 gates](T03_VERIFICATION.md). T04 is eligible only after a separate instruction and has not started. Main remains unchanged; prior notices below are historical snapshots.

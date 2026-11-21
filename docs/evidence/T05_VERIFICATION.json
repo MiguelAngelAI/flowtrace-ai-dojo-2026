@@ -1,0 +1,274 @@
+{
+  "task": "T05",
+  "status": "completed",
+  "acceptance": "PASS",
+  "recorded_at": "2026-11-21T17:34:27.445222-06:00",
+  "timezone": "America/Costa_Rica",
+  "start_commit": "cdd71b5c37e836c1b9dda0d621479675974a4221",
+  "branch": "codex/event-20261120",
+  "main_unchanged": "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.6",
+    "node": "22.20.0",
+    "npm": "10.9.3",
+    "git": "2.51.0.windows.2",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "commands": [
+    {
+      "command": "npm.cmd --prefix web ci --offline --ignore-scripts --no-fund --no-audit",
+      "exit_code": 0,
+      "started": "2026-11-21T17:24:46.315695-06:00",
+      "seconds": 38.27,
+      "log": "artifacts/t05/final-1.log"
+    },
+    {
+      "command": "npm.cmd --prefix web run schemas:check",
+      "exit_code": 0,
+      "started": "2026-11-21T17:25:24.587153-06:00",
+      "seconds": 1.715,
+      "log": "artifacts/t05/final-2.log"
+    },
+    {
+      "command": "npm.cmd --prefix web run typecheck",
+      "exit_code": 0,
+      "started": "2026-11-21T17:25:26.303036-06:00",
+      "seconds": 3.342,
+      "log": "artifacts/t05/final-3.log"
+    },
+    {
+      "command": "npm.cmd --prefix web run test:unit",
+      "exit_code": 0,
+      "started": "2026-11-21T17:25:29.645961-06:00",
+      "seconds": 1.241,
+      "log": "artifacts/t05/final-4.log"
+    },
+    {
+      "command": "npm.cmd --prefix web run build",
+      "exit_code": 0,
+      "started": "2026-11-21T17:25:30.888045-06:00",
+      "seconds": 9.848,
+      "log": "artifacts/t05/final-5.log"
+    },
+    {
+      "command": "npm.cmd --prefix web run test:e2e",
+      "exit_code": 0,
+      "started": "2026-11-21T17:28:14.445879-06:00",
+      "seconds": 40.829,
+      "log": "artifacts/t05/final-6.log"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q --junitxml=artifacts/t05/backend-final.xml",
+      "exit_code": 0,
+      "started": "2026-11-21T17:28:55.276075-06:00",
+      "seconds": 52.045,
+      "log": "artifacts/t05/final-7.log"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pip check",
+      "exit_code": 0,
+      "started": "2026-11-21T17:29:47.321958-06:00",
+      "seconds": 2.347,
+      "log": "artifacts/t05/final-8.log"
+    },
+    {
+      "command": "npm.cmd --prefix web audit --json",
+      "exit_code": 0,
+      "started": "2026-11-21T17:29:49.669956-06:00",
+      "seconds": 1.865,
+      "log": "artifacts/t05/final-9.log"
+    }
+  ],
+  "backend": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "277",
+    "time": "50.273",
+    "timestamp": "2026-11-21T17:28:56.348416-06:00"
+  },
+  "browser_stats": {
+    "startTime": "2026-11-21T23:28:16.378Z",
+    "duration": 38723.323,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unit": {
+    "passed": 8,
+    "failed": 0
+  },
+  "accessibility": {
+    "violations": 0,
+    "scan": "D01 WCAG 2 A/AA and 2.1 AA via axe",
+    "manual_screen_reader": "NOT RUN"
+  },
+  "audit": {
+    "files": 44,
+    "patterns": [
+      "private_path",
+      "private_key",
+      "github_token",
+      "cloud_access_key",
+      "openai_token",
+      "jwt",
+      "embedded_url_auth"
+    ],
+    "findings": [],
+    "local_markdown_targets": 184,
+    "missing_links": [],
+    "npm_vulnerabilities": 0,
+    "scope": "Changed source/docs and local reference targets. Pattern scan is not a universal secret detector.",
+    "staged_review": {
+      "result": "PASS",
+      "recorded_at": "2026-11-21T17:36:24.411181-06:00",
+      "exact_named_files": 44,
+      "staged_bytes_match_worktree": true,
+      "runtime_hashes_match": true,
+      "screenshot_hashes_match": true,
+      "engine_storage_python_lock_unchanged": true,
+      "main_unchanged": true,
+      "remotes": []
+    }
+  },
+  "changed_files": [
+    ".gitignore",
+    "HACKATHON_PROGRESS.md",
+    "README.md",
+    "backend/flowtrace/api/app.py",
+    "docs/ARCHITECTURE.md",
+    "docs/DEMO_SCENARIOS.md",
+    "docs/ROADMAP.md",
+    "docs/T05_WORKSPACE.md",
+    "docs/T05_WORKSPACE_PLAN.md",
+    "docs/evidence/T05_VERIFICATION.json",
+    "scripts/export_web_schemas.py",
+    "scripts/t05_browser_backend.py",
+    "scripts/t05_browser_fixtures.py",
+    "tests/test_web_boundary.py",
+    "web/DESIGN.md",
+    "web/PRODUCT.md",
+    "web/app/globals.css",
+    "web/app/layout.tsx",
+    "web/app/page.tsx",
+    "web/components/evidence-inspector.tsx",
+    "web/components/flow-graph.tsx",
+    "web/components/intake.tsx",
+    "web/components/investigation.tsx",
+    "web/components/workspace.tsx",
+    "web/e2e/workspace.spec.ts",
+    "web/lib/api.ts",
+    "web/lib/evidence-format.ts",
+    "web/lib/generated.ts",
+    "web/lib/request-gate.ts",
+    "web/lib/response-validation.ts",
+    "web/lib/schema.json",
+    "web/lib/transport.ts",
+    "web/lib/use-workspace.ts",
+    "web/next-env.d.ts",
+    "web/next.config.ts",
+    "web/package-lock.json",
+    "web/package.json",
+    "web/playwright.config.ts",
+    "web/postcss.config.mjs",
+    "web/scripts/generate-types.mjs",
+    "web/tests/api.test.ts",
+    "web/tests/evidence-format.test.ts",
+    "web/tests/request-gate.test.ts",
+    "web/tsconfig.json"
+  ],
+  "code_and_config_sha256": {
+    "backend/flowtrace/api/app.py": "9753c4bc5f6e03bea4f33f3ba1f10fd7379bc3c33f29ca0a071794795c2336d6",
+    "scripts/export_web_schemas.py": "ddc018e89a0a54aba314c86da24d2e503eaa0b7ed6ff7cbca40f29695d0daafe",
+    "scripts/t05_browser_backend.py": "927e0b2f7162c7d273620bd3271b8e04f8d17a5285167f45d50868f32abcb806",
+    "scripts/t05_browser_fixtures.py": "3b151df30677598cc0138a89ceee3a4cfe1d01d04ad7a9798c1a2a9d48e34c69",
+    "tests/test_web_boundary.py": "7ac94a054ab42ff97be9a062009804f39f16c3542503d12074a2bc1a4e2adbe8",
+    "web/app/globals.css": "d539250f8aab4654645b8397ced0ac5836dfb7b532c9cf1ff6494b49423fe1b8",
+    "web/app/layout.tsx": "8313e3b520de2cfdfa3ca21f8ba660ec10557d00f91cdf93c9e58152f440c34d",
+    "web/app/page.tsx": "4e9aef9ee91fba742506e76593a7765169c50393748fec7d2ab4d07cba589ea9",
+    "web/components/evidence-inspector.tsx": "2703cfd0c52c62120fb58a935f00275058f3bcf83e7cd55413590c725c00bc11",
+    "web/components/flow-graph.tsx": "068734b0819c93a71a4d9eb7b81de8631e0c68db93c94c47ce4f5b6b3db4e29f",
+    "web/components/intake.tsx": "365586d2550c06335bdfc535701a54e7e0fe8840051b5f2ab4483149cc3129b2",
+    "web/components/investigation.tsx": "b410e3e1d8a7060f7db292495dd39921231227c7458acf0e1af9f696c2f0007c",
+    "web/components/workspace.tsx": "c8f15bb83b4057f052d4412af19fe5502f9a6174219d55295b33283624a29034",
+    "web/e2e/workspace.spec.ts": "925fb8edfa55bbc26bcbfd72d3761f2f8786cc54c3c21f925e1dcd098a11c6b6",
+    "web/lib/api.ts": "deaaeb557cb8f2c1363bf9d001b8a0ffb23fcf6f9976c17fbf0b4d19d7bd8957",
+    "web/lib/evidence-format.ts": "b96a3b66252255314591a48e95e931ff2a61e594818f33ad82673467e42df3f8",
+    "web/lib/generated.ts": "44c6778197f3ecb95af740ace3cb289f00286c4475b22507960052b910a885b4",
+    "web/lib/request-gate.ts": "eee53e2ea975b85f8231f1c4b25606168e31a87deee2e066c41d5e95ce4dc250",
+    "web/lib/response-validation.ts": "b47a138252150d6ab9622d6ebe969eb3cedc091e7c528ebc44e85db8e4f3f73f",
+    "web/lib/schema.json": "1673c8581a0858663dbe6cbe8c2a70b028b4b877b6cd7da6e32dc5911a180b9e",
+    "web/lib/transport.ts": "a10a6914b3039f6e41a88bc30f8a38691d2623856c00aa1d36972c6e42fdf7fc",
+    "web/lib/use-workspace.ts": "92e6b098580f1454bec23084eefd34c29e2ee0e3de3276b8ccaf631744137dd9",
+    "web/next-env.d.ts": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b",
+    "web/next.config.ts": "1ad0c23eb70c2c7f97555bf2d608a536e7306ba2883be148111f667de492357e",
+    "web/package-lock.json": "c7a27e2fa69e316d6a2efe610cf80bf16ac64bf698c314a8bc769b6cbcfa2511",
+    "web/package.json": "4fd9a3918f9cdcb66c8f6e6cacb1c8fbc0271aa71f85ea6049368849ab4ce9f1",
+    "web/playwright.config.ts": "e86b51ea6e663e3bec1267553f2d727b9f12b5fddf98bf0bedb0eb259fe712fe",
+    "web/postcss.config.mjs": "a1a188221f064d964dd9958c3d48b0c23252fabbeb6099d95ee8e15c764718b0",
+    "web/scripts/generate-types.mjs": "2d4ab786273923118b2eaa6b49023a42c662f457e8fffa621bffe8f619493aa5",
+    "web/tests/api.test.ts": "96fc7c17b8c6604ed729a0840031e51d8dfd67a5ff8d6dd3c1383ae4eabd44e4",
+    "web/tests/evidence-format.test.ts": "7f652106634fcd36d4fa33a14453daca0c0ff81199b5af810d81798ca3767646",
+    "web/tests/request-gate.test.ts": "f5c0a3b500b2fde42858397365432ffed9be2f4a4ef0c6e731ff4ab47c8f161e",
+    "web/tsconfig.json": "7936710e0941d67b7ad94d3387b5ebcd3a5c526a40f1c8f5a8c1f4601ca43624"
+  },
+  "screenshots_sha256": {
+    "output/playwright/screenshots/backend-unavailable.png": "404b1320ca579568223ee5603aaf1196f21ac4ea2d7e93384d311b8f9f04d1a7",
+    "output/playwright/screenshots/d01-contract-expectation.png": "9c2b83f0b9138f906f36fe8bffa1f3b1876be39858c56255cbfe3ff563244ce2",
+    "output/playwright/screenshots/d01-investigation.png": "bcda99525659017308b422900ed61f57e7c2d6c3e0bfa26a3e43c248ee28ccb4",
+    "output/playwright/screenshots/d01-observed-evidence.png": "a346f7648d859b0a3e3e580e2864537dd9507cd9f3fd061fbf581adb3fd8deab",
+    "output/playwright/screenshots/d01-transaction-flow.png": "514b14a32153cfc6077b895c2252f7d652c2f6e7c155ffe5b14c09ca04750560",
+    "output/playwright/screenshots/d01-understand-it.png": "5058186ce72af336e85bcd877dfa6aace90f5717987eabe3b1ace0669751ea22",
+    "output/playwright/screenshots/d02-supported-checks.png": "9ec5aef1382d0b94fa2f637fbf33fd1bbedb1fafbeb5e10f7514c260d5d19ab1",
+    "output/playwright/screenshots/evidence-unavailable.png": "1b18ea559c049d1f5ae2b29ce08f2af4b35a06d87c8b166ce661811e913610c9",
+    "output/playwright/screenshots/hostile-labels-inert.png": "3e9c8cf0cdb37dd451b9a8da2029399d93117577b74ecc2d599a07a5de61c680",
+    "output/playwright/screenshots/insufficient-evidence.png": "8f3d1082feb53ca0084ef071ad6fa5346525dd9ce4cdf861e57efd29e6351978",
+    "output/playwright/screenshots/mobile-investigation.png": "c952905c99cf7f34613cf24aaa6ba34ec9ed13e9ded518f2ec01d6ba9aa8ad13",
+    "output/playwright/screenshots/stale-revision.png": "7f4b300d35526122a333d7842f5762521a29449b228d516deb3a6b19cd59f3d2"
+  },
+  "run_artifacts_sha256": {
+    "artifacts/t05/final-1.log": "0cb88bf376cf539765540cc9a41d28182d4b681d8aa30635c05962375454c6e6",
+    "artifacts/t05/final-2.log": "b59212dbb688c6b12e51328a38205169f885406fe90af016ee07439492c15745",
+    "artifacts/t05/final-3.log": "b18351758abd37f56c3afee2334c7f6117b7e7d1941a43918447f39d34bebe64",
+    "artifacts/t05/final-4.log": "8cac09942ed2cac52a0b74cdff2fe3adcc00a06e47846f04abef2ef5c6093800",
+    "artifacts/t05/final-5.log": "0b2fb9911aa6a012f135d637745731eece709346ebc44c256ac84d7a199e824a",
+    "artifacts/t05/final-6.log": "1c8b4f047a6ece9c434c078704813b150204eebddb33aadadc3eec0ce9c1454e",
+    "artifacts/t05/final-7.log": "7ee139d4c2a3509c27aa52d31b3fec451bab633fd484ed97183ba5f30a9e99bc",
+    "artifacts/t05/final-8.log": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+    "artifacts/t05/final-9.log": "5e2169f561a140063ff9e71af0a256e10f5f2983f5d0f8033fe0e28134e63174",
+    "artifacts/t05/backend-final.xml": "f7c013c040766ffd9eac45b760509899320a1d202151f0c9de2dd202afaa3716",
+    "artifacts/t05/playwright.json": "cb2c217223dfae83b432f54de60da7256cfb73f8de09c02667fc44d0474c56d3",
+    "artifacts/t05/accessibility.json": "75b1b15cedf6491add9249e591ec264cc0ce04bb9d32dc7f71050507a51842bc"
+  },
+  "review": "Read-only reviewer findings addressed; source roles, identity, precision, recovery, focus and responsive tests verified.",
+  "limits": [
+    "Chromium on Windows only",
+    "Manual screen-reader NOT RUN",
+    "T06 service execution NOT RUN",
+    "T07 performance/full release NOT RUN",
+    "Inherited mapping/schema limits",
+    "No external AI account required",
+    "No push, merge, deploy, publish or submission"
+  ],
+  "pre_event_disclosure": "Separate November 16 private prototype remains disclosed and was not accessed or imported. LATE_CAPTURE unchanged.",
+  "additional_verification": {
+    "recorded_at": "2026-11-21T17:35:36.793197-06:00",
+    "reason": "Strengthened selector unit test with a schema-valid positive control, then identity-only mismatch; no runtime code changed.",
+    "commands": [
+      {
+        "command": "npm.cmd --prefix web run test:unit",
+        "exit_code": 0,
+        "passed": 8,
+        "failed": 0
+      },
+      {
+        "command": "npm.cmd --prefix web run typecheck",
+        "exit_code": 0
+      }
+    ]
+  }
+}

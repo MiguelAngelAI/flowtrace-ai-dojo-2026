@@ -1,5 +1,7 @@
 # Synthetic Demonstration and Evaluation Plan
 
+**T05 event update, 2026-11-21:** the standalone Next.js workspace consumes the shared REST engine with import, transaction graph, findings, exact evidence and Understand It. See [setup, real browser verification and limitations](T05_WORKSPACE.md). Main remains unchanged. T06 has not started; older notices below are historical snapshots.
+
 **T03 event update:** D01?D06/D08?D09 reconstruction controls now run against persisted synthetic observations. [T03 verification](T03_VERIFICATION.md) records exact graph/uncertainty assertions and computed D01/D02 edge metrics. These saved observations do not replace or claim T06 executed service runs, UI or product MCP demonstrations.
 
 **T02 event update:** D07 and intake portions of D10/D12 now have executed tests, along with persisted T01 controls; see [T02 results and exclusions](T02_VERIFICATION.md). Full transaction, browser, product MCP and three-service scenarios remain later gates.

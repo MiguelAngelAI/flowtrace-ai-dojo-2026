@@ -44,3 +44,8 @@ imports/
 raw_evidence/
 playwright-report/
 test-results/
+
+# Local frontend verification outputs
+*.tsbuildinfo
+output/playwright/
+.impeccable/

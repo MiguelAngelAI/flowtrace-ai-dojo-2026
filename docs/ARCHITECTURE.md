@@ -1,5 +1,7 @@
 # Architecture and Decision Record
 
+**T05 event update, 2026-11-21:** the standalone Next.js workspace consumes the shared REST engine with import, transaction graph, findings, exact evidence and Understand It. See [setup, real browser verification and limitations](T05_WORKSPACE.md). Main remains unchanged. T06 has not started; older notices below are historical snapshots.
+
 **T04 event update:** shared REST and exactly three official-SDK stdio tools are implemented and tested against a fixed authenticated local backend. See [configuration, verification and limitations](T04_INTERFACES.md). T05 has not started; main remains unchanged. Earlier notices below are dated snapshots.
 
 **T03 event update:** the shared `TransactionService` performs read-only analysis over immutable T02 revisions, with typed graph/findings and no new REST/MCP routes. Analysis caching/persistence is deferred; deterministic recomputation preserves historical input semantics. See [implemented boundaries](T03_TRANSACTIONS.md) and [verification](T03_VERIFICATION.md).

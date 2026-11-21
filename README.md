@@ -1,5 +1,7 @@
 # FlowTrace AI — planning preview
 
+**T05 event update, 2026-11-21:** the standalone Next.js workspace consumes the shared REST engine with import, transaction graph, findings, exact evidence and Understand It. See [setup, real browser verification and limitations](docs/T05_WORKSPACE.md). Main remains unchanged. T06 has not started; older notices below are historical snapshots.
+
 **T04 event update:** shared REST and exactly three official-SDK stdio tools are implemented and tested against a fixed authenticated local backend. See [configuration, verification and limitations](docs/T04_INTERFACES.md). T05 has not started; main remains unchanged. Earlier notices below are dated snapshots.
 
 **T03 event branch:** deterministic transaction catalog/reconstruction, explicit and inferred relationships, conditional workflows, evidence-backed graph, safe Mermaid and Technical explanations are implemented in the shared Python service. See [semantics](docs/T03_TRANSACTIONS.md) and [actual verification](docs/T03_VERIFICATION.md). No T04 transport/UI work or publication is included.
