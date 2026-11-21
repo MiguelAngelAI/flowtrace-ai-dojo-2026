@@ -46,6 +46,8 @@ class CapturedValue(Model):
 
 class Message(Model):
     body: CapturedValue | None = None
+    headers: CapturedValue | None = None
+    query: CapturedValue | None = None
     status: int | None = Field(default=None, ge=100, le=599)
 
 
@@ -128,6 +130,6 @@ class OperationAnalysis(Model):
     evidence: tuple[EvidenceRef, ...]
     limitations: tuple[str, ...] = (
         "T01 validates one selected operation body, not a transaction or an executed fix.",
-        "Parameters, security schemes, workflow, correlation and persistence are not evaluated.",
-        "Inputs must be sanitized; general intake/redaction is deferred to T02.",
+        "Parameters, security schemes, workflow and correlation are not evaluated.",
+        "Direct in-memory callers must sanitize inputs; persisted intake supplies sanitized projections.",
     )

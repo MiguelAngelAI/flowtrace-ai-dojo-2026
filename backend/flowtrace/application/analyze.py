@@ -22,7 +22,7 @@ def analyze_operation(observation: JsonDocument, contract: JsonDocument | None) 
     event = CanonicalEvent(
         event_type=observed.event_type, direction=observed.direction,
         http=HTTPObservation(method=http.method, path=http.path) if http else None,
-        id=identifier(observation.investigation_id, observation.source_id, observation.sha256, observation.service, observation.environment, ""),
+        id=identifier(observation.investigation_id, observation.source_id, observation.sha256, observation.service, observation.environment, root_ref.evidence_id),
         investigation_id=observation.investigation_id, revision=observation.revision,
         service=ServiceBinding(name=observation.service, environment=observation.environment),
         source_evidence=(root_ref,),
@@ -40,7 +40,7 @@ def analyze_operation(observation: JsonDocument, contract: JsonDocument | None) 
         refs = tuple(evidence[k] for k in sorted(evidence))
         return OperationAnalysis(
             analysis_id=identifier("0.1.0", observation.investigation_id, observation.revision,
-                                   observation.source_id, observation.sha256,
+                                   observation.source_id, observation.sha256, root_ref.evidence_id,
                                    contract.source_id if contract else None,
                                    contract.sha256 if contract else None,
                                    observation.service, observation.environment,

@@ -1,5 +1,7 @@
 # FlowTrace AI — planning preview
 
+**T02 event branch:** JSON/JSONL intake, redaction, immutable SQLite revisions and guarded local REST retrieval are implemented and tested. See [setup and mapping](docs/T02_INTAKE.md) and [executed checks](docs/T02_VERIFICATION.md). Main is unchanged; no transaction graph, product MCP tools or UI are claimed.
+
 **Competitive branch update, 2026-11-20:** T01 now provides a tested deterministic OpenAPI body-validation foundation. See [setup, acceptance evidence and limits](docs/T01_FOUNDATION_RECORD.md). Main remains the published documentation baseline; the historical planning status below does not describe this event branch. No complete application or executed integration fix is claimed.
 
 **T00.6 publication candidate:** this is an independent snapshot of the approved T00.5 documents, with one clean initial commit and no original Git history. Prior T01 work remains disclosed. Read [PUBLIC_BASELINE.md](PUBLIC_BASELINE.md) for provenance, the exact publication inventory and the current publication/event-development procedure. Nothing has been published.

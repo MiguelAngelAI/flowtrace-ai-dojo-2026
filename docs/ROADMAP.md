@@ -1,5 +1,7 @@
 # Three-Day Implementation Roadmap
 
+**T02 event update, 2026-11-20:** canonical persisted intake passed on `codex/event-20261120`; see [actual T02 results](T02_VERIFICATION.md). T03 is eligible only after separate authorization and has not started. Main remains unchanged. Earlier status notices below are dated snapshots.
+
 **Event status, 2026-11-20:** canonical T01 passed on `codex/event-20261120`; see [verification and limits](T01_FOUNDATION_RECORD.md). T02 and subsequent tasks have not started. Main remains unchanged; the task contracts below retain their scope and dependency order.
 
 Status: proposed public-branch execution plan. Main contains documentation only. T01 was developed separately before the event; its historical completion and pending corrections do not constitute an accepted implementation on main. T02–T13 are not started. Dates and times use America/Costa_Rica (UTC−06:00). See [HACKATHON_RUNBOOK.md](HACKATHON_RUNBOOK.md) for the T00.5 branch/dependency gate.

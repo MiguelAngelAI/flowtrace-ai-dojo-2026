@@ -82,7 +82,9 @@ def parse_json(raw):
                 stack.extend((x, depth + 1) for x in node)
         canonical(data)  # rejects malformed surrogate strings, too
         return data
-    except (UnicodeError, RecursionError, json.JSONDecodeError) as exc:
+    except InputError:
+        raise
+    except (UnicodeError, RecursionError, ValueError) as exc:
         raise InputError("Invalid UTF-8 JSON") from exc
 
 

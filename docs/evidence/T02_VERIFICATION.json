@@ -1,0 +1,112 @@
+{
+  "task": "T02",
+  "phase": "event",
+  "recorded_at": "2026-11-20T18:38:46.242616-06:00",
+  "timezone": "America/Costa_Rica",
+  "base_commit": "9d96f933b653564de7c082d5958b0c5c5c5cbb13",
+  "main_unchanged": "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+  "suites": {
+    "t01-gate": {
+      "tests": "105",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "4.196"
+    },
+    "first": {
+      "tests": "165",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "12.496"
+    },
+    "review": {
+      "tests": "182",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "15.403"
+    },
+    "final": {
+      "tests": "195",
+      "errors": "0",
+      "failures": "1",
+      "skipped": "0",
+      "time": "18.050"
+    },
+    "accepted": {
+      "tests": "195",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "18.675"
+    },
+    "fresh": {
+      "tests": "195",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "16.756"
+    }
+  },
+  "python": "3.12.6",
+  "dependencies": {
+    "fastapi": "0.165.0",
+    "annotated-doc": "0.0.7",
+    "starlette": "1.10.0",
+    "uvicorn": "0.54.0",
+    "python-multipart": "0.0.34",
+    "pydantic": "2.14.4",
+    "mcp": "2.3.0",
+    "pytest": "9.2.0",
+    "anyio": "4.16.0"
+  },
+  "implementation_sha256": {
+    "backend/flowtrace/adapters/evidence.py": "dc9b7066fba0ce737b1c6a3f1218a24d9528b18e64abc4fb7b28216e42e14c51",
+    "backend/flowtrace/adapters/intake.py": "c349bade7a814c53d9be7b76461e161ca6994aa476c7e1eaeebe58a364ae7aeb",
+    "backend/flowtrace/adapters/redaction.py": "e662776119e95175339758373d4bfdd8979a6800c920a3ea8c4180251d8f5daf",
+    "backend/flowtrace/adapters/sqlite.py": "dc1a80b7654302d4d80199b95e021ef8cf087d35d4b13719b9fa734651718c01",
+    "backend/flowtrace/api/__init__.py": "0f53ac96d01d10d78aa696441c29bb3ea85c6fdd71bb903ae908421736eb6c0d",
+    "backend/flowtrace/api/app.py": "b7c2572a025e34ed69e19d653a39e0a1f4ab9b91353b0bb6f3d9d147d1f1bdd5",
+    "backend/flowtrace/application/analyze.py": "7fcbd92f01728e48aa6f706a7e62ea1ae1ea17c5dd659ce946981a88a165011b",
+    "backend/flowtrace/application/intake.py": "08a155e54a02d0f32c3633439df90c408a22ff5b59d308d261af78a1f77b7c6d",
+    "backend/flowtrace/domain/intake.py": "7031df31bfe08b6b69c41b714dadbe115749079392d17638259eaa2e02cafc0c",
+    "backend/flowtrace/domain/models.py": "fea231791cce8f8fdcdb7c433dd2b5b07591724025edf54b963e8ef5f0709699",
+    "pyproject.toml": "e793f386af1e2521a817def723be8285d067f49b9a56d25e0e59f25329f2c21b",
+    "requirements-win-py312.lock": "8fc84ec44b11702a57c61940217f4d8cc27c162cab818b668ab56189afb98873",
+    "tests/test_intake.py": "bfb31df1a66660939b166e6218d5af6ce59b80736095febb22dd046a9be0a4e1"
+  },
+  "sdk_smoke": 0,
+  "scope": "ASGI in-process API, real temporary SQLite, independent Python process restart, actual SDK stdio subprocess; no HTTP listener, UI, product MCP or T03.",
+  "changed_files": [
+    "HACKATHON_PROGRESS.md",
+    "README.md",
+    "backend/flowtrace/adapters/evidence.py",
+    "backend/flowtrace/adapters/intake.py",
+    "backend/flowtrace/adapters/redaction.py",
+    "backend/flowtrace/adapters/sqlite.py",
+    "backend/flowtrace/api/__init__.py",
+    "backend/flowtrace/api/app.py",
+    "backend/flowtrace/application/analyze.py",
+    "backend/flowtrace/application/intake.py",
+    "backend/flowtrace/domain/intake.py",
+    "backend/flowtrace/domain/models.py",
+    "docs/ARCHITECTURE.md",
+    "docs/DEMO_SCENARIOS.md",
+    "docs/INVESTIGATION_ENGINE.md",
+    "docs/ROADMAP.md",
+    "docs/T02_INTAKE.md",
+    "docs/T02_VERIFICATION.md",
+    "docs/evidence/T02_VERIFICATION.json",
+    "pyproject.toml",
+    "requirements-win-py312.lock",
+    "tests/test_intake.py"
+  ],
+  "precommit_audit": {
+    "status": "PASS",
+    "local_markdown_links": 48,
+    "code_hashes_verified": 13,
+    "security_pattern_findings": 0,
+    "scope": "Heuristic pattern scan plus manual diff review and executed redaction/security tests; not universal secret detection."
+  }
+}
