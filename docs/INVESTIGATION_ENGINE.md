@@ -1,5 +1,7 @@
 # Investigation Engine Specification
 
+**T03 event update:** [actual reconstruction semantics](T03_TRANSACTIONS.md) implement transaction selection, conservative identifier relationships, explicit candidate configuration, conditional workflow states and typed evidence-backed results. Unknown bindings, conflicting witnesses and missing observations remain explicit; request/header/query parameter validation stays outside the inherited T01 body profile. `domain/transactions.py` owns the implemented result DTOs.
+
 **T02 event update:** [implemented intake mapping](T02_INTAKE.md) adds strict manifests, normalized stored events, redaction, source/record locators, revisioned selection and persisted evidence. The one-profile supported fields and deferred mapping fields are explicit there. Single-operation T01 projections retain persisted provenance; transaction correlation remains T03.
 
 **T01 implementation profile, 2026-11-20:** [actual foundation and limitations](T01_FOUNDATION_RECORD.md) now implement the one-operation body slice of this specification. `backend/flowtrace/domain/models.py` owns the strict DTOs. `OperationAnalysis` is deliberately narrower than the future transaction-wide `AnalysisResult` below: no graph, workflow or transaction correlation is claimed. `JsonDocument` holds immutable supplied bytes and declared case/revision/service/environment bindings; source-byte and excerpt digests plus RFC 6901 locators support verifiable evidence. Capture/event IDs are derived by the adapter, not accepted as trusted input evidence claims.

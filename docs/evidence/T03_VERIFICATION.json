@@ -1,0 +1,169 @@
+{
+  "task": "T03",
+  "status": "completed",
+  "phase": "event",
+  "recorded_at": "2026-11-20T19:08:55.287466-06:00",
+  "base_commit": "19d844f36d47a9357f54df21bfaca48300fefc60",
+  "main_unchanged": "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+  "suites": {
+    "t02-gate": {
+      "tests": "195",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "23.013"
+    },
+    "first": {
+      "tests": "36",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "9.074"
+    },
+    "review": {
+      "tests": "248",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "25.742"
+    },
+    "witness-review": {
+      "tests": "53",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "9.486"
+    },
+    "accepted": {
+      "tests": "249",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "27.396"
+    },
+    "fresh": {
+      "tests": "249",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "25.447"
+    },
+    "accepted-final": {
+      "tests": "253",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "31.126"
+    },
+    "fresh-final": {
+      "tests": "253",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "29.984"
+    },
+    "release": {
+      "tests": "253",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "32.152"
+    },
+    "fresh-release": {
+      "tests": "253",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "32.207"
+    }
+  },
+  "python": "3.12.6",
+  "dependencies": {
+    "pydantic": "2.14.4",
+    "fastapi": "0.165.0",
+    "mcp": "2.3.0",
+    "pytest": "9.2.0"
+  },
+  "dependencies_changed": false,
+  "sdk_smoke": {
+    "status": "PASS",
+    "transport": "stdio subprocess",
+    "mcp_version": "2.3.0",
+    "protocol_version": "2026-07-28",
+    "server": "FlowTrace T01 SDK compatibility",
+    "tool": "foundation_probe",
+    "input_schema_valid": true,
+    "output_schema_valid": true,
+    "round_trip": {
+      "received": 41,
+      "incremented": 42
+    },
+    "invalid_input_rejected": true,
+    "scope": "SDK compatibility only; no product tools or desktop host tested"
+  },
+  "correlation_metrics": [
+    {
+      "scenario": "D01",
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "scenario": "D02",
+      "true_positive": 5,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  ],
+  "metric_scope": "Only D01/D02 explicit synthetic ground-truth edges; not production accuracy or T06 service execution.",
+  "implementation_sha256": {
+    "backend/flowtrace/application/transactions.py": "febfb8adf38e50754bf5b7475c35fe3fd252a3c43eca8e0b333cd76b26792077",
+    "backend/flowtrace/domain/correlation.py": "dea814b69a702ef1cf234ca73c0cb5ea873bd84272789adb48eba72651c1a798",
+    "backend/flowtrace/domain/transactions.py": "592fc9f435c54b8cf76b782e15eebcb366e129af869e88cc34ae2a875ed01016",
+    "tests/test_transactions.py": "19b208c32bb6606038e796f72e09ee9961fef6f06ecb699ee4859c77d4cc2446"
+  },
+  "changed_files": [
+    "HACKATHON_PROGRESS.md",
+    "README.md",
+    "backend/flowtrace/application/transactions.py",
+    "backend/flowtrace/domain/correlation.py",
+    "backend/flowtrace/domain/transactions.py",
+    "docs/ARCHITECTURE.md",
+    "docs/DEMO_SCENARIOS.md",
+    "docs/INVESTIGATION_ENGINE.md",
+    "docs/ROADMAP.md",
+    "docs/T03_TRANSACTIONS.md",
+    "docs/T03_VERIFICATION.md",
+    "docs/evidence/T03_VERIFICATION.json",
+    "tests/test_transactions.py"
+  ],
+  "precommit_audit": {
+    "status": "PASS",
+    "files": [
+      "HACKATHON_PROGRESS.md",
+      "README.md",
+      "backend/flowtrace/application/transactions.py",
+      "backend/flowtrace/domain/correlation.py",
+      "backend/flowtrace/domain/transactions.py",
+      "docs/ARCHITECTURE.md",
+      "docs/DEMO_SCENARIOS.md",
+      "docs/INVESTIGATION_ENGINE.md",
+      "docs/ROADMAP.md",
+      "docs/T03_TRANSACTIONS.md",
+      "docs/T03_VERIFICATION.md",
+      "docs/evidence/T03_VERIFICATION.json",
+      "tests/test_transactions.py"
+    ],
+    "local_markdown_links": 56,
+    "security_pattern_findings": [],
+    "code_hashes_verified": 4,
+    "fresh_wheel_bytes_match": true,
+    "main_unchanged": true,
+    "private_prototype_accessed": false,
+    "scope": "Heuristic credential/personal-path scan, scoped code review and executed tests; not universal secret detection."
+  }
+}

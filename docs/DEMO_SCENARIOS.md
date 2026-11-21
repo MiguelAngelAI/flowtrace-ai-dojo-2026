@@ -1,5 +1,7 @@
 # Synthetic Demonstration and Evaluation Plan
 
+**T03 event update:** D01?D06/D08?D09 reconstruction controls now run against persisted synthetic observations. [T03 verification](T03_VERIFICATION.md) records exact graph/uncertainty assertions and computed D01/D02 edge metrics. These saved observations do not replace or claim T06 executed service runs, UI or product MCP demonstrations.
+
 **T02 event update:** D07 and intake portions of D10/D12 now have executed tests, along with persisted T01 controls; see [T02 results and exclusions](T02_VERIFICATION.md). Full transaction, browser, product MCP and three-service scenarios remain later gates.
 
 **T01 implementation update:** the saved synthetic invalid/valid/uncaptured body controls and dialect/security regressions now exist; see [actual results](T01_FOUNDATION_RECORD.md). The full three-service D01/D02 executions and transaction/UI/MCP-product scenarios below remain future work. The control script does not execute an integration fix.

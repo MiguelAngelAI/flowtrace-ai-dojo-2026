@@ -1,5 +1,7 @@
 # FlowTrace AI — planning preview
 
+**T03 event branch:** deterministic transaction catalog/reconstruction, explicit and inferred relationships, conditional workflows, evidence-backed graph, safe Mermaid and Technical explanations are implemented in the shared Python service. See [semantics](docs/T03_TRANSACTIONS.md) and [actual verification](docs/T03_VERIFICATION.md). No T04 transport/UI work or publication is included.
+
 **T02 event branch:** JSON/JSONL intake, redaction, immutable SQLite revisions and guarded local REST retrieval are implemented and tested. See [setup and mapping](docs/T02_INTAKE.md) and [executed checks](docs/T02_VERIFICATION.md). Main is unchanged; no transaction graph, product MCP tools or UI are claimed.
 
 **Competitive branch update, 2026-11-20:** T01 now provides a tested deterministic OpenAPI body-validation foundation. See [setup, acceptance evidence and limits](docs/T01_FOUNDATION_RECORD.md). Main remains the published documentation baseline; the historical planning status below does not describe this event branch. No complete application or executed integration fix is claimed.
