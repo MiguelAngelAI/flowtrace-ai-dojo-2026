@@ -1,5 +1,7 @@
 # FlowTrace AI — planning preview
 
+**T04 event update:** shared REST and exactly three official-SDK stdio tools are implemented and tested against a fixed authenticated local backend. See [configuration, verification and limitations](docs/T04_INTERFACES.md). T05 has not started; main remains unchanged. Earlier notices below are dated snapshots.
+
 **T03 event branch:** deterministic transaction catalog/reconstruction, explicit and inferred relationships, conditional workflows, evidence-backed graph, safe Mermaid and Technical explanations are implemented in the shared Python service. See [semantics](docs/T03_TRANSACTIONS.md) and [actual verification](docs/T03_VERIFICATION.md). No T04 transport/UI work or publication is included.
 
 **T02 event branch:** JSON/JSONL intake, redaction, immutable SQLite revisions and guarded local REST retrieval are implemented and tested. See [setup and mapping](docs/T02_INTAKE.md) and [executed checks](docs/T02_VERIFICATION.md). Main is unchanged; no transaction graph, product MCP tools or UI are claimed.

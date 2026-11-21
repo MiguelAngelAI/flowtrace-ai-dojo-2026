@@ -25,13 +25,9 @@ from flowtrace.domain.models import Model
 MAX_REQUEST = MAX_BYTES + 256 * 1024
 
 
-class Envelope(Model):
-    schema_version: str = "1.0"
-    request_id: str
-    investigation_id: str | None = None
-    revision: int | None = None
-    data: JsonValue = None
-    error: str | None = None
+from flowtrace.domain.transport import Envelope, AnalysisRequest
+from flowtrace.application.transactions import TransactionService
+from flowtrace.application.bundles import load_demo, delete_case
 
 
 def response(request, data=None, error=None, status=200):
@@ -65,10 +61,10 @@ class Boundary:
             return await reject("FORBIDDEN", 403)
         if scope["method"] == "OPTIONS" and origin:
             requested = headers.get(b"access-control-request-headers", b"").lower().split(b",")
-            if headers.get(b"access-control-request-method") not in (b"GET", b"POST") or any(x.strip() not in (b"authorization", b"content-type", b"") for x in requested):
+            if headers.get(b"access-control-request-method") not in (b"GET", b"POST", b"DELETE") or any(x.strip() not in (b"authorization", b"content-type", b"") for x in requested):
                 return await reject("FORBIDDEN", 403)
             return await Response(status_code=204, headers={"Access-Control-Allow-Origin": origin.decode(),
-                "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Vary": "Origin"})(scope, receive, send)
+                "Access-Control-Allow-Methods": "GET, POST, DELETE", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Vary": "Origin"})(scope, receive, send)
         if not hmac.compare_digest(headers.get(b"authorization", b""), b"Bearer " + self.token):
             return await reject("FORBIDDEN", 403)
         if b"content-encoding" in headers:
@@ -188,7 +184,10 @@ def create_app(path=None, *, token=None):
 
     @app.get("/api/v1/investigations/{case_id}", response_model=Envelope)
     async def get_case(case_id: str, request: Request):
-        return response(request, service.get_case(case_id, revision_value(request)))
+        data = service.get_case(case_id, revision_value(request))
+        for kind in ("operations", "transactions"):
+            data[kind] = page(case_id, data["revision"], kind, None, 50)
+        return response(request, data)
 
     @app.get("/api/v1/investigations/{case_id}/evidence", response_model=Envelope)
     async def evidence(case_id: str, request: Request):
@@ -197,32 +196,55 @@ def create_app(path=None, *, token=None):
         return response(request, dict(investigation_id=case_id, revision=revision,
                                      evidence=service.evidence(case_id, revision, ids), truncated=False))
 
-    @app.get("/api/v1/investigations/{case_id}/operations", response_model=Envelope)
-    async def operations(case_id: str, request: Request):
-        revision = revision_value(request, required=True)
-        items = service.catalog(case_id, revision)
+    def page(case_id, revision, kind, cursor, limit):
+        if not 1 <= limit <= 200:raise IntakeError()
+        if kind == "operations":
+            items = service.catalog(case_id, revision)
+            extra = {}
+        else:
+            catalog = TransactionService(service).catalog(case_id, revision)
+            items = [entry.model_dump(mode="json") for entry in catalog.entries]
+            extra = {"unassigned_count":len(catalog.unassigned_event_ids),"excluded_example_count":len(catalog.excluded_example_ids)}
+        offset = 0
         try:
-            limit = int(request.query_params.get("limit", "50"))
-            if not 1 <= limit <= 200:
-                raise ValueError
-            cursor = request.query_params.get("cursor")
-            offset = 0
             if cursor:
+                if len(cursor)>2048:raise ValueError
                 raw = base64.urlsafe_b64decode(cursor.encode())
                 payload, signature = raw[:-32], raw[-32:]
-                if not hmac.compare_digest(signature, hmac.digest(token.encode(), payload, "sha256")):
-                    raise ValueError
-                cursor_case, cursor_revision, offset = json.loads(payload)
-                if (cursor_case, cursor_revision) != (case_id, revision) or type(offset) is not int or not 0 <= offset < len(items):
-                    raise ValueError
-        except (ValueError, TypeError, UnicodeError):
-            raise IntakeError() from None
+                if not hmac.compare_digest(signature,hmac.digest(token.encode(),payload,"sha256")):raise ValueError
+                cid, rev, catalog_kind, offset = json.loads(payload)
+                if (cid,rev,catalog_kind)!=(case_id,revision,kind) or type(offset) is not int or not 0 <= offset < len(items):raise ValueError
+        except (ValueError,TypeError,UnicodeError):raise IntakeError() from None
         next_cursor = None
-        if offset + limit < len(items):
-            payload = canonical([case_id, revision, offset + limit])
-            next_cursor = base64.urlsafe_b64encode(payload + hmac.digest(token.encode(), payload, "sha256")).decode()
-        return response(request, dict(investigation_id=case_id, revision=revision,
-                                     operations=items[offset:offset + limit], next_cursor=next_cursor, truncated=next_cursor is not None))
+        if offset+limit<len(items):
+            payload=canonical([case_id,revision,kind,offset+limit])
+            next_cursor=base64.urlsafe_b64encode(payload+hmac.digest(token.encode(),payload,"sha256")).decode()
+        return dict(investigation_id=case_id,revision=revision,**{kind:items[offset:offset+limit]},next_cursor=next_cursor,truncated=next_cursor is not None,**extra)
+
+    @app.get("/api/v1/investigations/{case_id}/operations", response_model=Envelope)
+    @app.get("/api/v1/investigations/{case_id}/transactions", response_model=Envelope)
+    async def catalog_route(case_id: str, request: Request):
+        try:limit=int(request.query_params.get("limit","50"))
+        except ValueError:raise IntakeError() from None
+        return response(request,page(case_id,revision_value(request,required=True),request.url.path.rsplit("/",1)[-1],request.query_params.get("cursor"),limit))
+
+    @app.post("/api/v1/investigations/{case_id}/analyses", response_model=Envelope)
+    async def analyses(case_id: str, request: Request):
+        data=await json_model(request,AnalysisRequest)
+        result=TransactionService(service).analyze(case_id,data.revision,data.selector,data.config)
+        return response(request,result.model_dump(mode="json"))
+
+    @app.post("/api/v1/bundles/{bundle_id}/load", response_model=Envelope)
+    async def bundle(bundle_id: str, request: Request):
+        case=load_demo(service.store,bundle_id)
+        data=service.get_case(case)
+        for kind in ("operations","transactions"):data[kind]=page(case,data["revision"],kind,None,50)
+        return response(request,data)
+
+    @app.delete("/api/v1/investigations/{case_id}", response_model=Envelope)
+    async def remove(case_id: str, request: Request):
+        delete_case(service.store,case_id)
+        return response(request,dict(investigation_id=case_id,deleted=True))
     return app
 
 

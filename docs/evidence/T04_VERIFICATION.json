@@ -1,0 +1,109 @@
+{
+  "task": "T04",
+  "status": "completed",
+  "phase": "event",
+  "started": "2026-11-20T20:33:58.595156-06:00",
+  "verified_at": "2026-11-20T20:41:11.181360-06:00",
+  "base": "b5831962a5fe5f57ad6d7344b074e70f7537ee6f",
+  "suites": {
+    "gate": {
+      "tests": "253",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "27.164"
+    },
+    "first": {
+      "tests": "17",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.757"
+    },
+    "second": {
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "9.962"
+    },
+    "regression": {
+      "tests": "270",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "35.364"
+    },
+    "final": {
+      "tests": "272",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "37.221"
+    },
+    "fresh": {
+      "tests": "272",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "39.552"
+    },
+    "normalized-smoke": {
+      "tests": "19",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "10.298"
+    }
+  },
+  "sdk": {
+    "status": "PASS",
+    "protocol": "2026-07-28",
+    "tools": [
+      "get_evidence",
+      "investigate_failure",
+      "load_investigation"
+    ],
+    "parity": true,
+    "evidence_count": 6,
+    "authentication": true,
+    "isolation": true,
+    "backend_down": true
+  },
+  "sdk_version": "2.3.0",
+  "python": "3.12.6",
+  "dependencies_changed": false,
+  "desktop_client": "NOT RUN - no desktop host configured or claimed compatible",
+  "implementation_sha256": {
+    "backend/flowtrace/api/app.py": "1a9a814dcfa74e3fd1235f19b17e96df13eabb6f6c3bbeae9e785e196817e8bb",
+    "backend/flowtrace/domain/transport.py": "c7fa5cc45de986b3888c5ec300a8a9af91715789f6e15e48386241444865276c",
+    "backend/flowtrace/application/bundles.py": "bbccdb87449484aecdf49a5c884da1c5588484917564c187856967d37fcb38c0",
+    "backend/flowtrace/mcp/__init__.py": "bcade1b5b829ac49a4092a618ce8bb6ad9498369df2d9191abe47278d39b8617",
+    "backend/flowtrace/mcp/server.py": "afbe917b8e89be3bc4838869f55d7ca14f6f7807d8f7f318a47392797b84ebcd",
+    "tests/test_interfaces.py": "78ad21d45188f61f6a2e28f3cb7fec77b2c677b325b476f86f6ff95da288337d"
+  },
+  "changed_files": [
+    "HACKATHON_PROGRESS.md",
+    "README.md",
+    "backend/flowtrace/api/app.py",
+    "backend/flowtrace/application/bundles.py",
+    "backend/flowtrace/domain/transport.py",
+    "backend/flowtrace/mcp/__init__.py",
+    "backend/flowtrace/mcp/server.py",
+    "docs/ARCHITECTURE.md",
+    "docs/ROADMAP.md",
+    "docs/T04_INTERFACES.md",
+    "docs/evidence/T04_SCHEMAS.json",
+    "docs/evidence/T04_VERIFICATION.json",
+    "tests/test_interfaces.py"
+  ],
+  "audit": {
+    "local_markdown_links": 53,
+    "code_hashes": 6,
+    "fresh_wheel_matches": true,
+    "secret_pattern_findings": 0,
+    "reviewed_fixture_exception": "Synthetic malicious Windows user-directory input in tests only; no real personal path",
+    "scope": "Heuristic scan plus staged diff and executed security tests; not universal secret detection.",
+    "line_endings": "Precommit check caught CRLF in package docstring; normalized to LF with identical Python AST."
+  }
+}

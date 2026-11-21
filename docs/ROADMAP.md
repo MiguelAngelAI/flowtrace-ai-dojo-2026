@@ -1,5 +1,7 @@
 # Three-Day Implementation Roadmap
 
+**T04 event update:** shared REST and exactly three official-SDK stdio tools are implemented and tested against a fixed authenticated local backend. See [configuration, verification and limitations](T04_INTERFACES.md). T05 has not started; main remains unchanged. Earlier notices below are dated snapshots.
+
 **T03 event update, 2026-11-20:** canonical transaction reconstruction passed on `codex/event-20261120`; see [executed T03 gates](T03_VERIFICATION.md). T04 is eligible only after a separate instruction and has not started. Main remains unchanged; prior notices below are historical snapshots.
 
 **T02 event update, 2026-11-20:** canonical persisted intake passed on `codex/event-20261120`; see [actual T02 results](T02_VERIFICATION.md). T03 is eligible only after separate authorization and has not started. Main remains unchanged. Earlier status notices below are dated snapshots.

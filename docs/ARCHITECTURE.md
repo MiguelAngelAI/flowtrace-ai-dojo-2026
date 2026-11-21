@@ -1,5 +1,7 @@
 # Architecture and Decision Record
 
+**T04 event update:** shared REST and exactly three official-SDK stdio tools are implemented and tested against a fixed authenticated local backend. See [configuration, verification and limitations](T04_INTERFACES.md). T05 has not started; main remains unchanged. Earlier notices below are dated snapshots.
+
 **T03 event update:** the shared `TransactionService` performs read-only analysis over immutable T02 revisions, with typed graph/findings and no new REST/MCP routes. Analysis caching/persistence is deferred; deterministic recomputation preserves historical input semantics. See [implemented boundaries](T03_TRANSACTIONS.md) and [verification](T03_VERIFICATION.md).
 
 **T02 event update:** persisted intake and local REST guards are implemented on the competitive branch. SQLite uses bounded immutable JSON revision snapshots rather than prematurely split domain tables; see [implemented protocol and storage decision](T02_INTAKE.md) and [actual verification](T02_VERIFICATION.md). T03 analysis and product MCP/UI remain unimplemented.
