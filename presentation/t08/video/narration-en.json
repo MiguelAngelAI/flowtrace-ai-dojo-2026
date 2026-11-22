@@ -1,0 +1,128 @@
+{
+  "product": "FlowTrace AI",
+  "tagline": "Trace it. Understand it. Fix it.",
+  "status": "generated_and_rendered_with_actual_asr_timestamps",
+  "recorded_application_revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+  "original_scene_source": "presentation/t08/video/scenes.json",
+  "original_scene_commit": "3849b40df8d989b94fd7894b41c62aa1a0b445dc",
+  "original_scene_sha256": "9ee431e0e800674a9417e647d67687dbb9660df87a310cc1da216e9aff0fb3ba",
+  "voice_direction": {
+    "language": "English",
+    "delivery": "Natural, confident and clear; moderate pace, with short pauses around technical distinctions. No exaggerated advertising delivery.",
+    "pronunciation": {
+      "FlowTrace AI": "Flow Trace A I",
+      "MCP": "M C P",
+      "SDK": "S D K",
+      "OpenAPI": "Open A P I",
+      "JSON": "jay-son"
+    },
+    "voice_selection": "Choose an authorized stock voice after confirming its commercial rights and the account tier. Do not clone a person."
+  },
+  "generation_requirements": [
+    "Verify the account plan, voice permissions and provider terms for public promotional and Marketplace use before generating the release narration.",
+    "Supply a restricted credential through an environment variable or approved secret store, never source code, command arguments, transcripts or Git.",
+    "Generate one audio clip per scene and retain provider alignment data. Record the provider, model, voice ID, generation timestamp, tier and rights evidence.",
+    "Write new audio to a new directory. Preserve the original Zira audio and accepted T08 MP4 locally.",
+    "Recalculate scene durations from actual audio; regenerate captions/SRT from actual alignment, then render a new MP4 and check the complete output.",
+    "The reviewed script was synthesized in ten scenes. Final measured scene timings are in scenes.json. Captions use actual provider ASR word intervals with recorded submillisecond endpoint rounding; the original target timing below remains a planning record."
+  ],
+  "scenes": [
+    {
+      "id": "01",
+      "target_start_seconds": 0,
+      "target_duration_seconds": 12,
+      "image": "d01-graph.png",
+      "text": "An order failed. You can see the error, but the explanation is scattered. FlowTrace AI brings the transaction, its contract, and the supporting evidence into one local investigation workspace."
+    },
+    {
+      "id": "02",
+      "target_start_seconds": 12,
+      "target_duration_seconds": 17,
+      "image": "d01-graph.png",
+      "text": "This recording shows an executed sandbox run with synthetic data. Orders calls Payments. Payments rejects the request, and Orders returns an error. Open any observed node to inspect its captured source evidence. The graph includes only supported relationships."
+    },
+    {
+      "id": "03",
+      "target_start_seconds": 29,
+      "target_duration_seconds": 18,
+      "image": "d01-observation.png",
+      "text": "The selected finding identifies a required field: currency. Open the observation to inspect the captured Payments request. It contains an order identifier and an amount, but no currency. The source locator and hashes preserve where this observation came from."
+    },
+    {
+      "id": "04",
+      "target_start_seconds": 47,
+      "target_duration_seconds": 16,
+      "image": "d01-contract.png",
+      "text": "Now open the expectation. The selected OpenAPI contract requires currency. You can compare the captured request with that declared requirement. This verifies a specific contract discrepancy. It does not establish a complete root cause for every failure in the transaction."
+    },
+    {
+      "id": "05",
+      "target_start_seconds": 63,
+      "target_duration_seconds": 20,
+      "image": "d01-understand.png",
+      "text": "In Understand It, review what happened, what was expected, and what differs. Inspect the evidence and uncertainty, then read the next investigation step. The deterministic engine supplies these technical explanations. You can investigate this case in the standalone workspace without an external AI account."
+    },
+    {
+      "id": "06",
+      "target_start_seconds": 83,
+      "target_duration_seconds": 15,
+      "image": "d01-inventory.png",
+      "text": "The workflow runs Inventory only after successful payment. Here payment failed, so Inventory is not applicable. FlowTrace AI does not report it as an independent missing or failed step. That distinction helps you avoid investigating an unsupported failure."
+    },
+    {
+      "id": "07",
+      "target_start_seconds": 98,
+      "target_duration_seconds": 18,
+      "image": "d02-graph.png",
+      "text": "The developer harness corrects the controlled mapping and runs the services again from reset. Currency now reaches Payments. Payments and Inventory succeed, and Orders confirms. The corrected case shows six observed events and five supported relationships, with no violations in the supported checks."
+    },
+    {
+      "id": "08",
+      "target_start_seconds": 116,
+      "target_duration_seconds": 18,
+      "image": "d02-graph.png",
+      "text": "Schema compatibility alone does not verify a fix. Imported investigations still say not tested and schema only. The separate execution report records the corrected sandbox integration passing its assertions. Those assertions verify the exercised local flow. Production behavior remains untested."
+    },
+    {
+      "id": "09",
+      "target_start_seconds": 134,
+      "target_duration_seconds": 16,
+      "image": "uncertainty.png",
+      "text": "The same engine serves the visual workspace and three MCP tools. A real Python SDK client checks matching facts and evidence. Missing or ambiguous identifiers remain visible, so you can distinguish what the evidence supports from what still needs investigation."
+    },
+    {
+      "id": "10",
+      "target_start_seconds": 150,
+      "target_duration_seconds": 14,
+      "image": "d01-graph.png",
+      "text": "FlowTrace AI is a local prototype for developers and integration analysts. Planning and a separate prototype predate the event. This recording demonstrates the event release candidate, with synthetic evidence and explicit limits."
+    }
+  ],
+  "generation": {
+    "provider": "ElevenLabs",
+    "voice": "River",
+    "voice_id": "SAz9YHcvj6GT2YYXdXww",
+    "voice_category": "premade stock voice; no cloning",
+    "model_id": "eleven_multilingual_v2",
+    "transcription_model": "eleven_scribe_v1",
+    "response_capture_dates": [
+      "2026-11-22T01:40:40.143639-06:00",
+      "2026-11-22T01:45:33.068430-06:00",
+      "2026-11-22T01:45:33.000794-06:00",
+      "2026-11-22T01:45:33.068430-06:00",
+      "2026-11-22T01:45:34.771262-06:00",
+      "2026-11-22T01:45:33.878587-06:00",
+      "2026-11-22T01:45:33.951214-06:00",
+      "2026-11-22T01:45:34.015844-06:00",
+      "2026-11-22T01:45:34.712666-06:00",
+      "2026-11-22T01:45:34.748231-06:00"
+    ],
+    "generation_date": "2026-11-22",
+    "authentication": "Official ElevenLabs MCP through native Codex OAuth; no API credential in this project",
+    "audio_directory": "audio-elevenlabs",
+    "actual_video_duration_seconds": 175.019,
+    "caption_method": "Real ASR word timestamps matched to the reviewed script; no interpolated word timings",
+    "rights_review": "See THIRD_PARTY_NOTICES.md and release verification for the verified paid account and provider usage conditions. This record grants no additional rights.",
+    "human_listening": "NOT RUN; real provider ASR, waveform and complete audio/video decoding checked."
+  }
+}

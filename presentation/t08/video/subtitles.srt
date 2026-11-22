@@ -1,231 +1,239 @@
 1
-00:00:00,085 --> 00:00:02,955
-An order failed The error is visible
+00:00:00,000 --> 00:00:01,904
+An order failed. You can see the
 
 2
-00:00:02,955 --> 00:00:05,975
-but the explanation is scattered FlowTrace brings
+00:00:01,985 --> 00:00:05,108
+error, but the explanation is scattered. FlowTrace
 
 3
-00:00:05,975 --> 00:00:08,340
-the transaction its contract and the supporting
+00:00:05,166 --> 00:00:07,953
+AI brings the transaction, its contract, and
 
 4
-00:00:08,340 --> 00:00:11,425
-evidence into one local investigation workspace
+00:00:07,988 --> 00:00:10,426
+the supporting evidence into one local investigation
 
 5
-00:00:12,085 --> 00:00:13,730
-This is a recorded investigation of a
+00:00:10,484 --> 00:00:11,378
+workspace.
 
 6
-00:00:13,730 --> 00:00:18,375
-real synthetic sandbox run Orders calls Payments
+00:00:12,000 --> 00:00:14,752
+This recording shows an executed sandbox run
 
 7
-00:00:18,375 --> 00:00:20,915
-Payments rejects the request and Orders returns
+00:00:14,810 --> 00:00:18,374
+with synthetic data. Orders calls Payments. Payments
 
 8
-00:00:20,915 --> 00:00:23,420
-an error Every observed node links back
+00:00:18,420 --> 00:00:20,824
+rejects the request, and Orders returns an
 
 9
-00:00:23,420 --> 00:00:26,115
-to captured source evidence The graph does
+00:00:20,882 --> 00:00:23,691
+error. Open any observed node to inspect
 
 10
-00:00:26,115 --> 00:00:28,000
-not invent a missing hop
+00:00:23,726 --> 00:00:26,501
+its captured source evidence. The graph includes
 
 11
-00:00:29,085 --> 00:00:31,795
-The selected finding identifies a required field
+00:00:26,582 --> 00:00:28,533
+only supported relationships.
 
 12
-00:00:31,795 --> 00:00:34,620
-currency Open the observation to inspect the
+00:00:30,000 --> 00:00:33,030
+The selected finding identifies a required field:
 
 13
-00:00:34,620 --> 00:00:37,575
-actual Payments request It contains an order
+00:00:33,239 --> 00:00:36,060
+currency. Open the observation to inspect the
 
 14
-00:00:37,575 --> 00:00:40,785
-identifier and an amount but no currency
+00:00:36,107 --> 00:00:39,230
+captured Payments request. It contains an order
 
 15
-00:00:40,785 --> 00:00:42,675
-The source locator and hashes preserve where
+00:00:39,288 --> 00:00:41,807
+identifier and an amount, but no currency.
 
 16
-00:00:42,675 --> 00:00:44,735
-this observation came from
+00:00:42,318 --> 00:00:44,559
+The source locator and hashes preserve where
 
 17
-00:00:47,085 --> 00:00:50,450
-Now open the expectation The selected OpenAPI
+00:00:44,594 --> 00:00:46,347
+this observation came from.
 
 18
-00:00:50,450 --> 00:00:53,450
-contract requires currency This is a traceable
+00:00:47,000 --> 00:00:50,564
+Now open the expectation. The selected OpenAPI
 
 19
-00:00:53,450 --> 00:00:55,450
-discrepancy between a captured request and a
+00:00:50,646 --> 00:00:53,629
+contract requires currency. You can compare the
 
 20
-00:00:55,450 --> 00:00:57,945
-declared contract It is not a guess
+00:00:53,687 --> 00:00:56,834
+captured request with that declared requirement. This
 
 21
-00:00:57,945 --> 00:00:59,675
-from an error message and it does
+00:00:56,892 --> 00:00:59,922
+verifies a specific contract discrepancy. It does
 
 22
-00:00:59,675 --> 00:01:01,990
-not prove a universal root cause
+00:00:59,957 --> 00:01:01,861
+not establish a complete root cause for
 
 23
-00:01:03,085 --> 00:01:05,260
-Understand It connects what happened what was
+00:01:01,942 --> 00:01:03,904
+every failure in the transaction.
 
 24
-00:01:05,260 --> 00:01:08,205
-expected and what differs It keeps the
+00:01:05,000 --> 00:01:07,543
+In Understand It, review what happened, what
 
 25
-00:01:08,205 --> 00:01:12,070
-evidence uncertainty and next investigation step together
+00:01:07,577 --> 00:01:10,526
+was expected, and what differs. Inspect the
 
 26
-00:01:12,070 --> 00:01:14,565
-These technical explanations come from the deterministic
+00:01:10,608 --> 00:01:12,906
+evidence and uncertainty, then read the next
 
 27
-00:01:14,565 --> 00:01:17,330
-engine No external AI account is needed
+00:01:12,953 --> 00:01:16,703
+investigation step. The deterministic engine supplies these
 
 28
-00:01:17,330 --> 00:01:19,180
-to investigate this case in the standalone
+00:01:16,738 --> 00:01:20,093
+technical explanations. You can investigate this case
 
 29
-00:01:19,180 --> 00:01:20,490
-workspace
+00:01:20,128 --> 00:01:22,485
+in the standalone workspace without an external
 
 30
-00:01:23,085 --> 00:01:25,150
-Inventory is configured to run only after
+00:01:22,566 --> 00:01:23,530
+AI account.
 
 31
-00:01:25,150 --> 00:01:28,955
-successful payment Here payment failed so Inventory
+00:01:25,000 --> 00:01:28,088
+The workflow runs Inventory only after successful
 
 32
-00:01:28,955 --> 00:01:31,935
-is not applicable FlowTrace does not report
+00:01:28,146 --> 00:01:31,293
+payment. Here payment failed, so Inventory is
 
 33
-00:01:31,935 --> 00:01:33,425
-it as an independent missing or failed
+00:01:31,362 --> 00:01:34,822
+not applicable. FlowTrace AI does not report
 
 34
-00:01:33,425 --> 00:01:37,440
-step That distinction prevents a misleading escalation
+00:01:34,857 --> 00:01:36,877
+it as an independent missing or failed
 
 35
-00:01:38,085 --> 00:01:40,190
-The developer harness corrects the controlled mapping
+00:01:36,935 --> 00:01:40,116
+step. That distinction helps you avoid investigating
 
 36
-00:01:40,190 --> 00:01:42,795
-and runs the services again from reset
+00:01:40,174 --> 00:01:41,858
+an unsupported failure.
 
 37
-00:01:42,795 --> 00:01:46,060
-Currency now reaches Payments Payments and Inventory
+00:01:43,000 --> 00:01:45,450
+The developer harness corrects the controlled mapping
 
 38
-00:01:46,060 --> 00:01:49,585
-succeed and Orders confirms The corrected case
+00:01:45,508 --> 00:01:47,981
+and runs the services again from reset.
 
 39
-00:01:49,585 --> 00:01:51,635
-shows six observed events and five supported
+00:01:48,364 --> 00:01:51,452
+Currency now reaches Payments. Payments and Inventory
 
 40
-00:01:51,635 --> 00:01:54,320
-relationships with no violations in the supported
+00:01:51,522 --> 00:01:54,889
+succeed, and Orders confirms. The corrected case
 
 41
-00:01:54,320 --> 00:01:55,450
-checks
+00:01:54,912 --> 00:01:57,361
+shows six observed events and five supported
 
 42
-00:01:56,085 --> 00:01:58,255
-Schema compatibility alone is not a verified
+00:01:57,396 --> 00:02:00,043
+relationships, with no violations in the supported
 
 43
-00:01:58,255 --> 00:02:01,605
-fix Imported investigations still say not tested
+00:02:00,078 --> 00:02:00,786
+checks.
 
 44
-00:02:01,605 --> 00:02:04,650
-and schema only The separate execution report
+00:02:02,000 --> 00:02:04,961
+Schema compatibility alone does not verify a
 
 45
-00:02:04,650 --> 00:02:07,185
-records the corrected sandbox integration passing its
+00:02:05,077 --> 00:02:08,722
+fix. Imported investigations still say not tested
 
 46
-00:02:07,185 --> 00:02:10,930
-assertions That verifies this exercised local flow
+00:02:08,803 --> 00:02:11,892
+and schema only. The separate execution report
 
 47
-00:02:10,930 --> 00:02:12,855
-not a production deployment
+00:02:11,961 --> 00:02:15,224
+records the corrected sandbox integration passing its
 
 48
-00:02:14,085 --> 00:02:16,010
-The same engine serves the visual workspace
+00:02:15,259 --> 00:02:19,090
+assertions. Those assertions verify the exercised local
 
 49
-00:02:16,010 --> 00:02:18,840
-and three MCP tools A real Python
+00:02:19,171 --> 00:02:22,712
+flow. Production behavior remains untested.
 
 50
-00:02:18,840 --> 00:02:22,175
-SDK client checks matching facts and evidence
+00:02:24,000 --> 00:02:26,276
+The same engine serves the visual workspace
 
 51
-00:02:22,175 --> 00:02:25,230
-When identifiers are missing or ambiguous uncertainty
+00:02:26,322 --> 00:02:29,584
+and three MCP tools. A real Python
 
 52
-00:02:25,230 --> 00:02:27,255
-remains visible rather than becoming an invented
+00:02:29,700 --> 00:02:32,684
+SDK client checks matching facts and evidence.
 
 53
-00:02:27,255 --> 00:02:28,610
-causal link
+00:02:33,288 --> 00:02:36,260
+Missing or ambiguous identifiers remain visible, so
 
 54
-00:02:30,085 --> 00:02:32,300
-FlowTrace is a local prototype for developers
+00:02:36,318 --> 00:02:38,245
+you can distinguish what the evidence supports
 
 55
-00:02:32,300 --> 00:02:35,230
-and integration analysts Planning and a separate
+00:02:38,292 --> 00:02:40,347
+from what still needs investigation.
 
 56
-00:02:35,230 --> 00:02:38,610
-prototype predate the event This recording demonstrates
+00:02:41,000 --> 00:02:43,218
+FlowTrace AI is a local prototype for
 
 57
-00:02:38,610 --> 00:02:41,135
-the event release candidate with synthetic evidence
+00:02:43,264 --> 00:02:46,108
+developers and integration analysts. Planning and a
 
 58
-00:02:41,135 --> 00:02:42,830
-and explicit limits
+00:02:46,178 --> 00:02:49,359
+separate prototype predate the event. This recording
+
+59
+00:02:49,406 --> 00:02:52,053
+demonstrates the event release candidate, with synthetic
+
+60
+00:02:52,111 --> 00:02:54,003
+evidence and explicit limits.

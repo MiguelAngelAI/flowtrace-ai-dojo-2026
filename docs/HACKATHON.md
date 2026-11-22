@@ -3,7 +3,7 @@
 All event times use America/Costa_Rica (UTC−06:00). The user-supplied window is
 November 20, 2026 at 09:00 through **November 22, 2026 at 23:59**.
 This is an evidence-backed local record, not proof of organizer eligibility or a
-submission receipt. No publication or submission was performed by T09.1.
+submission receipt. T09.2 remains local; no publication or submission was performed.
 
 ## Baseline and disclosure
 
@@ -44,6 +44,7 @@ hashes and limitations. Original task narratives are preserved without edits in
 | 2026-11-21T19:16:19-06:00 | `ed232255f09da83f684c8803f4bb862816e4443a` | fix: harden inputs and verify local release gates |
 | 2026-11-21T23:20:10-06:00 | `cb9c28a64824b330e2a2e1abd60f39e67145221e` | docs: prepare recorded demo and pitch assets |
 | 2026-11-21T23:46:14-06:00 | `883450550615b5e89bc431c2428c421bf1d057b3` | docs: package the release for submission review |
+| 2026-11-22T00:20:50-06:00 | `3849b40df8d989b94fd7894b41c62aa1a0b445dc` | docs: simplify project documentation |
 
 T01 established deterministic supported OpenAPI checks; T02 persisted bounded,
 redacted revisioned intake; T03 added conservative correlation/workflows; T04
@@ -63,6 +64,8 @@ remain outside implemented P0. Cleanup does not start them.
 | [T09_VERIFICATION.json](evidence/T09_VERIFICATION.json) | Fresh source-only installation: 299 backend tests, 8 units, 22 regular + 2 executed-flow browser journeys; real three-tool SDK parity, 21/28 evidence refs for executed cases; 16 preparation commands exit 0. |
 | [T09_LICENSES.json](evidence/T09_LICENSES.json) | Dependency/version/license-file inventory; distribution decisions remain partial. |
 | [T09_1_VERIFICATION.json](evidence/T09_1_VERIFICATION.json) | New cleanup checks, before/after inventory, archive/source/evidence preservation, isolated regression results and limitations. |
+| [T09_2_REGRESSION.json](evidence/T09_2_REGRESSION.json) | Fresh installed source: 299 backend, 8 frontend units, 22 regular + 2 executed-flow browser passes; real MCP parity and 11 standalone sandbox assertions. Two initial port refusals retained separately. |
+| [T09_2_MEDIA.json](evidence/T09_2_MEDIA.json) | Current reviewed media inventory, actual rendering/visual checks, source revision and narration status. |
 
 Historical results above retain their original scope; they do not stand in for
 T09.1 reruns. Reports are local and unsigned. Every sandbox success remains
@@ -124,9 +127,73 @@ full human audio review, desktop MCP host testing and the authenticated Dojo for
 were NOT RUN; previous evidence and unresolved boundaries remain explicit.
 
 
+## T09.2 — release polish
+
+Status: **completed: source and media preparation; publication pending**. Started
+`2026-11-22T01:02:28-06:00` from clean
+`3849b40df8d989b94fd7894b41c62aa1a0b445dc` on `codex/event-20261120`.
+The official name is **FlowTrace AI**; the tagline remains
+**Trace it. Understand it. Fix it.** Current documentation, presentation notes
+and video metadata use that name. The historical archive, pre-event disclosure,
+original evidence and main baseline remain unchanged.
+
+The editorial pass clarified setup and shared-engine explanations and corrected
+invalid-token troubleshooting to the actual `403` response. The application and
+its locks are unchanged. Twelve Markdown files remain active. The new packager
+accepts a committed four-asset media manifest, verifies replacement hashes and
+containment, and includes the latest portable regression evidence. It preserves
+previous ZIPs and excludes temporary audio, credentials and intermediate renders.
+
+Fresh installation passed 299 backend tests, eight frontend units, schema/type
+checks, production build and 22 regular plus two executed-flow Playwright journeys.
+Actual SDK 2.3.0 calls matched REST with 21/28 evidence references; the standalone
+sandbox passed eleven assertions. Two initial browser starts refused Remotion's
+occupied port 3000, then passed after rendering ended. The final renderer uses
+3100. No application correction was needed. Full commands, exits, failures and
+hashes are in [the regression record](evidence/T09_2_REGRESSION.json).
+
+The eight-slide editable deck retains its design and four original screenshots;
+its cover and current speaker references were corrected. All eight exported PDF
+pages were inspected. The final recorded demonstration still shows application
+revision `ed232255f09da83f684c8803f4bb862816e4443a`; its tested code remains identical.
+Original T08 media and the new silent fallback remain local backups.
+
+### Narration and distribution
+
+The owner connected the official ElevenLabs MCP through native Codex OAuth.
+The provider reported active Starter at generation. Ten exact-script takes used
+premade **River**, `eleven_multilingual_v2`, followed by Scribe v1 transcription.
+Observed usage reached **2,631 of 40,000 credits**, with no overage. The first
+estimate unexpectedly created an unused provider draft without generating audio
+or reporting a charge; it was left intact. No API key was copied or committed.
+
+All 383 provider word timings matched the reviewed script without fuzzy text
+substitution. Six end times needed recorded adjustments below 0.5 ms to account
+for ASR rounding against decoded PCM duration. New scene lengths and subtitles
+follow actual audio. The offline importer forces MP3/file-only decoding with a
+runtime bound; a disguised playlist test was rejected with zero HTTP requests.
+Original Zira audio remains separate from `public/audio-elevenlabs`.
+
+The [media manifest](evidence/T09_2_MEDIA.json) identifies final files, checks and
+hashes; [release verification](evidence/T09_2_VERIFICATION.json) records licensing,
+security and preservation. Full human listening and a real-time human playback
+review remain **NOT RUN**. Automated full-stream decode, timing assertions and
+sampled visual inspection do not substitute for that listening review.
+
+The committed source/media gates passed: 16 offline narration-import tests and
+9 packaging tests; one Windows symlink-permission check was skipped, not passed.
+The final video is 175.019 seconds at 1920x1080/30 fps with H.264/AAC audio.
+
+The post-commit reviewer ZIP is `artifacts/t09/flowtrace-t092-review.zip`. Its adjacent
+`.verification.json` and `.audit.json` record the exact post-commit source SHA,
+ZIP size/hash, CRC and extracted-package checks. Previous T09/T09.1 packages are
+preserved. Public GitHub/media hosting and Dojo/Marketplace submission require
+separate approval; [third-party notices](../THIRD_PARTY_NOTICES.md) retain the
+remaining platform and owner entitlement decisions.
+
 ## GitHub and publication boundary
 
-A fresh T09.1 read-only `git ls-remote --heads --tags` found only
+A fresh T09.2 read-only `git ls-remote --heads --tags` found only
 `refs/heads/main` at `8fd506fccaa617f0dd47f9db4d455c5e695f044d` in
 [the public repository](https://github.com/MiguelAngelAI/flowtrace-ai-dojo-2026).
 The implementation is still local. No remote was added or changed.
@@ -152,13 +219,13 @@ fields are preparation evidence, not proof of current event requiredness.
 
 | Field | Prepared value / missing action |
 |---|---|
-| Name | FlowTrace AI, temporary name; owner confirms |
+| Name | FlowTrace AI |
 | Track | Select an actual eligible track after checking the active form |
 | Platform | Web: local dashboard with Python backend and stdio MCP |
 | Description | The 452-character prepared text below; historical default limit 500 |
 | Logo | Approved original logo missing; historical default required it when enabled, ≤5 MiB PNG/JPEG/WebP/SVG |
 | Banner | Dedicated approved banner missing; historical default required it when enabled, ≤10 MiB |
-| Demo video URL | Missing: local 164s MP4 exists; rights review and explicit upload approval required |
+| Demo video URL | Missing: new 175s ElevenLabs-narrated MP4 prepared; review the final file and approve hosting |
 | Pitch deck URL | Missing: local PPTX/PDF exists; approve hosting and verify viewer access |
 | Live app URL | No hosted app; leave blank if permitted, never enter localhost as public delivery |
 | Technologies | Python, FastAPI, Pydantic, SQLite, OpenAPI, JSON Schema, MCP Python SDK, Next.js, React, TypeScript, Tailwind CSS, React Flow, Pytest, Playwright |
@@ -182,14 +249,15 @@ above. The complete original adaptable submission copy is archived under
 ## Decisions before external actions
 
 [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) consolidates the license review.
-No FlowTrace license was selected. Remotion eligibility, Windows/Office entitlement
-and organizer/Marketplace distribution terms remain owner decisions. Public
-redistribution permission for the actual Microsoft Zira Desktop narration has
-not been established; clear it or replace the narration before hosting that MP4.
-Azure TTS terms do not establish rights for this different desktop voice.
+The owner intends proprietary distribution; no open-source license or new reuse
+grant was added. Remotion individual eligibility relies on the owner's sole-developer
+statement. Windows/Office entitlement and organizer/Marketplace distribution terms
+remain owner decisions. The final
+narration uses the verified paid ElevenLabs account and a premade voice. The old
+Zira video remains a local backup; its public-output rights were not established.
 
 Remaining sequence: confirm those decisions and registration/track/form; approve
-the exact GitHub destination and refs; approve rights-cleared media hosting;
+the exact GitHub destination, refs and updated repository description; approve media hosting;
 verify resulting public links; review final values and terms; explicitly approve
 Dojo submission/Marketplace publication. Dojo's historical public copy says delivery
 also publishes the Marketplace listing, so final approval must cover both.

@@ -1,7 +1,8 @@
 # Engineering instructions
 
-Work only on the user's selected task; do not automatically advance into new
-features or a release. Inspect Git status first and preserve unrelated changes.
+FlowTrace AI is the confirmed product name. Work only on the user's selected task;
+do not automatically advance into new features or a release. Inspect Git status
+first and preserve unrelated changes.
 This competitive worktree is independent of the private pre-event prototype:
 do not access or change that prototype, its backups, another repository or main.
 
@@ -16,8 +17,9 @@ do not access or change that prototype, its backups, another repository or main.
 
 Read [ARCHITECTURE](docs/ARCHITECTURE.md) for affected semantics and
 [DEVELOPMENT](docs/DEVELOPMENT.md) for commands. Read [HACKATHON](docs/HACKATHON.md)
-for scope/history/release work. Original planning and task records are losslessly
-archived; they are historical evidence, not permission to implement deferred work.
+for scope, history and release work. Original planning and task records are
+losslessly archived; they are historical evidence, not permission to implement
+deferred work.
 
 ## Architecture and security
 

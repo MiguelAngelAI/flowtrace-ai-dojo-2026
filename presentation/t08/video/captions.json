@@ -1,194 +1,208 @@
 [
   {
     "scene": "01",
-    "audio_ms": 11425.0,
+    "audio_ms": 11377.777777777777,
     "captions": [
       {
         "text": "An",
-        "startMs": 85,
-        "endMs": 210,
+        "startMs": 0.0,
+        "endMs": 139.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " order",
-        "startMs": 210,
-        "endMs": 460,
+        "startMs": 186.0,
+        "endMs": 383.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " failed",
-        "startMs": 460,
-        "endMs": 1640,
+        "text": " failed.",
+        "startMs": 453.0,
+        "endMs": 894.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " The",
-        "startMs": 1640,
-        "endMs": 1780,
+        "text": " You",
+        "startMs": 1277.0,
+        "endMs": 1405.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " error",
-        "startMs": 1780,
-        "endMs": 2040,
+        "text": " can",
+        "startMs": 1463.0,
+        "endMs": 1567.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " is",
-        "startMs": 2040,
-        "endMs": 2170,
+        "text": " see",
+        "startMs": 1625.0,
+        "endMs": 1788.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " visible",
-        "startMs": 2170,
-        "endMs": 2955,
+        "text": " the",
+        "startMs": 1823.0,
+        "endMs": 1904.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " error,",
+        "startMs": 1985.0,
+        "endMs": 2403.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " but",
-        "startMs": 2955,
-        "endMs": 3080,
+        "startMs": 2438.0,
+        "endMs": 2601.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 3080,
-        "endMs": 3220,
+        "startMs": 2635.0,
+        "endMs": 2705.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " explanation",
-        "startMs": 3220,
-        "endMs": 3840,
+        "startMs": 2786.0,
+        "endMs": 3344.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " is",
-        "startMs": 3840,
-        "endMs": 3965,
+        "startMs": 3402.0,
+        "endMs": 3471.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " scattered",
-        "startMs": 3965,
-        "endMs": 5125,
+        "text": " scattered.",
+        "startMs": 3518.0,
+        "endMs": 4133.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " FlowTrace",
-        "startMs": 5125,
-        "endMs": 5640,
+        "startMs": 4516.0,
+        "endMs": 5108.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " AI",
+        "startMs": 5166.0,
+        "endMs": 5561.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " brings",
-        "startMs": 5640,
-        "endMs": 5975,
+        "startMs": 5631.0,
+        "endMs": 5909.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 5975,
-        "endMs": 6055,
+        "startMs": 5956.0,
+        "endMs": 6026.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " transaction",
-        "startMs": 6055,
-        "endMs": 6880,
+        "text": " transaction,",
+        "startMs": 6060.0,
+        "endMs": 6827.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " its",
-        "startMs": 6880,
-        "endMs": 7020,
+        "startMs": 6885.0,
+        "endMs": 7047.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " contract",
-        "startMs": 7020,
-        "endMs": 7710,
+        "text": " contract,",
+        "startMs": 7105.0,
+        "endMs": 7779.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 7710,
-        "endMs": 7795,
+        "startMs": 7825.0,
+        "endMs": 7953.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 7795,
-        "endMs": 7860,
+        "startMs": 7988.0,
+        "endMs": 8057.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " supporting",
-        "startMs": 7860,
-        "endMs": 8340,
+        "startMs": 8092.0,
+        "endMs": 8487.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " evidence",
-        "startMs": 8340,
-        "endMs": 8680,
+        "startMs": 8545.0,
+        "endMs": 8905.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " into",
-        "startMs": 8680,
-        "endMs": 8900,
+        "startMs": 8940.0,
+        "endMs": 9102.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " one",
-        "startMs": 8900,
-        "endMs": 9110,
+        "startMs": 9195.0,
+        "endMs": 9369.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " local",
-        "startMs": 9110,
-        "endMs": 9395,
+        "startMs": 9427.0,
+        "endMs": 9694.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " investigation",
-        "startMs": 9395,
-        "endMs": 10110,
+        "startMs": 9752.0,
+        "endMs": 10426.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " workspace",
-        "startMs": 10110,
-        "endMs": 11425.0,
+        "text": " workspace.",
+        "startMs": 10484.0,
+        "endMs": 11377.778,
         "timestampMs": null,
         "confidence": null
       }
@@ -196,285 +210,271 @@
   },
   {
     "scene": "02",
-    "audio_ms": 16000.0,
+    "audio_ms": 16532.60770975057,
     "captions": [
       {
         "text": "This",
-        "startMs": 85,
-        "endMs": 260,
+        "startMs": 0.0,
+        "endMs": 221.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " is",
-        "startMs": 260,
-        "endMs": 365,
+        "text": " recording",
+        "startMs": 267.0,
+        "endMs": 662.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " a",
-        "startMs": 365,
-        "endMs": 450,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " recorded",
-        "startMs": 450,
-        "endMs": 850,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " investigation",
-        "startMs": 850,
-        "endMs": 1565,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " of",
-        "startMs": 1565,
-        "endMs": 1645,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " a",
-        "startMs": 1645,
-        "endMs": 1730,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " real",
-        "startMs": 1730,
-        "endMs": 2415,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " synthetic",
-        "startMs": 2415,
-        "endMs": 2885,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " sandbox",
-        "startMs": 2885,
-        "endMs": 3425,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " run",
-        "startMs": 3425,
-        "endMs": 4470,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " Orders",
-        "startMs": 4470,
-        "endMs": 4790,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " calls",
-        "startMs": 4790,
-        "endMs": 5120,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " Payments",
-        "startMs": 5120,
-        "endMs": 6375,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " Payments",
-        "startMs": 6375,
-        "endMs": 6730,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " rejects",
-        "startMs": 6730,
-        "endMs": 7105,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " the",
-        "startMs": 7105,
-        "endMs": 7200,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " request",
-        "startMs": 7200,
-        "endMs": 8085,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " and",
-        "startMs": 8085,
-        "endMs": 8205,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " Orders",
-        "startMs": 8205,
-        "endMs": 8540,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " returns",
-        "startMs": 8540,
-        "endMs": 8915,
+        "text": " shows",
+        "startMs": 731.0,
+        "endMs": 1045.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " an",
-        "startMs": 8915,
-        "endMs": 9005,
+        "startMs": 1091.0,
+        "endMs": 1161.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " error",
-        "startMs": 9005,
-        "endMs": 10085,
+        "text": " executed",
+        "startMs": 1242.0,
+        "endMs": 1834.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " Every",
-        "startMs": 10085,
-        "endMs": 10315,
+        "text": " sandbox",
+        "startMs": 1892.0,
+        "endMs": 2438.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " run",
+        "startMs": 2531.0,
+        "endMs": 2752.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " with",
+        "startMs": 2810.0,
+        "endMs": 2949.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " synthetic",
+        "startMs": 2995.0,
+        "endMs": 3425.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " data.",
+        "startMs": 3471.0,
+        "endMs": 3901.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " Orders",
+        "startMs": 4180.0,
+        "endMs": 4528.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " calls",
+        "startMs": 4598.0,
+        "endMs": 4899.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " Payments.",
+        "startMs": 4981.0,
+        "endMs": 5666.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " Payments",
+        "startMs": 5991.0,
+        "endMs": 6374.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " rejects",
+        "startMs": 6420.0,
+        "endMs": 6838.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " the",
+        "startMs": 6885.0,
+        "endMs": 6954.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " request,",
+        "startMs": 7012.0,
+        "endMs": 7686.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " and",
+        "startMs": 7721.0,
+        "endMs": 7860.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " Orders",
+        "startMs": 7941.0,
+        "endMs": 8231.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " returns",
+        "startMs": 8290.0,
+        "endMs": 8719.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " an",
+        "startMs": 8766.0,
+        "endMs": 8824.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " error.",
+        "startMs": 8882.0,
+        "endMs": 9346.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " Open",
+        "startMs": 9729.0,
+        "endMs": 10031.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " any",
+        "startMs": 10124.0,
+        "endMs": 10379.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " observed",
-        "startMs": 10315,
-        "endMs": 10700,
+        "startMs": 10437.0,
+        "endMs": 10832.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " node",
-        "startMs": 10700,
-        "endMs": 10940,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " links",
-        "startMs": 10940,
-        "endMs": 11180,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " back",
-        "startMs": 11180,
-        "endMs": 11420,
+        "startMs": 10890.0,
+        "endMs": 11122.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 11420,
-        "endMs": 11510,
+        "startMs": 11157.0,
+        "endMs": 11215.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " inspect",
+        "startMs": 11285.0,
+        "endMs": 11691.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " its",
+        "startMs": 11726.0,
+        "endMs": 11842.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " captured",
-        "startMs": 11510,
-        "endMs": 11950,
+        "startMs": 11900.0,
+        "endMs": 12330.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " source",
-        "startMs": 11950,
-        "endMs": 12275,
+        "startMs": 12388.0,
+        "endMs": 12655.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " evidence",
-        "startMs": 12275,
-        "endMs": 13510,
+        "text": " evidence.",
+        "startMs": 12690.0,
+        "endMs": 13235.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 13510,
-        "endMs": 13595,
+        "startMs": 13560.0,
+        "endMs": 13677.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " graph",
-        "startMs": 13595,
-        "endMs": 13900,
+        "startMs": 13735.0,
+        "endMs": 14002.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " does",
-        "startMs": 13900,
-        "endMs": 14115,
+        "text": " includes",
+        "startMs": 14048.0,
+        "endMs": 14501.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " not",
-        "startMs": 14115,
-        "endMs": 14330,
+        "text": " only",
+        "startMs": 14582.0,
+        "endMs": 14872.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " invent",
-        "startMs": 14330,
-        "endMs": 14630,
+        "text": " supported",
+        "startMs": 14942.0,
+        "endMs": 15406.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " a",
-        "startMs": 14630,
-        "endMs": 14675,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " missing",
-        "startMs": 14675,
-        "endMs": 14975,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " hop",
-        "startMs": 14975,
-        "endMs": 16000.0,
+        "text": " relationships.",
+        "startMs": 15453.0,
+        "endMs": 16532.608,
         "timestampMs": null,
         "confidence": null
       }
@@ -482,278 +482,278 @@
   },
   {
     "scene": "03",
-    "audio_ms": 15735.0,
+    "audio_ms": 16346.84807256236,
     "captions": [
       {
         "text": "The",
-        "startMs": 85,
-        "endMs": 155,
+        "startMs": 0.0,
+        "endMs": 163.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " selected",
-        "startMs": 155,
-        "endMs": 600,
+        "startMs": 221.0,
+        "endMs": 639.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " finding",
-        "startMs": 600,
-        "endMs": 965,
+        "startMs": 697.0,
+        "endMs": 1045.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " identifies",
-        "startMs": 965,
-        "endMs": 1565,
+        "startMs": 1115.0,
+        "endMs": 1788.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 1565,
-        "endMs": 1650,
+        "startMs": 1858.0,
+        "endMs": 1892.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " required",
-        "startMs": 1650,
-        "endMs": 2095,
+        "startMs": 1974.0,
+        "endMs": 2450.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " field",
-        "startMs": 2095,
-        "endMs": 2795,
+        "text": " field:",
+        "startMs": 2508.0,
+        "endMs": 3030.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " currency",
-        "startMs": 2795,
-        "endMs": 4050,
+        "text": " currency.",
+        "startMs": 3239.0,
+        "endMs": 3901.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " Open",
-        "startMs": 4050,
-        "endMs": 4275,
+        "startMs": 4284.0,
+        "endMs": 4551.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 4275,
-        "endMs": 4395,
+        "startMs": 4598.0,
+        "endMs": 4667.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " observation",
-        "startMs": 4395,
-        "endMs": 4995,
+        "startMs": 4737.0,
+        "endMs": 5399.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 4995,
-        "endMs": 5115,
+        "startMs": 5468.0,
+        "endMs": 5538.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " inspect",
-        "startMs": 5115,
-        "endMs": 5495,
+        "startMs": 5619.0,
+        "endMs": 5956.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 5495,
-        "endMs": 5620,
+        "startMs": 5991.0,
+        "endMs": 6060.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " actual",
-        "startMs": 5620,
-        "endMs": 5980,
+        "text": " captured",
+        "startMs": 6107.0,
+        "endMs": 6525.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " Payments",
-        "startMs": 5980,
-        "endMs": 6385,
+        "startMs": 6560.0,
+        "endMs": 6920.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " request",
-        "startMs": 6385,
-        "endMs": 7685,
+        "text": " request.",
+        "startMs": 6966.0,
+        "endMs": 7616.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " It",
-        "startMs": 7685,
-        "endMs": 7790,
+        "startMs": 8057.0,
+        "endMs": 8197.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " contains",
-        "startMs": 7790,
-        "endMs": 8220,
+        "startMs": 8243.0,
+        "endMs": 8742.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " an",
-        "startMs": 8220,
-        "endMs": 8325,
+        "startMs": 8789.0,
+        "endMs": 8870.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " order",
-        "startMs": 8325,
-        "endMs": 8575,
+        "startMs": 8940.0,
+        "endMs": 9230.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " identifier",
-        "startMs": 8575,
-        "endMs": 9275,
+        "startMs": 9288.0,
+        "endMs": 9961.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 9275,
-        "endMs": 9375,
+        "startMs": 10043.0,
+        "endMs": 10136.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " an",
-        "startMs": 9375,
-        "endMs": 9455,
+        "startMs": 10182.0,
+        "endMs": 10240.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " amount",
-        "startMs": 9455,
-        "endMs": 10200,
+        "text": " amount,",
+        "startMs": 10263.0,
+        "endMs": 10681.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " but",
-        "startMs": 10200,
-        "endMs": 10330,
+        "startMs": 10797.0,
+        "endMs": 10960.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " no",
-        "startMs": 10330,
-        "endMs": 10500,
+        "startMs": 11006.0,
+        "endMs": 11111.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " currency",
-        "startMs": 10500,
-        "endMs": 11785,
+        "text": " currency.",
+        "startMs": 11180.0,
+        "endMs": 11807.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 11785,
-        "endMs": 11855,
+        "startMs": 12318.0,
+        "endMs": 12446.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " source",
-        "startMs": 11855,
-        "endMs": 12220,
+        "startMs": 12504.0,
+        "endMs": 12771.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " locator",
-        "startMs": 12220,
-        "endMs": 12680,
+        "startMs": 12806.0,
+        "endMs": 13212.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 12680,
-        "endMs": 12780,
+        "startMs": 13247.0,
+        "endMs": 13317.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " hashes",
-        "startMs": 12780,
-        "endMs": 13140,
+        "startMs": 13375.0,
+        "endMs": 13816.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " preserve",
-        "startMs": 13140,
-        "endMs": 13520,
+        "startMs": 13886.0,
+        "endMs": 14408.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " where",
-        "startMs": 13520,
-        "endMs": 13675,
+        "startMs": 14431.0,
+        "endMs": 14559.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " this",
-        "startMs": 13675,
-        "endMs": 13845,
+        "startMs": 14594.0,
+        "endMs": 14710.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " observation",
-        "startMs": 13845,
-        "endMs": 14450,
+        "startMs": 14791.0,
+        "endMs": 15430.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " came",
-        "startMs": 14450,
-        "endMs": 14685,
+        "startMs": 15499.0,
+        "endMs": 15743.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " from",
-        "startMs": 14685,
-        "endMs": 15735.0,
+        "text": " from.",
+        "startMs": 15778.0,
+        "endMs": 16346.848,
         "timestampMs": null,
         "confidence": null
       }
@@ -761,292 +761,285 @@
   },
   {
     "scene": "04",
-    "audio_ms": 14990.0,
+    "audio_ms": 16904.126984126986,
     "captions": [
       {
         "text": "Now",
-        "startMs": 85,
-        "endMs": 295,
+        "startMs": 0.0,
+        "endMs": 244.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " open",
-        "startMs": 295,
-        "endMs": 525,
+        "startMs": 360.0,
+        "endMs": 673.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 525,
-        "endMs": 660,
+        "startMs": 731.0,
+        "endMs": 813.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " expectation",
-        "startMs": 660,
-        "endMs": 2195,
+        "text": " expectation.",
+        "startMs": 882.0,
+        "endMs": 1800.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 2195,
-        "endMs": 2265,
+        "startMs": 2241.0,
+        "endMs": 2368.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " selected",
-        "startMs": 2265,
-        "endMs": 2710,
+        "startMs": 2438.0,
+        "endMs": 2868.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " OpenAPI",
-        "startMs": 2710,
-        "endMs": 3450,
+        "startMs": 2937.0,
+        "endMs": 3564.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " contract",
-        "startMs": 3450,
-        "endMs": 3930,
+        "startMs": 3646.0,
+        "endMs": 4203.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " requires",
-        "startMs": 3930,
-        "endMs": 4415,
+        "startMs": 4261.0,
+        "endMs": 4725.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " currency",
-        "startMs": 4415,
-        "endMs": 5670,
+        "text": " currency.",
+        "startMs": 4795.0,
+        "endMs": 5526.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " This",
-        "startMs": 5670,
-        "endMs": 5840,
+        "text": " You",
+        "startMs": 5851.0,
+        "endMs": 5956.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " is",
-        "startMs": 5840,
-        "endMs": 5945,
+        "text": " can",
+        "startMs": 6002.0,
+        "endMs": 6107.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " a",
-        "startMs": 5945,
-        "endMs": 5990,
+        "text": " compare",
+        "startMs": 6165.0,
+        "endMs": 6525.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " traceable",
-        "startMs": 5990,
-        "endMs": 6450,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " discrepancy",
-        "startMs": 6450,
-        "endMs": 7070,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " between",
-        "startMs": 7070,
-        "endMs": 7375,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " a",
-        "startMs": 7375,
-        "endMs": 7435,
+        "text": " the",
+        "startMs": 6560.0,
+        "endMs": 6629.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " captured",
-        "startMs": 7435,
-        "endMs": 7905,
+        "startMs": 6687.0,
+        "endMs": 7117.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " request",
-        "startMs": 7905,
-        "endMs": 8295,
+        "startMs": 7163.0,
+        "endMs": 7651.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " and",
-        "startMs": 8295,
-        "endMs": 8390,
+        "text": " with",
+        "startMs": 7697.0,
+        "endMs": 7848.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " a",
-        "startMs": 8390,
-        "endMs": 8450,
+        "text": " that",
+        "startMs": 7883.0,
+        "endMs": 8034.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " declared",
-        "startMs": 8450,
-        "endMs": 8875,
+        "startMs": 8092.0,
+        "endMs": 8475.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " requirement.",
+        "startMs": 8522.0,
+        "endMs": 9195.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " This",
+        "startMs": 9636.0,
+        "endMs": 9834.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " verifies",
+        "startMs": 9892.0,
+        "endMs": 10391.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " a",
+        "startMs": 10437.0,
+        "endMs": 10472.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " specific",
+        "startMs": 10519.0,
+        "endMs": 10960.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " contract",
-        "startMs": 8875,
-        "endMs": 10245,
+        "startMs": 11006.0,
+        "endMs": 11459.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " discrepancy.",
+        "startMs": 11494.0,
+        "endMs": 12237.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " It",
-        "startMs": 10245,
-        "endMs": 10345,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " is",
-        "startMs": 10345,
-        "endMs": 10460,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " not",
-        "startMs": 10460,
-        "endMs": 10655,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " a",
-        "startMs": 10655,
-        "endMs": 10705,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " guess",
-        "startMs": 10705,
-        "endMs": 10945,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " from",
-        "startMs": 10945,
-        "endMs": 11110,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " an",
-        "startMs": 11110,
-        "endMs": 11205,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " error",
-        "startMs": 11205,
-        "endMs": 11430,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " message",
-        "startMs": 11430,
-        "endMs": 12280,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " and",
-        "startMs": 12280,
-        "endMs": 12375,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " it",
-        "startMs": 12375,
-        "endMs": 12465,
+        "startMs": 12620.0,
+        "endMs": 12748.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " does",
-        "startMs": 12465,
-        "endMs": 12675,
+        "startMs": 12783.0,
+        "endMs": 12922.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " not",
-        "startMs": 12675,
-        "endMs": 12885,
+        "startMs": 12957.0,
+        "endMs": 13073.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " prove",
-        "startMs": 12885,
-        "endMs": 13130,
+        "text": " establish",
+        "startMs": 13131.0,
+        "endMs": 13595.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 13130,
-        "endMs": 13185,
+        "startMs": 13642.0,
+        "endMs": 13665.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " universal",
-        "startMs": 13185,
-        "endMs": 13730,
+        "text": " complete",
+        "startMs": 13711.0,
+        "endMs": 14118.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " root",
-        "startMs": 13730,
-        "endMs": 13895,
+        "startMs": 14153.0,
+        "endMs": 14315.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " cause",
-        "startMs": 13895,
-        "endMs": 14990.0,
+        "startMs": 14373.0,
+        "endMs": 14710.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " for",
+        "startMs": 14745.0,
+        "endMs": 14861.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " every",
+        "startMs": 14942.0,
+        "endMs": 15197.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " failure",
+        "startMs": 15267.0,
+        "endMs": 15627.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " in",
+        "startMs": 15650.0,
+        "endMs": 15708.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " the",
+        "startMs": 15755.0,
+        "endMs": 15824.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " transaction.",
+        "startMs": 15859.0,
+        "endMs": 16904.0,
         "timestampMs": null,
         "confidence": null
       }
@@ -1054,306 +1047,313 @@
   },
   {
     "scene": "05",
-    "audio_ms": 17490.0,
+    "audio_ms": 18529.52380952381,
     "captions": [
       {
-        "text": "Understand",
-        "startMs": 85,
-        "endMs": 620,
+        "text": "In",
+        "startMs": 0.0,
+        "endMs": 174.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " It",
-        "startMs": 620,
-        "endMs": 715,
+        "text": " Understand",
+        "startMs": 290.0,
+        "endMs": 836.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " connects",
-        "startMs": 715,
-        "endMs": 1090,
+        "text": " It,",
+        "startMs": 894.0,
+        "endMs": 1149.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " what",
-        "startMs": 1090,
-        "endMs": 1235,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " happened",
-        "startMs": 1235,
-        "endMs": 1980,
+        "text": " review",
+        "startMs": 1324.0,
+        "endMs": 1614.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " what",
-        "startMs": 1980,
-        "endMs": 2120,
+        "startMs": 1649.0,
+        "endMs": 1776.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " happened,",
+        "startMs": 1834.0,
+        "endMs": 2322.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " what",
+        "startMs": 2380.0,
+        "endMs": 2543.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " was",
-        "startMs": 2120,
-        "endMs": 2260,
+        "startMs": 2577.0,
+        "endMs": 2670.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " expected",
-        "startMs": 2260,
-        "endMs": 3135,
+        "text": " expected,",
+        "startMs": 2717.0,
+        "endMs": 3344.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 3135,
-        "endMs": 3245,
+        "startMs": 3425.0,
+        "endMs": 3553.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " what",
-        "startMs": 3245,
-        "endMs": 3410,
+        "startMs": 3599.0,
+        "endMs": 3727.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " differs",
-        "startMs": 3410,
-        "endMs": 4650,
+        "text": " differs.",
+        "startMs": 3785.0,
+        "endMs": 4400.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " It",
-        "startMs": 4650,
-        "endMs": 4755,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " keeps",
-        "startMs": 4755,
-        "endMs": 5065,
+        "text": " Inspect",
+        "startMs": 4911.0,
+        "endMs": 5410.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 5065,
-        "endMs": 5205,
+        "startMs": 5445.0,
+        "endMs": 5526.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " evidence",
-        "startMs": 5205,
-        "endMs": 5750,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " uncertainty",
-        "startMs": 5750,
-        "endMs": 6520,
+        "startMs": 5608.0,
+        "endMs": 6002.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 6520,
-        "endMs": 6620,
+        "startMs": 6037.0,
+        "endMs": 6107.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " uncertainty,",
+        "startMs": 6165.0,
+        "endMs": 6989.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " then",
+        "startMs": 7117.0,
+        "endMs": 7268.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " read",
+        "startMs": 7338.0,
+        "endMs": 7488.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " the",
+        "startMs": 7523.0,
+        "endMs": 7593.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " next",
-        "startMs": 6620,
-        "endMs": 6890,
+        "startMs": 7663.0,
+        "endMs": 7906.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " investigation",
-        "startMs": 6890,
-        "endMs": 7605,
+        "startMs": 7953.0,
+        "endMs": 8684.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " step",
-        "startMs": 7605,
-        "endMs": 7905,
+        "text": " step.",
+        "startMs": 8754.0,
+        "endMs": 9195.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " together",
-        "startMs": 7905,
-        "endMs": 9070,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " These",
-        "startMs": 9070,
-        "endMs": 9275,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " technical",
-        "startMs": 9275,
-        "endMs": 9760,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " explanations",
-        "startMs": 9760,
-        "endMs": 10450,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " come",
-        "startMs": 10450,
-        "endMs": 10670,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " from",
-        "startMs": 10670,
-        "endMs": 10840,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " the",
-        "startMs": 10840,
-        "endMs": 10915,
+        "text": " The",
+        "startMs": 9520.0,
+        "endMs": 9636.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " deterministic",
-        "startMs": 10915,
-        "endMs": 11565,
+        "startMs": 9706.0,
+        "endMs": 10414.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " engine",
-        "startMs": 11565,
-        "endMs": 12720,
+        "startMs": 10495.0,
+        "endMs": 10890.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " No",
-        "startMs": 12720,
-        "endMs": 12910,
+        "text": " supplies",
+        "startMs": 10937.0,
+        "endMs": 11482.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " external",
-        "startMs": 12910,
-        "endMs": 13350,
+        "text": " these",
+        "startMs": 11529.0,
+        "endMs": 11703.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " AI",
-        "startMs": 13350,
-        "endMs": 13625,
+        "text": " technical",
+        "startMs": 11738.0,
+        "endMs": 12144.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " account",
-        "startMs": 13625,
-        "endMs": 13970,
+        "text": " explanations.",
+        "startMs": 12214.0,
+        "endMs": 13166.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " is",
-        "startMs": 13970,
-        "endMs": 14085,
+        "text": " You",
+        "startMs": 13677.0,
+        "endMs": 13816.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " needed",
-        "startMs": 14085,
-        "endMs": 14330,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " to",
-        "startMs": 14330,
-        "endMs": 14425,
+        "text": " can",
+        "startMs": 13862.0,
+        "endMs": 13967.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " investigate",
-        "startMs": 14425,
-        "endMs": 14980,
+        "startMs": 14002.0,
+        "endMs": 14524.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " this",
-        "startMs": 14980,
-        "endMs": 15145,
+        "startMs": 14547.0,
+        "endMs": 14675.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " case",
-        "startMs": 15145,
-        "endMs": 15425,
+        "startMs": 14745.0,
+        "endMs": 15093.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " in",
-        "startMs": 15425,
-        "endMs": 15505,
+        "startMs": 15128.0,
+        "endMs": 15197.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 15505,
-        "endMs": 15570,
+        "startMs": 15244.0,
+        "endMs": 15314.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " standalone",
-        "startMs": 15570,
-        "endMs": 16180,
+        "startMs": 15348.0,
+        "endMs": 15859.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " workspace",
-        "startMs": 16180,
-        "endMs": 17490.0,
+        "startMs": 15894.0,
+        "endMs": 16475.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " without",
+        "startMs": 16509.0,
+        "endMs": 16893.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " an",
+        "startMs": 16927.0,
+        "endMs": 16985.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " external",
+        "startMs": 17032.0,
+        "endMs": 17485.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " AI",
+        "startMs": 17566.0,
+        "endMs": 17810.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " account.",
+        "startMs": 17845.0,
+        "endMs": 18529.524,
         "timestampMs": null,
         "confidence": null
       }
@@ -1361,250 +1361,271 @@
   },
   {
     "scene": "06",
-    "audio_ms": 14440.0,
+    "audio_ms": 16857.687074829933,
     "captions": [
       {
-        "text": "Inventory",
-        "startMs": 85,
-        "endMs": 650,
+        "text": "The",
+        "startMs": 0.0,
+        "endMs": 174.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " is",
-        "startMs": 650,
-        "endMs": 790,
+        "text": " workflow",
+        "startMs": 232.0,
+        "endMs": 743.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " configured",
-        "startMs": 790,
-        "endMs": 1290,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " to",
-        "startMs": 1290,
-        "endMs": 1400,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " run",
-        "startMs": 1400,
-        "endMs": 1610,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " only",
-        "startMs": 1610,
-        "endMs": 1890,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " after",
-        "startMs": 1890,
-        "endMs": 2150,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " successful",
-        "startMs": 2150,
-        "endMs": 2715,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " payment",
-        "startMs": 2715,
-        "endMs": 3880,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " Here",
-        "startMs": 3880,
-        "endMs": 4075,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " payment",
-        "startMs": 4075,
-        "endMs": 4425,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " failed",
-        "startMs": 4425,
-        "endMs": 5165,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " so",
-        "startMs": 5165,
-        "endMs": 5375,
+        "text": " runs",
+        "startMs": 801.0,
+        "endMs": 1080.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " Inventory",
-        "startMs": 5375,
-        "endMs": 5955,
+        "startMs": 1161.0,
+        "endMs": 1776.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " only",
+        "startMs": 1869.0,
+        "endMs": 2229.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " after",
+        "startMs": 2299.0,
+        "endMs": 2496.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " successful",
+        "startMs": 2566.0,
+        "endMs": 3088.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " payment.",
+        "startMs": 3146.0,
+        "endMs": 3669.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " Here",
+        "startMs": 4052.0,
+        "endMs": 4272.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " payment",
+        "startMs": 4319.0,
+        "endMs": 4632.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " failed,",
+        "startMs": 4679.0,
+        "endMs": 5143.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " so",
+        "startMs": 5259.0,
+        "endMs": 5480.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " Inventory",
+        "startMs": 5596.0,
+        "endMs": 6165.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " is",
-        "startMs": 5955,
-        "endMs": 6090,
+        "startMs": 6211.0,
+        "endMs": 6293.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " not",
-        "startMs": 6090,
-        "endMs": 6310,
+        "startMs": 6362.0,
+        "endMs": 6525.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " applicable",
-        "startMs": 6310,
-        "endMs": 7625,
+        "text": " applicable.",
+        "startMs": 6548.0,
+        "endMs": 7163.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " FlowTrace",
-        "startMs": 7625,
-        "endMs": 8155,
+        "startMs": 7860.0,
+        "endMs": 8568.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " AI",
+        "startMs": 8626.0,
+        "endMs": 9033.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " does",
-        "startMs": 8155,
-        "endMs": 8370,
+        "startMs": 9102.0,
+        "endMs": 9242.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " not",
-        "startMs": 8370,
-        "endMs": 8590,
+        "startMs": 9288.0,
+        "endMs": 9416.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " report",
-        "startMs": 8590,
-        "endMs": 8935,
+        "startMs": 9474.0,
+        "endMs": 9822.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " it",
-        "startMs": 8935,
-        "endMs": 9025,
+        "startMs": 9857.0,
+        "endMs": 9927.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " as",
-        "startMs": 9025,
-        "endMs": 9130,
+        "startMs": 9985.0,
+        "endMs": 10101.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " an",
-        "startMs": 9130,
-        "endMs": 9220,
+        "startMs": 10147.0,
+        "endMs": 10217.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " independent",
-        "startMs": 9220,
-        "endMs": 9745,
+        "startMs": 10286.0,
+        "endMs": 10867.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " missing",
-        "startMs": 9745,
-        "endMs": 10035,
+        "startMs": 10913.0,
+        "endMs": 11285.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " or",
-        "startMs": 10035,
-        "endMs": 10150,
+        "startMs": 11355.0,
+        "endMs": 11482.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " failed",
-        "startMs": 10150,
-        "endMs": 10425,
+        "startMs": 11564.0,
+        "endMs": 11877.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " step",
-        "startMs": 10425,
-        "endMs": 11565,
+        "text": " step.",
+        "startMs": 11935.0,
+        "endMs": 12423.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " That",
-        "startMs": 11565,
-        "endMs": 11735,
+        "startMs": 12864.0,
+        "endMs": 13073.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " distinction",
-        "startMs": 11735,
-        "endMs": 12260,
+        "startMs": 13119.0,
+        "endMs": 13607.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " prevents",
-        "startMs": 12260,
-        "endMs": 12630,
+        "text": " helps",
+        "startMs": 13677.0,
+        "endMs": 13897.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " a",
-        "startMs": 12630,
-        "endMs": 12670,
+        "text": " you",
+        "startMs": 13932.0,
+        "endMs": 14013.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " misleading",
-        "startMs": 12670,
-        "endMs": 13135,
+        "text": " avoid",
+        "startMs": 14083.0,
+        "endMs": 14396.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " escalation",
-        "startMs": 13135,
-        "endMs": 14440.0,
+        "text": " investigating",
+        "startMs": 14443.0,
+        "endMs": 15116.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " an",
+        "startMs": 15174.0,
+        "endMs": 15244.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " unsupported",
+        "startMs": 15360.0,
+        "endMs": 16033.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " failure.",
+        "startMs": 16091.0,
+        "endMs": 16857.687,
         "timestampMs": null,
         "confidence": null
       }
@@ -1612,306 +1633,306 @@
   },
   {
     "scene": "07",
-    "audio_ms": 17450.0,
+    "audio_ms": 17786.485260770973,
     "captions": [
       {
         "text": "The",
-        "startMs": 85,
-        "endMs": 165,
+        "startMs": 0.0,
+        "endMs": 151.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " developer",
-        "startMs": 165,
-        "endMs": 610,
+        "startMs": 209.0,
+        "endMs": 650.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " harness",
-        "startMs": 610,
-        "endMs": 935,
+        "startMs": 708.0,
+        "endMs": 987.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " corrects",
-        "startMs": 935,
-        "endMs": 1310,
+        "startMs": 1045.0,
+        "endMs": 1440.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 1310,
-        "endMs": 1390,
+        "startMs": 1486.0,
+        "endMs": 1556.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " controlled",
-        "startMs": 1390,
-        "endMs": 1840,
+        "startMs": 1602.0,
+        "endMs": 2043.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " mapping",
-        "startMs": 1840,
-        "endMs": 2190,
+        "startMs": 2090.0,
+        "endMs": 2450.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 2190,
-        "endMs": 2335,
+        "startMs": 2508.0,
+        "endMs": 2624.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " runs",
-        "startMs": 2335,
-        "endMs": 2600,
+        "startMs": 2694.0,
+        "endMs": 2926.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 2600,
-        "endMs": 2675,
+        "startMs": 2972.0,
+        "endMs": 3042.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " services",
-        "startMs": 2675,
-        "endMs": 3165,
+        "startMs": 3100.0,
+        "endMs": 3541.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " again",
-        "startMs": 3165,
-        "endMs": 3410,
+        "startMs": 3587.0,
+        "endMs": 3924.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " from",
-        "startMs": 3410,
-        "endMs": 3595,
+        "startMs": 4017.0,
+        "endMs": 4180.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " reset",
-        "startMs": 3595,
-        "endMs": 4795,
+        "text": " reset.",
+        "startMs": 4272.0,
+        "endMs": 4981.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " Currency",
-        "startMs": 4795,
-        "endMs": 5240,
+        "startMs": 5364.0,
+        "endMs": 5863.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " now",
-        "startMs": 5240,
-        "endMs": 5450,
+        "startMs": 5933.0,
+        "endMs": 6107.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " reaches",
-        "startMs": 5450,
-        "endMs": 5765,
+        "startMs": 6188.0,
+        "endMs": 6467.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " Payments.",
+        "startMs": 6525.0,
+        "endMs": 7105.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " Payments",
-        "startMs": 5765,
-        "endMs": 7020,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " Payments",
-        "startMs": 7020,
-        "endMs": 7380,
+        "startMs": 7314.0,
+        "endMs": 7721.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 7380,
-        "endMs": 7490,
+        "startMs": 7744.0,
+        "endMs": 7825.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " Inventory",
-        "startMs": 7490,
-        "endMs": 8060,
+        "startMs": 7895.0,
+        "endMs": 8452.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " succeed",
-        "startMs": 8060,
-        "endMs": 8960,
+        "text": " succeed,",
+        "startMs": 8522.0,
+        "endMs": 9149.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 8960,
-        "endMs": 9080,
+        "startMs": 9230.0,
+        "endMs": 9381.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " Orders",
-        "startMs": 9080,
-        "endMs": 9400,
+        "startMs": 9462.0,
+        "endMs": 9799.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " confirms",
-        "startMs": 9400,
-        "endMs": 10805,
+        "text": " confirms.",
+        "startMs": 9857.0,
+        "endMs": 10623.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 10805,
-        "endMs": 10885,
+        "startMs": 10948.0,
+        "endMs": 11076.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " corrected",
-        "startMs": 10885,
-        "endMs": 11330,
+        "startMs": 11134.0,
+        "endMs": 11517.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " case",
-        "startMs": 11330,
-        "endMs": 11585,
+        "startMs": 11564.0,
+        "endMs": 11889.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " shows",
-        "startMs": 11585,
-        "endMs": 11875,
+        "startMs": 11912.0,
+        "endMs": 12167.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " six",
-        "startMs": 11875,
-        "endMs": 12115,
+        "startMs": 12225.0,
+        "endMs": 12457.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " observed",
-        "startMs": 12115,
-        "endMs": 12470,
+        "startMs": 12539.0,
+        "endMs": 12934.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " events",
-        "startMs": 12470,
-        "endMs": 12785,
+        "startMs": 12968.0,
+        "endMs": 13328.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 12785,
-        "endMs": 12910,
+        "startMs": 13386.0,
+        "endMs": 13537.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " five",
-        "startMs": 12910,
-        "endMs": 13180,
+        "startMs": 13630.0,
+        "endMs": 13920.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " supported",
-        "startMs": 13180,
-        "endMs": 13635,
+        "startMs": 13955.0,
+        "endMs": 14361.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " relationships",
-        "startMs": 13635,
-        "endMs": 14765,
+        "text": " relationships,",
+        "startMs": 14396.0,
+        "endMs": 15278.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " with",
-        "startMs": 14765,
-        "endMs": 14890,
+        "startMs": 15394.0,
+        "endMs": 15580.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " no",
-        "startMs": 14890,
-        "endMs": 15090,
+        "startMs": 15638.0,
+        "endMs": 15743.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " violations",
-        "startMs": 15090,
-        "endMs": 15710,
+        "startMs": 15801.0,
+        "endMs": 16416.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " in",
-        "startMs": 15710,
-        "endMs": 15790,
+        "startMs": 16451.0,
+        "endMs": 16509.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 15790,
-        "endMs": 15855,
+        "startMs": 16544.0,
+        "endMs": 16613.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " supported",
-        "startMs": 15855,
-        "endMs": 16320,
+        "startMs": 16648.0,
+        "endMs": 17043.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " checks",
-        "startMs": 16320,
-        "endMs": 17450.0,
+        "text": " checks.",
+        "startMs": 17078.0,
+        "endMs": 17786.0,
         "timestampMs": null,
         "confidence": null
       }
@@ -1919,278 +1940,285 @@
   },
   {
     "scene": "08",
-    "audio_ms": 16855.0,
+    "audio_ms": 20712.199546485263,
     "captions": [
       {
         "text": "Schema",
-        "startMs": 85,
-        "endMs": 435,
+        "startMs": 0.0,
+        "endMs": 441.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " compatibility",
-        "startMs": 435,
-        "endMs": 1110,
+        "startMs": 511.0,
+        "endMs": 1265.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " alone",
-        "startMs": 1110,
-        "endMs": 1400,
+        "startMs": 1347.0,
+        "endMs": 1776.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " is",
-        "startMs": 1400,
-        "endMs": 1525,
+        "text": " does",
+        "startMs": 1823.0,
+        "endMs": 1997.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " not",
-        "startMs": 1525,
-        "endMs": 1720,
+        "startMs": 2055.0,
+        "endMs": 2276.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " verify",
+        "startMs": 2322.0,
+        "endMs": 2833.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 1720,
-        "endMs": 1765,
+        "startMs": 2914.0,
+        "endMs": 2961.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " verified",
-        "startMs": 1765,
-        "endMs": 2255,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " fix",
-        "startMs": 2255,
-        "endMs": 3430,
+        "text": " fix.",
+        "startMs": 3077.0,
+        "endMs": 3587.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " Imported",
-        "startMs": 3430,
-        "endMs": 3860,
+        "startMs": 3913.0,
+        "endMs": 4389.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " investigations",
-        "startMs": 3860,
-        "endMs": 4635,
+        "startMs": 4435.0,
+        "endMs": 5317.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " still",
-        "startMs": 4635,
-        "endMs": 4850,
+        "startMs": 5433.0,
+        "endMs": 5712.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " say",
-        "startMs": 4850,
-        "endMs": 5065,
+        "startMs": 5782.0,
+        "endMs": 5956.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " not",
-        "startMs": 5065,
-        "endMs": 5275,
+        "startMs": 6037.0,
+        "endMs": 6235.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " tested",
-        "startMs": 5275,
-        "endMs": 5605,
+        "startMs": 6269.0,
+        "endMs": 6722.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 5605,
-        "endMs": 5730,
+        "startMs": 6803.0,
+        "endMs": 6966.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " schema",
-        "startMs": 5730,
-        "endMs": 6115,
+        "startMs": 7036.0,
+        "endMs": 7407.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " only",
-        "startMs": 6115,
-        "endMs": 7225,
+        "text": " only.",
+        "startMs": 7477.0,
+        "endMs": 8034.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 7225,
-        "endMs": 7295,
+        "startMs": 8359.0,
+        "endMs": 8499.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " separate",
-        "startMs": 7295,
-        "endMs": 7685,
+        "startMs": 8557.0,
+        "endMs": 8893.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " execution",
-        "startMs": 7685,
-        "endMs": 8295,
+        "startMs": 8928.0,
+        "endMs": 9485.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " report",
-        "startMs": 8295,
-        "endMs": 8650,
+        "startMs": 9543.0,
+        "endMs": 9892.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " records",
-        "startMs": 8650,
-        "endMs": 9070,
+        "startMs": 9961.0,
+        "endMs": 10484.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 9070,
-        "endMs": 9150,
+        "startMs": 10530.0,
+        "endMs": 10600.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " corrected",
-        "startMs": 9150,
-        "endMs": 9590,
+        "startMs": 10658.0,
+        "endMs": 11088.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " sandbox",
-        "startMs": 9590,
-        "endMs": 10100,
+        "startMs": 11157.0,
+        "endMs": 11807.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " integration",
-        "startMs": 10100,
-        "endMs": 10670,
+        "startMs": 11877.0,
+        "endMs": 12527.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " passing",
-        "startMs": 10670,
-        "endMs": 11040,
+        "startMs": 12620.0,
+        "endMs": 13073.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " its",
-        "startMs": 11040,
-        "endMs": 11185,
+        "startMs": 13119.0,
+        "endMs": 13224.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " assertions.",
+        "startMs": 13259.0,
+        "endMs": 13978.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " Those",
+        "startMs": 14362.0,
+        "endMs": 14629.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " assertions",
-        "startMs": 11185,
-        "endMs": 12530,
+        "startMs": 14663.0,
+        "endMs": 15209.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " That",
-        "startMs": 12530,
-        "endMs": 12690,
+        "text": " verify",
+        "startMs": 15279.0,
+        "endMs": 15813.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " verifies",
-        "startMs": 12690,
-        "endMs": 13190,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " this",
-        "startMs": 13190,
-        "endMs": 13375,
+        "text": " the",
+        "startMs": 15882.0,
+        "endMs": 15952.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " exercised",
-        "startMs": 13375,
-        "endMs": 13985,
+        "startMs": 16033.0,
+        "endMs": 16695.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " local",
-        "startMs": 13985,
-        "endMs": 14245,
+        "startMs": 16776.0,
+        "endMs": 17090.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " flow",
-        "startMs": 14245,
-        "endMs": 14930,
+        "text": " flow.",
+        "startMs": 17171.0,
+        "endMs": 17717.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " not",
-        "startMs": 14930,
-        "endMs": 15130,
+        "text": " Production",
+        "startMs": 18042.0,
+        "endMs": 18518.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " a",
-        "startMs": 15130,
-        "endMs": 15180,
+        "text": " behavior",
+        "startMs": 18576.0,
+        "endMs": 19110.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " production",
-        "startMs": 15180,
-        "endMs": 15655,
+        "text": " remains",
+        "startMs": 19284.0,
+        "endMs": 19691.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " deployment",
-        "startMs": 15655,
-        "endMs": 16855.0,
+        "text": " untested.",
+        "startMs": 19772.0,
+        "endMs": 20712.0,
         "timestampMs": null,
         "confidence": null
       }
@@ -2198,264 +2226,285 @@
   },
   {
     "scene": "09",
-    "audio_ms": 14610.0,
+    "audio_ms": 16346.84807256236,
     "captions": [
       {
         "text": "The",
-        "startMs": 85,
-        "endMs": 155,
+        "startMs": 0.0,
+        "endMs": 151.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " same",
-        "startMs": 155,
-        "endMs": 435,
+        "startMs": 221.0,
+        "endMs": 476.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " engine",
-        "startMs": 435,
-        "endMs": 740,
+        "startMs": 534.0,
+        "endMs": 882.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " serves",
-        "startMs": 740,
-        "endMs": 1055,
+        "startMs": 929.0,
+        "endMs": 1219.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 1055,
-        "endMs": 1130,
+        "startMs": 1254.0,
+        "endMs": 1324.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " visual",
-        "startMs": 1130,
-        "endMs": 1460,
+        "startMs": 1382.0,
+        "endMs": 1672.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " workspace",
-        "startMs": 1460,
-        "endMs": 2010,
+        "startMs": 1730.0,
+        "endMs": 2276.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 2010,
-        "endMs": 2130,
+        "startMs": 2322.0,
+        "endMs": 2426.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " three",
-        "startMs": 2130,
-        "endMs": 2360,
+        "startMs": 2496.0,
+        "endMs": 2856.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " MCP",
-        "startMs": 2360,
-        "endMs": 2895,
+        "startMs": 2949.0,
+        "endMs": 3518.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " tools",
-        "startMs": 2895,
-        "endMs": 4120,
+        "text": " tools.",
+        "startMs": 3669.0,
+        "endMs": 4214.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " A",
-        "startMs": 4120,
-        "endMs": 4205,
+        "startMs": 4540.0,
+        "endMs": 4632.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " real",
-        "startMs": 4205,
-        "endMs": 4410,
+        "startMs": 4748.0,
+        "endMs": 5004.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " Python",
-        "startMs": 4410,
-        "endMs": 4840,
+        "startMs": 5097.0,
+        "endMs": 5584.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " SDK",
-        "startMs": 4840,
-        "endMs": 5385,
+        "startMs": 5700.0,
+        "endMs": 6269.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " client",
-        "startMs": 5385,
-        "endMs": 5770,
+        "startMs": 6420.0,
+        "endMs": 6792.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " checks",
-        "startMs": 5770,
-        "endMs": 6070,
+        "startMs": 6838.0,
+        "endMs": 7129.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " matching",
-        "startMs": 6070,
-        "endMs": 6430,
+        "startMs": 7198.0,
+        "endMs": 7535.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " facts",
-        "startMs": 6430,
-        "endMs": 6815,
+        "startMs": 7616.0,
+        "endMs": 7941.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 6815,
-        "endMs": 6940,
+        "startMs": 7976.0,
+        "endMs": 8057.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " evidence",
-        "startMs": 6940,
-        "endMs": 8175,
+        "text": " evidence.",
+        "startMs": 8115.0,
+        "endMs": 8684.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " When",
-        "startMs": 8175,
-        "endMs": 8295,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " identifiers",
-        "startMs": 8295,
-        "endMs": 9055,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " are",
-        "startMs": 9055,
-        "endMs": 9135,
-        "timestampMs": null,
-        "confidence": null
-      },
-      {
-        "text": " missing",
-        "startMs": 9135,
-        "endMs": 9435,
+        "text": " Missing",
+        "startMs": 9288.0,
+        "endMs": 9671.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " or",
-        "startMs": 9435,
-        "endMs": 9585,
+        "startMs": 9729.0,
+        "endMs": 9810.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " ambiguous",
-        "startMs": 9585,
-        "endMs": 10630,
+        "startMs": 9857.0,
+        "endMs": 10368.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " uncertainty",
-        "startMs": 10630,
-        "endMs": 11230,
+        "text": " identifiers",
+        "startMs": 10403.0,
+        "endMs": 11029.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " remains",
-        "startMs": 11230,
-        "endMs": 11610,
+        "text": " remain",
+        "startMs": 11088.0,
+        "endMs": 11355.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " visible",
-        "startMs": 11610,
-        "endMs": 11985,
+        "text": " visible,",
+        "startMs": 11413.0,
+        "endMs": 11981.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " rather",
-        "startMs": 11985,
-        "endMs": 12240,
+        "text": " so",
+        "startMs": 12156.0,
+        "endMs": 12260.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " than",
-        "startMs": 12240,
-        "endMs": 12395,
+        "text": " you",
+        "startMs": 12318.0,
+        "endMs": 12388.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " becoming",
-        "startMs": 12395,
-        "endMs": 12775,
+        "text": " can",
+        "startMs": 12423.0,
+        "endMs": 12527.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " an",
-        "startMs": 12775,
-        "endMs": 12870,
+        "text": " distinguish",
+        "startMs": 12574.0,
+        "endMs": 13073.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " invented",
-        "startMs": 12870,
-        "endMs": 13255,
+        "text": " what",
+        "startMs": 13119.0,
+        "endMs": 13259.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " causal",
-        "startMs": 13255,
-        "endMs": 13630,
+        "text": " the",
+        "startMs": 13293.0,
+        "endMs": 13363.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " link",
-        "startMs": 13630,
-        "endMs": 14610.0,
+        "text": " evidence",
+        "startMs": 13433.0,
+        "endMs": 13781.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " supports",
+        "startMs": 13804.0,
+        "endMs": 14245.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " from",
+        "startMs": 14292.0,
+        "endMs": 14431.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " what",
+        "startMs": 14478.0,
+        "endMs": 14617.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " still",
+        "startMs": 14687.0,
+        "endMs": 14930.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " needs",
+        "startMs": 15000.0,
+        "endMs": 15209.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " investigation.",
+        "startMs": 15244.0,
+        "endMs": 16346.848,
         "timestampMs": null,
         "confidence": null
       }
@@ -2463,222 +2512,229 @@
   },
   {
     "scene": "10",
-    "audio_ms": 12830.0,
+    "audio_ms": 13003.174603174602,
     "captions": [
       {
         "text": "FlowTrace",
-        "startMs": 85,
-        "endMs": 610,
+        "startMs": 0.0,
+        "endMs": 592.0,
+        "timestampMs": null,
+        "confidence": null
+      },
+      {
+        "text": " AI",
+        "startMs": 615.0,
+        "endMs": 929.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " is",
-        "startMs": 610,
-        "endMs": 715,
+        "startMs": 998.0,
+        "endMs": 1091.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 715,
-        "endMs": 785,
+        "startMs": 1138.0,
+        "endMs": 1173.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " local",
-        "startMs": 785,
-        "endMs": 1060,
+        "startMs": 1231.0,
+        "endMs": 1498.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " prototype",
-        "startMs": 1060,
-        "endMs": 1640,
+        "startMs": 1567.0,
+        "endMs": 2090.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " for",
-        "startMs": 1640,
-        "endMs": 1780,
+        "startMs": 2125.0,
+        "endMs": 2218.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " developers",
-        "startMs": 1780,
-        "endMs": 2300,
+        "startMs": 2264.0,
+        "endMs": 2844.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 2300,
-        "endMs": 2410,
+        "startMs": 2891.0,
+        "endMs": 2972.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " integration",
-        "startMs": 2410,
-        "endMs": 3000,
+        "startMs": 3030.0,
+        "endMs": 3576.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " analysts",
-        "startMs": 3000,
-        "endMs": 4375,
+        "text": " analysts.",
+        "startMs": 3634.0,
+        "endMs": 4238.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " Planning",
-        "startMs": 4375,
-        "endMs": 4720,
+        "startMs": 4563.0,
+        "endMs": 4934.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 4720,
-        "endMs": 4820,
+        "startMs": 4969.0,
+        "endMs": 5039.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 4820,
-        "endMs": 4865,
+        "startMs": 5074.0,
+        "endMs": 5108.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " separate",
-        "startMs": 4865,
-        "endMs": 5230,
+        "startMs": 5178.0,
+        "endMs": 5515.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " prototype",
-        "startMs": 5230,
-        "endMs": 5775,
+        "startMs": 5538.0,
+        "endMs": 6095.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " predate",
-        "startMs": 5775,
-        "endMs": 6145,
+        "startMs": 6142.0,
+        "endMs": 6594.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 6145,
-        "endMs": 6255,
+        "startMs": 6629.0,
+        "endMs": 6699.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " event",
-        "startMs": 6255,
-        "endMs": 7365,
+        "text": " event.",
+        "startMs": 6757.0,
+        "endMs": 7221.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " This",
-        "startMs": 7365,
-        "endMs": 7570,
+        "startMs": 7732.0,
+        "endMs": 7930.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " recording",
-        "startMs": 7570,
-        "endMs": 8005,
+        "startMs": 7988.0,
+        "endMs": 8359.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " demonstrates",
-        "startMs": 8005,
-        "endMs": 8610,
+        "startMs": 8406.0,
+        "endMs": 8963.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 8610,
-        "endMs": 8725,
+        "startMs": 8998.0,
+        "endMs": 9067.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " event",
-        "startMs": 8725,
-        "endMs": 8975,
+        "startMs": 9125.0,
+        "endMs": 9381.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " release",
-        "startMs": 8975,
-        "endMs": 9310,
+        "startMs": 9427.0,
+        "endMs": 9729.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " candidate",
-        "startMs": 9310,
-        "endMs": 10200,
+        "text": " candidate,",
+        "startMs": 9764.0,
+        "endMs": 10286.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " with",
-        "startMs": 10200,
-        "endMs": 10330,
+        "startMs": 10403.0,
+        "endMs": 10577.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " synthetic",
-        "startMs": 10330,
-        "endMs": 10785,
+        "startMs": 10612.0,
+        "endMs": 11053.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " evidence",
-        "startMs": 10785,
-        "endMs": 11135,
+        "startMs": 11111.0,
+        "endMs": 11517.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 11135,
-        "endMs": 11235,
+        "startMs": 11575.0,
+        "endMs": 11691.0,
         "timestampMs": null,
         "confidence": null
       },
       {
         "text": " explicit",
-        "startMs": 11235,
-        "endMs": 11720,
+        "startMs": 11738.0,
+        "endMs": 12260.0,
         "timestampMs": null,
         "confidence": null
       },
       {
-        "text": " limits",
-        "startMs": 11720,
-        "endMs": 12830.0,
+        "text": " limits.",
+        "startMs": 12307.0,
+        "endMs": 13003.0,
         "timestampMs": null,
         "confidence": null
       }

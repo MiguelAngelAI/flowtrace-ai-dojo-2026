@@ -1,15 +1,19 @@
 # FlowTrace AI
 
-FlowTrace is a local workspace for investigating failed API transactions. Import
+**Trace it. Understand it. Fix it.**
+
+FlowTrace AI is a local workspace for investigating failed API transactions. Import
 JSON/JSONL observations and supported OpenAPI JSON contracts, select a transaction,
 and inspect the evidence behind its graph and findings. The Python engine keeps
 verified facts, hypotheses and unavailable evidence separate. It needs no LLM or
 external AI account.
 
-Implemented: revisioned SQLite cases, redaction before persistence, operation and
-transaction catalogs, conservative correlation, supported body-schema checks,
-an interactive graph and evidence inspector, Technical Understand It, REST and
-three MCP tools. Inputs are bounded; unsupported constraints remain visible.
+The workspace includes operation and transaction catalogs, an interactive graph,
+findings and an evidence inspector. **Understand It** explains the engine's
+observations, expectations, discrepancies and uncertainty at a technical level.
+REST and three MCP tools expose the same revisioned cases and evidence. Intake
+redacts sensitive fields before SQLite persistence; contract checks report their
+supported scope and unavailable evidence.
 This is a single-operator loopback preview, with no production connector,
 arbitrary URL import, repository scanner, automatic patch or public deployment.
 
@@ -45,7 +49,7 @@ Keep ports 8000 and 3000 free before starting; stop servers with Ctrl+C.
 
 - **D01:** the actual Payments request lacks `currency`. Select the required-field
   finding, then **Inspect observation** and **Inspect expectation**. Inventory is
-  conditional on payment success and is not applicable, not an invented failure.
+  conditional on payment success, so the engine marks it not applicable.
 - **D02:** the corrected bundled mapping executes again: six observations, five
   supported relationships and no violations in the supported checks. The separate
   harness verifies this sandbox integration; imported UI/MCP results remain
@@ -79,5 +83,7 @@ Planning and a separate private prototype predated the event. The independent
 event implementation did not import that prototype's code/history. The actual
 event baseline is **LATE_CAPTURE**, without backdating; see
 [PUBLIC_BASELINE.md](PUBLIC_BASELINE.md). Codex assisted development and review.
-No public project license has been selected. This local checkout does not imply
+The intended distribution is proprietary; no open-source license or public reuse
+grant has been added for original FlowTrace AI code. See the third-party notices
+for dependency terms and pending platform decisions. This local checkout does not imply
 publication or submission. Do not expose the loopback application with a public tunnel.

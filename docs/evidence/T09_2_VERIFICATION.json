@@ -1,0 +1,413 @@
+{
+  "task": "T09.2",
+  "status": "verified_source_and_media_ready_for_post_commit_packaging",
+  "recorded_at": "2026-11-22T02:06:00.705651-06:00",
+  "timezone": "America/Costa_Rica",
+  "initial_commit": "3849b40df8d989b94fd7894b41c62aa1a0b445dc",
+  "initial_clean": true,
+  "branch": "codex/event-20261120",
+  "public_main": "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+  "source_revision_demonstrated": "ed232255f09da83f684c8803f4bb862816e4443a",
+  "scope": "Branding, documentation, media production, licensing review and local reviewer packaging; no application behavior change or publication.",
+  "branding": {
+    "official_name": "FlowTrace AI",
+    "tagline": "Trace it. Understand it. Fix it.",
+    "internal_identifiers_unchanged": true,
+    "historical_archive_unchanged": true
+  },
+  "editorial": [
+    "Official brand/tagline and clearer shared-engine explanations",
+    "Corrected token error troubleshooting from 401 to 403 based on actual Boundary response",
+    "Updated pitch speaker references after T09.1 consolidation",
+    "Kept 12 active Markdown files and pre-event/Codex disclosure"
+  ],
+  "regression_record": "docs/evidence/T09_2_REGRESSION.json",
+  "regression_checks": {
+    "pytest": {
+      "tests": 299,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "frontend_units": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0
+    },
+    "schema_parity": "PASS",
+    "typecheck": "PASS",
+    "production_build": "PASS",
+    "regular_browser": {
+      "startTime": "2026-11-22T07:12:41.693Z",
+      "duration": 49000.689999999995,
+      "expected": 22,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "executed_browser": {
+      "startTime": "2026-11-22T07:13:32.493Z",
+      "duration": 8919.055999999999,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "mcp": {
+      "executed_at": "2026-11-22T01:08:49.239312-06:00",
+      "status": "PASS",
+      "sdk": "2.3.0",
+      "protocol": "2026-07-28",
+      "tools": [
+        "get_evidence",
+        "investigate_failure",
+        "load_investigation"
+      ],
+      "cases": [
+        {
+          "scenario": "D01",
+          "investigation_id": "8d6f2faeff934815b61f42dbfe7edae8",
+          "revision": 1,
+          "analysis_id": "62ff98f0efc336e3b59fc07d9988ab1b",
+          "evidence_count": 21,
+          "parity": true
+        },
+        {
+          "scenario": "D02",
+          "investigation_id": "8e6bbfccd00d4b90ae0520fcccb94081",
+          "revision": 1,
+          "analysis_id": "28626c9882d13285dce747c4660d8a30",
+          "evidence_count": 28,
+          "parity": true
+        }
+      ],
+      "execution_directory": "browser-daaf20ea7a0849df9507bb97785a1d6b",
+      "execution_report_sha256": "267a710ab4247f9ec21f008605b239db5bbf978cb66a8e2bb790e16ddfad149c"
+    },
+    "executed_browser_cases": {
+      "D01": {
+        "scenario": "D01",
+        "browser": "159.0.8154.6",
+        "execution_directory": "browser-a22da423366846f9ba7c759820edd01e",
+        "case": "f09fd60a05894e27bc19eb94e9b8c704",
+        "revision": 1,
+        "analysis_id": "9b919603423365d9cdb5b824da25a3fa",
+        "parity": true,
+        "graph_nodes": 4,
+        "graph_edges": 3
+      },
+      "D02": {
+        "scenario": "D02",
+        "browser": "159.0.8154.6",
+        "execution_directory": "browser-a22da423366846f9ba7c759820edd01e",
+        "case": "c67ae3cec98c4e14bc4906b7f1235c9f",
+        "revision": 1,
+        "analysis_id": "bac1042381e64c5a13f835af0667599e",
+        "parity": true,
+        "graph_nodes": 6,
+        "graph_edges": 5
+      }
+    },
+    "standalone_demo": {
+      "verification": {
+        "scope": "integration_flow",
+        "status": "passed"
+      },
+      "assertions": {
+        "corrected_flow_passed": true,
+        "distinct_cases": true,
+        "distinct_runs": true,
+        "distinct_traces": true,
+        "execution_assertions": true,
+        "intake_assertions": true,
+        "negative_control_failed": true,
+        "reset_between_runs": true,
+        "same_implementation": true,
+        "same_input": true,
+        "two_executions": true
+      }
+    },
+    "original_T08_assets_rechecked_unchanged": 81
+  },
+  "media_record": "docs/evidence/T09_2_MEDIA.json",
+  "packaging_checks": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_release_package.py -q",
+    "exit_code": 0,
+    "passed": 9,
+    "skipped": 1,
+    "skip_reason": "Windows account cannot create symbolic links; not counted as pass",
+    "red_phase": "Nine tests failed because reviewed_media did not exist before implementation; expected TDD result.",
+    "review": "Independent read-only review found no blocking defect in manifest containment, destination allowlist, replacement hashes or retained archive guards."
+  },
+  "video_pipeline_checks": {
+    "command": ".venv/Scripts/python.exe presentation/t08/video/scripts/test_import_elevenlabs.py",
+    "exit_code": 0,
+    "tests": 16,
+    "provider_requests": 20,
+    "zira_backward_compatibility": {
+      "status": "PASS",
+      "checked_at": "2026-11-22T01:54:55.003964-06:00",
+      "command": "python artifacts/t092/media/zira-timeline-compat-v3/scripts/build-timeline.py",
+      "exit_code": 0,
+      "stdout": "Validated captions and complete narration in all10 scenes; 4920 frames.",
+      "copied_wav_files": 10,
+      "copied_word_alignment_files": 10,
+      "new_builder_sha256": "1107ea9de4331ba25ad71c55ced083355960b9905767bb199da4de252609b590",
+      "comparisons": {
+        "scenes.json": {
+          "accepted_sha256": "9ee431e0e800674a9417e647d67687dbb9660df87a310cc1da216e9aff0fb3ba",
+          "generated_sha256": "9ee431e0e800674a9417e647d67687dbb9660df87a310cc1da216e9aff0fb3ba",
+          "identical": true
+        },
+        "captions.json": {
+          "accepted_sha256": "e79b45cadf8eb00f13e625f45a997d4850599c81df8d51d3971ff87d207218b7",
+          "generated_sha256": "e79b45cadf8eb00f13e625f45a997d4850599c81df8d51d3971ff87d207218b7",
+          "identical": true
+        },
+        "subtitles.srt": {
+          "accepted_sha256": "0ae20099cff78266dbe29db01750463e48ee2869adb9bebf22fadac3a2749fac",
+          "generated_sha256": "0ae20099cff78266dbe29db01750463e48ee2869adb9bebf22fadac3a2749fac",
+          "identical": true
+        },
+        "src/Composition.tsx": {
+          "accepted_sha256": "f476d8e66c4ba6c54c0a2b85b3e519637c8d23698c99edc3d2574fc2ae33bc24",
+          "generated_sha256": "f476d8e66c4ba6c54c0a2b85b3e519637c8d23698c99edc3d2574fc2ae33bc24",
+          "identical": true
+        }
+      },
+      "original_source_and_audio_preserved": true
+    },
+    "provider_requests_scope": "Ten authorized TTS takes and ten ASR transcriptions; separate discovery/estimate/poll reads not included in this mutation count.",
+    "decoder_review": "Independent review found implicit network-enabled format detection. Forced MP3, file/pipe protocols, no stdin and bounded subprocess runtime added; malformed HLS rejected with zero loopback HTTP requests.",
+    "decoder_security": {
+      "status": "PASS",
+      "playlist_disguised_as_mp3_rejected": true,
+      "fixed_loopback_http_requests_observed": 0,
+      "valid_actual_scene_01_decoded": true,
+      "valid_audio_seconds": 11.377777777777778,
+      "source_mp3_preserved": true,
+      "decoder_flags": [
+        "-nostdin",
+        "-protocol_whitelist",
+        "file,pipe",
+        "-f",
+        "mp3"
+      ],
+      "subprocess_timeout_seconds": 60
+    }
+  },
+  "security": {
+    "status": "PASS",
+    "at": "2026-11-22T02:06:12.023034-06:00",
+    "scope": "Current tracked and unignored new source; private paths, known credential patterns, private-key markers, unchanged tested application/locks/history records",
+    "files_scanned": 149,
+    "findings": [],
+    "reviewed_synthetic_markers": [
+      {
+        "path": "tests/test_foundation.py",
+        "reason": "Unchanged redaction stress tests use only incomplete markers and a one-character fake key body; lines 359 and 364 reviewed."
+      }
+    ],
+    "original_evidence_files_unchanged": 14,
+    "application_and_locks_unchanged": true,
+    "docs": {
+      "status": "PASS",
+      "markdown_count": 12,
+      "markdown": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/DEMO_SCENARIOS.md",
+        "docs/DEVELOPMENT.md",
+        "docs/HACKATHON.md",
+        "HACKATHON_PROGRESS.md",
+        "presentation/t08/video/REMOTION_LICENSE.md",
+        "PUBLIC_BASELINE.md",
+        "README.md",
+        "THIRD_PARTY_NOTICES.md",
+        "web/DESIGN.md",
+        "web/PRODUCT.md"
+      ],
+      "local_links_checked": 71,
+      "original_records_verified": 53
+    },
+    "limitations": "Pattern scan is not certification of arbitrary secret absence; existing synthetic fixtures retained. No third-party secret scanner installed. Media archives reviewed separately."
+  },
+  "failed_local_check_attempts": [
+    {
+      "check": "Additional private-key marker scan",
+      "cause": "Unchanged synthetic redaction test markers matched; inspected exact fake payloads, retained tests and documented classification."
+    },
+    {
+      "check": "Portable audit timestamp",
+      "cause": "Windows venv lacked optional tzdata",
+      "resolution": "Used actual clock with explicit UTC-06:00 offset; no package installed or time backdated."
+    },
+    {
+      "check": "Initial diff whitespace check",
+      "cause": "Existing CRLF video package metadata line",
+      "resolution": "Normalized only video package.json to LF; dependency locks unchanged."
+    },
+    {
+      "check": "Native MCP client preflight",
+      "cause": "An override disabled an undeclared server name and created an invalid transport configuration for that invocation.",
+      "resolution": "Removed that invocation-only override; native OAuth MCP preflight succeeded. Global settings were not changed by the override."
+    }
+  ],
+  "licensing": {
+    "original_code": "Owner prefers proprietary distribution; no OSS license or reuse grant added.",
+    "remotion": {
+      "version": "4.0.545",
+      "license_sha256": "53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09",
+      "owner_statement": "Sole developer, supplied 2026-11-22",
+      "assessment": "Individual eligibility consistent with owner statement; no corporate entitlement audit."
+    },
+    "mcp": {
+      "version": "2.3.0",
+      "license": "MIT",
+      "license_sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d"
+    },
+    "react_flow": {
+      "version": "12.12.1",
+      "license": "MIT",
+      "license_sha256": "023119ac20fb1c8c9930abe0bcd196989a1960388529a96fc43cebf96f07c9ff"
+    },
+    "dojo": {
+      "public_terms": "https://www.trydojo.io/terms-of-service#user-content",
+      "retrieved_at": "2026-11-22T01:09:12.2742279-06:00",
+      "published_payload_sha256": "faf6a9bcc84a13d88e49b7332fdb0f63236cd4486959acd7a4b21f02f9fab50c",
+      "finding": "General terms retain ownership and require a service-operating use/display/distribution grant; no mandatory OSS license found in this general text. Event-specific and Marketplace conditions not established."
+    },
+    "elevenlabs": {
+      "official_mcp": "https://api.elevenlabs.io/v1/mcp",
+      "official_docs": "https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp",
+      "terms": "https://elevenlabs.io/terms-of-use",
+      "terms_updated": "2026-10-09",
+      "owner_statement": "Paid plan and sole developer confirmed; OAuth completed by owner",
+      "authenticated_tier_verified": true,
+      "generated": true,
+      "discovery": "No matching connected tools, plugin catalog result, configured MCP, CLI or process/User/Machine environment credential at initial inspection. No secrets printed or stored.",
+      "oauth_connected": true,
+      "configured_server": "https://api.elevenlabs.io/v1/mcp",
+      "client": "Installed official Codex CLI with native OAuth credential handling",
+      "tier": "starter",
+      "subscription_status": "active",
+      "initial_included_credits_remaining": 40000,
+      "voice_candidate": {
+        "name": "River - Relaxed, Neutral, Informative",
+        "id": "SAz9YHcvj6GT2YYXdXww",
+        "category": "premade"
+      },
+      "model": "eleven_multilingual_v2",
+      "generation_estimate_combined_script": 2649,
+      "estimate_created_draft": true,
+      "estimate_side_effect": "Provider reported flow_created despite estimate_only; no audio or charge reported. The unused draft was not deleted.",
+      "generation_status": "10 exact scenes generated once and transcribed; final narrated 1080p MP4 rendered and verified",
+      "commercial_use_condition": "Active paid Starter observed at generation, premade voice and provider paid-use terms checked",
+      "credits_used": 2631,
+      "quota_remaining": 37369,
+      "overage": 0
+    },
+    "pending": [
+      "Windows/Office entitlements",
+      "Authenticated event form, delivery type and exact Marketplace/content grants",
+      "Owner approval of exact public destinations, refs and distribution terms"
+    ]
+  },
+  "skills_applied": [
+    "stop-slop",
+    "Remotion guidance and render",
+    "Playwright",
+    "existing presentation review guidance",
+    "PDF review",
+    "plugin-management discovery",
+    "test-driven-development for packaging",
+    "verification-before-completion",
+    "openai-docs for native Codex MCP setup",
+    "systematic-debugging for native MCP client setup",
+    "Remotion caption and license guidance"
+  ],
+  "skills_inspected_not_applied": [
+    "HyperFrames"
+  ],
+  "preservation": {
+    "previous_zip": {
+      "path": "artifacts/t09/flowtrace-t091-review.zip",
+      "bytes": 50063492,
+      "sha256": "3aafc9129c6e52f8bcb7c105f56ea393f37a4acdfb9dab8d0ce9cde16df3f24a",
+      "crc_entries_verified": 227,
+      "source_files_verified_against_Git_commit": 142
+    },
+    "original_T08_artifacts_unchanged": 81,
+    "original_evidence_files_unchanged": 14,
+    "private_prototype_accessed": false,
+    "main_changed": false,
+    "application_and_dependency_locks_changed": false
+  },
+  "package": "Post-commit ZIP and audit sidecars will record exact final commit, CRC, bytes and SHA-256 without a self-referential commit hash.",
+  "external_actions": "Owner-authorized ElevenLabs OAuth, one narration flow, ten TTS takes and ten transcriptions; an earlier estimate also created an unused draft. No GitHub push/merge, public hosting, deployment, legal agreement acceptance or Dojo submission.",
+  "publication_preparation": {
+    "repository": "https://github.com/MiguelAngelAI/flowtrace-ai-dojo-2026",
+    "visibility": "public",
+    "remote_refs_observed": {
+      "refs/heads/main": "8fd506fccaa617f0dd47f9db4d455c5e695f044d"
+    },
+    "proposed_github_description": "Evidence-driven API investigation with a deterministic Python engine, MCP server and standalone visual workspace. Trace it. Understand it. Fix it.",
+    "next_approved_target": "refs/heads/codex/event-20261120",
+    "main_integration": "Separate owner approval; preserve history, noforcepush",
+    "not_performed": [
+      "GitHub implementation push or metadata edit",
+      "Public video/deck hosting",
+      "Marketplace listing",
+      "Dojo submission"
+    ]
+  },
+  "media_summary": {
+    "duration_seconds": 175.019,
+    "mp4_sha256": "11d79b3a40df549b6c7b4e8706730836392ed56d5fc22987cc4006c51e28749a",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "audio": "ElevenLabs River, eleven_multilingual_v2",
+    "human_listening": "NOT RUN",
+    "full_stream_decode_exit_code": 0,
+    "actual_asr_words": 383,
+    "deck_slides": 8
+  },
+  "changed_files": [
+    "AGENTS.md",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/ARCHITECTURE.md",
+    "docs/DEVELOPMENT.md",
+    "docs/HACKATHON.md",
+    "docs/evidence/T09_2_MEDIA.json",
+    "docs/evidence/T09_2_REGRESSION.json",
+    "docs/evidence/T09_2_VERIFICATION.json",
+    "presentation/t08/deck/slides.json",
+    "presentation/t08/video/captions.json",
+    "presentation/t08/video/narration-en.json",
+    "presentation/t08/video/package.json",
+    "presentation/t08/video/scenes.json",
+    "presentation/t08/video/scripts/build-timeline.py",
+    "presentation/t08/video/scripts/import-elevenlabs.py",
+    "presentation/t08/video/scripts/narrate.ps1",
+    "presentation/t08/video/scripts/test_import_elevenlabs.py",
+    "presentation/t08/video/src/Composition.tsx",
+    "presentation/t08/video/subtitles.srt",
+    "scripts/t09_package.py",
+    "tests/test_release_package.py"
+  ],
+  "final_independent_review": {
+    "status": "PASS",
+    "source_files_scanned": 149,
+    "urls_checked": 1416,
+    "signed_provider_urls_or_credentials_or_operator_paths": 0,
+    "reviewed_synthetic_private_key_headers": 2,
+    "media_assets_verified": 4,
+    "media_source_hashes_verified": 15,
+    "regression_asset_hashes_verified": 7,
+    "scope": "Read-only review of packaging, documentation and source; post-commit ZIP audit recorded separately."
+  }
+}

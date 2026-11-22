@@ -1,9 +1,10 @@
 # Third-party notices and distribution scope
 
 This notice identifies third-party material and dependencies. It does **not**
-license FlowTrace's original code, documentation or presentation content. No
-public software license has been selected for this project. See the
-distribution decisions below before distribution.
+license FlowTrace AI's original code, documentation or presentation content.
+The owner's intended strategy is proprietary distribution, preserving future
+commercialization. No open-source license or new public reuse grant is added.
+See the distribution decisions below before publication.
 
 ## Source material included in this repository
 
@@ -55,24 +56,26 @@ geometry; no external icon pack is imported. No stock photography, music or
 customer data was used. System fonts are referenced by name; font files are not
 included. PowerPoint/PDF embedding and media permissions are reviewed below.
 
-The current MP4 uses Microsoft Zira Desktop through local System.Speech. It is
+The original T08 MP4 uses Microsoft Zira Desktop through local System.Speech. It is
 synthetic speech. Public redistribution rights for that desktop voice output
 remain unconfirmed in this audit; this notice grants no such rights. Clear the
-rights or replace narration before public hosting. Existing raw browser
-recordings and the pitch PDF provide an offline visual fallback.
+rights before hosting that original. T09.2 preserves it locally and replaces
+the release narration with ElevenLabs. The separate silent, subtitled fallback
+also remains available; removing speech does not settle other media rights.
 
 ## Distribution decisions still pending
 
 The original T09 review (November 21, 2026) remains byte-for-byte in
 [the historical archive](docs/archive/pre-t09.1.jsonl), record
-`docs/T09_LICENSE_REVIEW.md`. T09.1 preserves its unresolved status and does not
-supply new rights, select a project license or change any dependency.
+`docs/T09_LICENSE_REVIEW.md`. The November 22 T09.2 review below updates current
+distribution intent and provider discovery without altering that historical review.
 
 | Decision | Current boundary |
 |---|---|
-| FlowTrace license | Owner must choose any software/content license and confirm organizer compatibility; none is added by cleanup. |
-| Remotion eligibility | Confirm entity/headcount eligibility under the actual pinned 4.0.545 terms or the required Company License. |
+| FlowTrace AI original code | Proprietary strategy requested; approve any specific evaluation/distribution grant after reviewing organizer requirements. No OSS license added. |
+| Remotion eligibility | Owner reports being the sole developer; individual use fits the retained 4.0.545 license. A different distributing entity would require its own eligibility check. |
 | Zira narration | No authoritative grant for public distribution of this exact desktop voice output has been established; clear or replace it before hosting the MP4. |
+| ElevenLabs replacement | Active Starter tier verified through official OAuth MCP at generation; ten stock River takes generated under the reviewed paid-use terms. Publication approval remains separate. |
 | Windows/Office | Confirm installed entitlements cover intended use; successful export/activation is not an entitlement audit. |
 | Marketplace | Confirm actual delivery type, organizer/seller terms and the rights needed for submission/public listing. |
 
@@ -104,4 +107,51 @@ The exact Remotion license file remains unchanged. Consult the applicable
 were reachable at T09.1's read-only review; no owner-specific entitlement was verified.
 Azure Speech output terms concern a different service and do not settle Zira
 Desktop rights. A human recording or separately cleared provider is a possible
-future replacement, not work performed here. Full human listening remains NOT RUN.
+replacement. Full human listening remains NOT RUN.
+
+## Practical publication policy
+
+Keep the local reviewer source package separate from any future installer,
+container or hosted service. Dependency licenses do not license the original
+application: the installed official MCP SDK 2.3.0 and React Flow 12.12.1 are MIT,
+with their copyright/permission notices still required for redistributed copies.
+Remotion 4.0.545 has its own retained license: eligible individuals, qualifying
+nonprofits and for-profit organizations with up to three employees may create
+commercial videos; other organizations need its Company License. The owner states
+that he is the sole developer. Individual eligibility relies on that statement,
+not a corporate entitlement audit. Windows/Office entitlements remain unverified.
+
+Public source is not private source. [GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#5-license-grant-to-other-users)
+permit viewing and forking through the service even without an OSS license.
+[Dojo's general terms](https://www.trydojo.io/terms-of-service#user-content)
+retain content ownership but require a worldwide, non-exclusive, royalty-free
+grant to use, display and distribute submitted content in operating the service.
+The public terms reviewed November 22 do not state a mandatory OSS license.
+They do not settle the authenticated event form or Marketplace seller/end-user
+requirements. Approve those actual grants and delivery requirements before
+submitting; this review accepts no agreement on the owner's behalf.
+
+## ElevenLabs narration clearance
+
+The official [hosted MCP](https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp)
+supports scoped OAuth, including speech generation. No matching connected tool,
+configured MCP or API credential was found at initial inspection. The owner then
+completed OAuth through the installed Codex CLI; the official MCP connection
+provided account usage, stock voices, speech generation and word-timed transcription.
+No API key was copied into source, command arguments or Git.
+
+[ElevenLabs terms](https://elevenlabs.io/terms-of-use) distinguish free
+non-commercial use from paid subscription commercial use, subject to other policies
+and voice-specific rights. On November 22, the account reported active **Starter**
+before and after generation. The selected premade voice was **River**
+(`SAz9YHcvj6GT2YYXdXww`), using `eleven_multilingual_v2`; no voice was cloned.
+Ten takes and Scribe v1 transcription used 2,631 of 40,000 included credits,
+with no reported overage. This meets the reviewed paid-subscription commercial-use
+condition; it is not blanket clearance for unrelated content or platform terms.
+
+The release evidence records provider/model/voice/date, usage and audio hashes.
+Private account identifiers, temporary download URLs, OAuth credentials and raw
+provider responses stay out of Git and the reviewer ZIP. The first estimate-only
+call unexpectedly created a provider draft, without generating audio or reporting
+a charge; it was left intact. Final media verification and publication boundaries
+are in [the release record](docs/HACKATHON.md#t092--release-polish).

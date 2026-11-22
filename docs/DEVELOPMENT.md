@@ -3,8 +3,8 @@
 ## Environment and setup
 
 The tested platform is Windows 11 x64, Python 3.12.6 and Node 22.20.0 / npm 10.9.3.
-Use the pinned [Python lock](../requirements-win-py312.lock) and
-[web lock](../web/package-lock.json), not floating updates. The [README](../README.md)
+Install the pinned dependencies in the [Python lock](../requirements-win-py312.lock)
+and [web lock](../web/package-lock.json). The [README](../README.md)
 contains the complete first-install and dashboard startup sequence. Python
 installation includes the official MCP SDK and test tools. Install browser support
 from `web/` with `npx.cmd --no-install playwright install chromium` if absent.
@@ -153,7 +153,7 @@ config only in a fresh output environment when benchmarking again.
 
 | Symptom | Check |
 |---|---|
-| 401 / disconnected UI | Same token in backend, UI and MCP; clear/re-enter browser session after token rotation |
+| 403 / authentication rejected | Use the same token in backend, UI and MCP; clear/re-enter the browser session after token rotation. Also check Host/Origin below. |
 | Host/Origin rejected | Exact local host/port; no public tunnel, proxy or alternate backend destination |
 | Server cannot bind | Stop your own server using that port; tests intentionally do not reuse it |
 | Revision conflict | Reload current revision before importing; do not retry against a stale base |
@@ -173,17 +173,26 @@ regenerate accepted assets merely to rebuild a submission ZIP. New narration or
 captures require a new review and hash manifest. Distribution is subject to
 [third-party and narration decisions](../THIRD_PARTY_NOTICES.md).
 
-Video source is in `presentation/t08/video/`. From that directory:
-`npm.cmd ci`, `../../../.venv/Scripts/python.exe scripts/prepare-media.py`,
-`powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/narrate.ps1`,
-`../../../.venv/Scripts/python.exe scripts/build-timeline.py`, `npm.cmd run lint`,
-then `npm.cmd run dev -- --port=3100` or `npm.cmd run render`.
-Preparation expects the accepted final/run-1 layout and verifies source hashes.
-Narration requires local Microsoft Zira Desktop/System.Speech; its distribution
-rights remain unresolved. Rebuild captions after any narration change.
-The composition is FlowTraceDemo; scene copy/timing, JSX, SRT and the recording
-excerpt remain editable. The original detailed storyboard is archived as
-`docs/t08/VIDEO_PLAN.md`.
+Video source is in `presentation/t08/video/`; its dependencies are isolated from
+the application. Use `npm.cmd ci` and `npm.cmd run lint` there. Preview with
+`npm.cmd run dev -- --port=3100`. Pass `--port=3100` explicitly to render commands
+as well; the default can occupy the browser-test port 3000. Always choose a new render path.
+The legacy `npm run render` and Zira narration helper target the original output;
+do not run them over accepted assets.
+
+The original storyboard is archived as `docs/t08/VIDEO_PLAN.md`. Editable scene
+timing, JSX and captions remain in the project. The reviewed replacement script
+is [narration-en.json](../presentation/t08/video/narration-en.json); current scene
+lengths and subtitles follow the generated audio and actual ASR word timings. The offline
+[ElevenLabs importer](../presentation/t08/video/scripts/import-elevenlabs.py)
+accepts authorized per-scene audio/alignment responses and creates a separate
+candidate. Use `--timing-format transcript` for the actual MCP/Scribe MP3 and
+word-timing files. It cannot authenticate, generate speech or certify voice rights.
+Run it with `--help` for the required paths. Current narration uses
+`public/audio-elevenlabs`; the legacy helper rejects these scenes before writing.
+Original Zira files and private
+provider responses stay outside Git and the reviewer ZIP. A rerender requires
+the actual local capture/audio assets, not just the source checkout.
 
 Deck source is `presentation/t08/deck/slides.json`. With installed PowerPoint,
 run from root, choosing a fresh output:
@@ -195,12 +204,14 @@ the accepted v5 PPTX/PDF without a new evidence record.
 To package a validated local commit with available accepted local assets:
 
 ```powershell
-.venv/Scripts/python.exe scripts/t09_package.py --ref HEAD --output artifacts/t09/new-review-name
+.venv/Scripts/python.exe scripts/t09_package.py --ref HEAD --media-manifest docs/evidence/T09_2_MEDIA.json --output artifacts/t09/new-review-name
 ```
 
 The packager refuses existing outputs, checks source/accepted asset hashes,
 collects source/locks/evidence/approved media and writes a ZIP plus a verification
-sidecar. It does not publish. The sidecar records exact source commit, inventory,
+sidecar. The media manifest must be committed with the reviewed hashes; it selects
+only the four approved deliverables and rejects linked/escaping replacements.
+It does not publish. The sidecar records exact source commit, inventory,
 CRC verification, size and SHA-256. Keep the prior ZIP until replacement validation.
 No virtual environment, dependencies, database, credentials, private prototype or
 duplicate baseline patch is distributed. Original reports are preserved in one

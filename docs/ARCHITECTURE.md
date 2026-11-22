@@ -1,6 +1,6 @@
 # Architecture and supported semantics
 
-FlowTrace is a deterministic, single-operator investigation workspace. It analyzes
+FlowTrace AI is a deterministic, single-operator investigation workspace. It analyzes
 imported evidence; it does not observe production, execute user-supplied requests,
 inspect arbitrary repositories or prove production fixes. The implemented P0 is
 the maintenance baseline. Deferred P1/P2 plans in the historical archive are not
@@ -21,10 +21,10 @@ Transport DTOs live in [transport.py](../backend/flowtrace/domain/transport.py);
 frontend types are checked against them. Domain rules have no transport,
 storage-framework or LLM dependency. The application layer selects case/revision,
 resolves sources and constructs results. FastAPI owns persistence; the MCP
-adapter calls that same backend, not a second engine/database.
+adapter forwards requests to that same backend.
 
-The UI uses Next.js/React, Tailwind and React Flow. It renders the returned facts
-and deterministic Technical Understand It templates; it does not independently
+The UI uses Next.js/React, Tailwind and React Flow. Its Understand It panel renders
+the engine's deterministic technical explanations; the UI does not independently
 diagnose a case. There is no beginner/expert model, hosted LLM, job queue, graph
 database, ORM, vector search, multi-user authentication or request-execution API.
 Dependencies are pinned in the Python and application lockfiles. The separate

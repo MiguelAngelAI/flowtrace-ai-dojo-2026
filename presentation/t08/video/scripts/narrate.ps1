@@ -1,4 +1,10 @@
 param([string]$ProjectRoot = (Split-Path $PSScriptRoot -Parent))
+$shots = Get-Content -LiteralPath (Join-Path $ProjectRoot 'scenes.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+foreach ($shot in $shots) {
+ if ($null -ne $shot.audio_directory -and $shot.audio_directory -ne 'audio') {
+  throw 'This scene uses separate narration. Use the ElevenLabs importer; the legacy Zira helper will not overwrite audio.'
+ }
+}
 Add-Type -AssemblyName System.Speech
 Add-Type -ReferencedAssemblies System.Speech -TypeDefinition @"
 using System;
@@ -19,7 +25,6 @@ public static class FlowTraceNarration {
 "@
 $audioPath = Join-Path $ProjectRoot 'public/audio'
 New-Item -ItemType Directory -Path $audioPath -Force | Out-Null
-$shots = Get-Content -LiteralPath (Join-Path $ProjectRoot 'scenes.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 foreach($shot in $shots) {
  $wav = Join-Path $audioPath ($shot.id + '.wav')
  $words = [FlowTraceNarration]::Render($shot.voice, $wav)

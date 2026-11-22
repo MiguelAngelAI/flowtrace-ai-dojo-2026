@@ -12,6 +12,7 @@ import io
 import json
 from pathlib import Path, PurePosixPath
 import re
+import stat
 import subprocess
 import zipfile
 
@@ -20,6 +21,8 @@ from check_repository_docs import archive_records, check as check_documentation
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "8fd506fccaa617f0dd47f9db4d455c5e695f044d"
 RECORDED = "ed232255f09da83f684c8803f4bb862816e4443a"
+REVIEWED_MEDIA = {"media/flowtrace-demo.mp4", "media/FlowTrace-AI-Pitch.pptx",
+                  "media/FlowTrace-AI-Pitch.pdf", "media/subtitles.srt"}
 
 
 def git(*args: str) -> bytes:
@@ -55,7 +58,31 @@ def check_text(name: str, data: bytes) -> None:
             raise ValueError("Credential pattern in " + name)
 
 
-def build(ref: str, output: Path) -> dict:
+def reviewed_media(root: Path, assets: dict) -> dict[str, bytes]:
+    """Read only hash-reviewed media below the new, local T09.2 artifact root."""
+    entries = {}
+    allowed = (root / "artifacts/t092/media").resolve()
+    for destination, item in assets.items():
+        if destination not in REVIEWED_MEDIA:
+            raise ValueError("Unapproved media destination")
+        safe_name(item["path"])
+        path = root / item["path"]
+        if not path.resolve().is_relative_to(allowed):
+            raise ValueError("Media source outside approved artifact directory")
+        for part in (path, *path.parents):
+            if part == root:
+                break
+            if part.is_symlink() or (part.exists() and getattr(part.lstat(), "st_file_attributes", 0)
+                                    & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+                raise ValueError("Linked media source")
+        data = path.read_bytes()
+        if sha(data) != item["sha256"]:
+            raise ValueError("Reviewed media hash mismatch")
+        entries[destination] = data
+    return entries
+
+
+def build(ref: str, output: Path, media_manifest: str | None = None) -> dict:
     commit = git("rev-parse", "--verify", ref + "^{commit}").decode().strip()
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("Expected full commit")
@@ -118,6 +145,15 @@ def build(ref: str, output: Path) -> dict:
             raise ValueError("Accepted artifact changed: " + name)
         entries[destination] = data
     entries["media/subtitles.srt"] = git("show", commit + ":presentation/t08/video/subtitles.srt")
+    media_review = None
+    if media_manifest:
+        safe_name(media_manifest)
+        media_review = json.loads(git("show", commit + ":" + media_manifest))
+        if set(media_review["package_assets"]) != REVIEWED_MEDIA:
+            raise ValueError("Incomplete reviewed media manifest")
+        replacement = reviewed_media(ROOT, media_review["package_assets"])
+        entries = {name: data for name, data in entries.items() if not name.startswith("media/")}
+        entries.update(replacement)
     # Portable original T07 measurements supplement its unchanged manifest.
     # Raw JUnit/install logs can contain operator paths and stay local.
     for name, expected in t07["artifacts"].items():
@@ -140,6 +176,21 @@ def build(ref: str, output: Path) -> dict:
         if sha(data) != run["sha256"]:
             raise ValueError("Package-smoke execution report changed")
         entries["evidence/package-install/run-report.json"] = data
+    regression_name = "source/docs/evidence/T09_2_REGRESSION.json"
+    if media_review and regression_name in entries:
+        regression = json.loads(entries[regression_name])
+        evidence = dict(regression["authentic_Playwright_screenshots_sha256"])
+        evidence.update({name: digest for name, digest in regression["new_raw_artifact_sha256"].items()
+                         if Path(name).name in {"sdk-results.json", "run-report.json"}})
+        for name, expected in evidence.items():
+            safe_name(name)
+            path = ROOT / name
+            if not path.resolve().is_relative_to((ROOT / "artifacts/t092/validation").resolve()):
+                raise ValueError("Unexpected T09.2 evidence path")
+            data = path.read_bytes()
+            if sha(data) != expected:
+                raise ValueError("T09.2 evidence hash mismatch")
+            entries["evidence/release-t092/" + path.name] = data
     history = git("log", "--reverse", "--format=%H%x09%P%x09%aI%x09%an%x09%ae%x09%s", commit).decode()
     entries["history/commits.tsv"] = history.encode()
     identity = {
@@ -150,17 +201,22 @@ def build(ref: str, output: Path) -> dict:
         "T07_current_source_hashes_verified": len(t07["tested_source_sha256"]) - len(updated_guidance),
         "T07_original_guidance_hashes_verified_in_archive": updated_guidance,
         "publication": "Not performed; local reviewer package only",
-        "clearance": "Project license, narration/media rights, owner approvals and event form requirements remain unresolved; see source/THIRD_PARTY_NOTICES.md and source/docs/HACKATHON.md.",
+        "media_review": media_manifest,
+        "narration": media_review["narration_status"] if media_review else "Original Microsoft Zira Desktop; public output rights unconfirmed",
+        "clearance": "Distribution requires owner approval and review of the documented third-party/platform conditions; see source/THIRD_PARTY_NOTICES.md, the selected media review and source/docs/HACKATHON.md.",
         "not_included": [".git", "private prototype", "backup bundles", "databases", "environment files", "tokens", "venv", "node_modules", ".next", "font binaries", "browser or FFmpeg binaries", "raw installation logs"],
     }
+    if media_review:
+        identity["not_included"].extend(["temporary audio", "raw ElevenLabs responses", "intermediate renders", "original Zira and silent backup videos"])
     entries["PACKAGE.json"] = (json.dumps(identity, indent=2) + "\n").encode()
     entries["README-FIRST.md"] = (
-        "# FlowTrace reviewer package\n\n"
+        "# FlowTrace AI reviewer package\n\n"
         "Local preparation only. Read [release status](source/docs/HACKATHON.md) and "
         "[third-party decisions](source/THIRD_PARTY_NOTICES.md) before redistribution.\n\n"
         "Application/setup: [README](source/README.md). Run commands from source/. "
         "Install pinned dependencies separately; no environment or database is bundled.\n\n"
-        "media/ contains the edited recorded demonstration and editable pitch. "
+        "media/ contains the recorded demonstration and editable pitch. "
+        "Check PACKAGE.json for the selected narration and media review before playback or distribution. "
         "evidence/ contains two actual reset rehearsals and intentionally synthetic "
         "service observations. These are not production data or proof of a production fix.\n\n"
         "Source commit: " + commit + ". Recording: " + RECORDED + ".\n"
@@ -174,6 +230,9 @@ def build(ref: str, output: Path) -> dict:
                 "source/docs/DEVELOPMENT.md", "source/docs/HACKATHON.md",
                 "source/requirements-win-py312.lock", "source/web/package-lock.json",
                 "source/docs/archive/pre-t09.1.jsonl", "source/docs/evidence/T09_1_VERIFICATION.json"}
+    if media_review:
+        required -= {"media/FlowTrace-T08-Pitch.pptx", "media/FlowTrace-T08-Pitch.pdf"}
+        required |= REVIEWED_MEDIA | {"source/" + media_manifest}
     if required - entries.keys():
         raise ValueError("Missing required deliverables: " + ", ".join(sorted(required - entries.keys())))
     inventory = []
@@ -212,5 +271,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", default="HEAD")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--media-manifest", help="Tracked JSON with reviewed T09.2 media hashes")
     args = parser.parse_args()
-    print(json.dumps(build(args.ref, args.output), indent=2))
+    print(json.dumps(build(args.ref, args.output, args.media_manifest), indent=2))
