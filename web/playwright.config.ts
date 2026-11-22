@@ -6,7 +6,7 @@ if(run && !/^[a-z0-9-]+$/.test(run)) throw new Error("Invalid local test run nam
 const output = run ? `../output/playwright/${run}` : "../output/playwright";
 const artifacts = `../artifacts/${run || "t05"}`;
 export default defineConfig({
- testDir:"./e2e",expect:{timeout:7000},fullyParallel:false,workers:1,retries:0,timeout:60000,
+ testDir:"./e2e",testIgnore:["**/t06.spec.ts"],expect:{timeout:7000},fullyParallel:false,workers:1,retries:0,timeout:60000,
  reporter:[["list"],["html",{outputFolder:`${output}/report`,open:"never"}],["json",{outputFile:`${artifacts}/playwright.json`}]],
  outputDir:`${output}/results`,
  use:{...devices["Desktop Chrome"],baseURL:"http://127.0.0.1:3000",viewport:{width:1600,height:1100},actionTimeout:10000,trace:"off",screenshot:"off",video:"off"},

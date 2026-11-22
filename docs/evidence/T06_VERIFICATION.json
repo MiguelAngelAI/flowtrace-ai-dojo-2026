@@ -1,0 +1,301 @@
+{
+  "task": "T06",
+  "status": "PASS",
+  "recorded_at": "2026-11-21T18:35:25.974437-06:00",
+  "starting_head": "c8163458fa1f784cc7fcf375954a863525bf7eae",
+  "branch": "codex/event-20261120",
+  "main": "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+  "environment": {
+    "python": "3.12.6",
+    "node": "22.20.0",
+    "npm": "10.9.3",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4",
+    "httpx2": "2.16.2",
+    "mcp": "2.3.0",
+    "pytest": "9.2.0",
+    "anyio": "4.16.0",
+    "uvicorn": "0.54.0"
+  },
+  "commands": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "started_at": "2026-11-21T18:25:57.882789-06:00",
+      "seconds": 51.36,
+      "exit_code": 0,
+      "log": "artifacts/t06-validation/01.log",
+      "log_sha256": "9aa8a35677dfa151993772ac26117cf0d51a1021b58901ff6a4bf843c5daa43f"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "started_at": "2026-11-21T18:26:49.242922-06:00",
+      "seconds": 1.03,
+      "exit_code": 0,
+      "log": "artifacts/t06-validation/02.log",
+      "log_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "schemas:check"
+      ],
+      "started_at": "2026-11-21T18:26:50.265099-06:00",
+      "seconds": 1.67,
+      "exit_code": 0,
+      "log": "artifacts/t06-validation/03.log",
+      "log_sha256": "4bb4c34a7b0db71814052941dd2c1ddcf407f0fa73b7d31fc508e299d1f6c0d7"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "typecheck"
+      ],
+      "started_at": "2026-11-21T18:34:41.054786-06:00",
+      "seconds": 3.72,
+      "exit_code": 0,
+      "log": "artifacts/t06-validation/04.log",
+      "log_sha256": "28b8fd2f42f8540c0e672f17737f3b71468613f29b5c6b5e84335676024b247a"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "test:unit"
+      ],
+      "started_at": "2026-11-21T18:27:27.745187-06:00",
+      "seconds": 1.28,
+      "exit_code": 0,
+      "log": "artifacts/t06-validation/05.log",
+      "log_sha256": "9b6328756349648a5955905f2b469514e9204755b80aff8209a9c6fdffc0b377"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "build"
+      ],
+      "started_at": "2026-11-21T18:27:29.035262-06:00",
+      "seconds": 9.97,
+      "exit_code": 0,
+      "log": "artifacts/t06-validation/06.log",
+      "log_sha256": "5727d3f85422b5b71a015ca02d39f49a003f8af0b9b3a2ad1a5b5c06d041d5fe"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "test:e2e"
+      ],
+      "started_at": "2026-11-21T18:27:39.005738-06:00",
+      "seconds": 51.59,
+      "exit_code": 0,
+      "log": "artifacts/t06-validation/07.log",
+      "log_sha256": "98475dd156e5fb1e3ce9cf2087fd7a29153b4bbebc50df0446cc7109f1d67e51"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "test:e2e",
+        "--",
+        "--config=playwright.t06.config.ts"
+      ],
+      "started_at": "2026-11-21T18:34:44.773990-06:00",
+      "seconds": 11.98,
+      "exit_code": 0,
+      "log": "artifacts/t06-validation/08.log",
+      "log_sha256": "8af1fbcd89f8611f366c4e840b74c678497cc1ac140b02e64391335af5022a87"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "flowtrace.demo.run",
+        "--run-id",
+        "t06-acceptance-20261121"
+      ],
+      "started_at": "2026-11-21T18:28:42.650701-06:00",
+      "seconds": 2.16,
+      "exit_code": 0,
+      "log": "artifacts/t06-validation/09.log",
+      "log_sha256": "98be18b05fbe6617f46c66aa8524373b64d405c610f424a3b2d54e7d99e98996"
+    }
+  ],
+  "results": {
+    "backend_passed": 292,
+    "frontend_unit_passed": 8,
+    "browser_regression_passed": 22,
+    "browser_executed_demo_passed": 2,
+    "final_failures": 0,
+    "skips": 0
+  },
+  "wheel": {
+    "command": ".venv/Scripts/python.exe -m pip wheel --no-deps --no-build-isolation . --wheel-dir artifacts/t06-validation/wheels",
+    "exit_code": 0,
+    "wheel_sha256": "a522844b6e6353ef95cf2b4cf6aae0f9d80996624a1527c20a38f69ce3866fb3",
+    "demo_files": [
+      "flowtrace/demo/__init__.py",
+      "flowtrace/demo/contracts.py",
+      "flowtrace/demo/intake.py",
+      "flowtrace/demo/run.py",
+      "flowtrace/demo/sandbox.py"
+    ],
+    "direct_httpx2_pin_verified": true
+  },
+  "sdk": {
+    "executed_at": "2026-11-21T18:26:07.360694-06:00",
+    "status": "PASS",
+    "sdk": "2.3.0",
+    "protocol": "2026-07-28",
+    "tools": [
+      "get_evidence",
+      "investigate_failure",
+      "load_investigation"
+    ],
+    "cases": [
+      {
+        "scenario": "D01",
+        "investigation_id": "0dbcf5bb3f394147b78aa165b5234611",
+        "revision": 1,
+        "analysis_id": "c27c7fd9f3c3229c62230e66501b7f21",
+        "evidence_count": 21,
+        "parity": true
+      },
+      {
+        "scenario": "D02",
+        "investigation_id": "42a21642dcdf42e4b4e27c534828cf17",
+        "revision": 1,
+        "analysis_id": "d406ef456cf55ced518b3ce69cab5d93",
+        "evidence_count": 28,
+        "parity": true
+      }
+    ],
+    "execution_directory": "browser-1bdc80ebac904ab1b339b3399ab5b919",
+    "execution_report_sha256": "0ab4dfae8478c19f558ff0a5867ee5e06da0df896d32c1566fd4a88cedde3341"
+  },
+  "browser_cases": [
+    {
+      "scenario": "D01",
+      "browser": "159.0.8154.6",
+      "execution_directory": "browser-9f545b513ebc4ebeaebd2efe8d160b71",
+      "case": "5684d976d7b94f5fab51a687baaf9f69",
+      "revision": 1,
+      "analysis_id": "82e1b8252ee7640fa8a91ff366da47bb",
+      "parity": true,
+      "graph_nodes": 4,
+      "graph_edges": 3
+    },
+    {
+      "scenario": "D02",
+      "browser": "159.0.8154.6",
+      "execution_directory": "browser-9f545b513ebc4ebeaebd2efe8d160b71",
+      "case": "4654f5242def4c6084e8fc683fab9ea8",
+      "revision": 1,
+      "analysis_id": "f3be0c80b80d539afd1f48268fc757b8",
+      "parity": true,
+      "graph_nodes": 6,
+      "graph_edges": 5
+    }
+  ],
+  "screenshots_sha256": {
+    "output/playwright/t06/screenshots/d01-executed-contract-evidence.png": "9d4be0dbdc5b77caabdd7ffa2b0460aa508f0339adfb6ed505670efcf23c2ebb",
+    "output/playwright/t06/screenshots/d01-executed-investigation.png": "a6206c143795dc3501a997398c315ae820c06dfaf47922b0bebab2b2329d2730",
+    "output/playwright/t06/screenshots/d01-executed-request-evidence.png": "356d639ad57f92e113af15062af575dd0585f83c9fac2083e7bf251ff739f49e",
+    "output/playwright/t06/screenshots/d02-executed-inventory-evidence.png": "4020ba128c4ba86666a5838c0424007edf461488f9e0f8b1400bee28b80c4def",
+    "output/playwright/t06/screenshots/d02-executed-investigation.png": "a91200db54fc5873cca9c55608adf09241d1b235e50e1ee0d4153d68765a81c6"
+  },
+  "reports": {
+    "artifacts/t06/t06-acceptance-20261121/evidence/run-report.json": "e809b937034075ad252ea314848d9719ee80805ece57424d8440ae8836c5a601",
+    "docs/evidence/T06_EXECUTION.json": "5734c40c6bd1ce8c92fadcdaedbb765c841dfbd352272776745c45a73a3fe4d0",
+    "artifacts/t06-browser/current.json": "62c7c1de0c499e863aa3911c50cd0586dd8fd0e686578035e9257012be6f9023",
+    "artifacts/t06-browser/playwright.json": "d2ff53c5aa2b868a4c9724220c12cd2499ded69ea9758d0087577a49b00e17da",
+    "artifacts/t06-regression/playwright.json": "4606381d58b524e44a303cf8a9346d1710f88e524e6e6bec6379327f720ec38b"
+  },
+  "source_sha256": {
+    "backend/flowtrace/demo/contracts.py": "beb97077e58f8b213d0fdc669540c0972e6a5b1b870c592fb8ad0573f698b826",
+    "backend/flowtrace/demo/intake.py": "c4b993a3cbcec244674f298e5206e6d89d1bcc02b19788e0cfd4468eb4ea2f86",
+    "backend/flowtrace/demo/run.py": "0e57447059d4c56c5c98bbd0745e02158b1ea59f41c6f059a00925ca81dcbc41",
+    "backend/flowtrace/demo/sandbox.py": "813283856e178a8243737568d2913596d704584562d411c598a8428e5e8ec8a8",
+    "backend/flowtrace/demo/__init__.py": "095bd85b4ea97288b0741d9ad46b7e2dd6a5f9f9d6f5bb4221d2b82c8298ac77",
+    "scripts/t06_browser_backend.py": "9cdd2d9a900cc7b7b209b301915209ec570afb0379c6ea016899e55d96b9bce9",
+    "tests/test_demo.py": "f2bc67ae5de71f75a74fac8c7484a0dcbd3e03dfaec93a2921e1b70dbd134a14",
+    "tests/test_demo_interfaces.py": "9d69656823b43a87ee795f4fa5f204f4f37e07b9c1c4614440f936e0aa1dbcbc",
+    "web/e2e/t06.spec.ts": "01f4293b32523a3ed22c8064316f8dae879a48a36f5f6885ae09296d5af53a5b",
+    "web/playwright.t06.config.ts": "25711639f961feb6e684285aa79a5d0b77f245ce7a70fa466a2641e4b532e6a2",
+    "web/playwright.config.ts": "dfbd1e5639ccd9f3849f71db60e6af929edc367ff9c7e4de159c6681bae1493d",
+    "pyproject.toml": "04ef5a5bf07e529161254b9c325fa8ee61a21bb15cd3be36bcb0f20ffd5ec32a"
+  },
+  "limits": [
+    "Synthetic bundled sandbox only; no production fix verified",
+    "Local unsigned report is not trusted imported verification",
+    "Chromium on Windows and official Python MCP client only",
+    "T07 release/performance/fresh-install gates not executed"
+  ],
+  "audit": {
+    "method": "UTF-8 staged-file pattern scan and manual diff/content review; not a universal secret detector",
+    "files_scanned": 21,
+    "patterns": [
+      "private_path",
+      "private_key",
+      "github_token",
+      "cloud_key",
+      "model_key",
+      "jwt_literal",
+      "credential_literal"
+    ],
+    "matches": [],
+    "markdown_local_targets_checked": 75,
+    "broken_links": [],
+    "validated_source_and_screenshot_hashes": true,
+    "application_engine_ui_sources_unchanged": true,
+    "dependency_locks_unchanged": true,
+    "files": [
+      "HACKATHON_PROGRESS.md",
+      "README.md",
+      "backend/flowtrace/demo/__init__.py",
+      "backend/flowtrace/demo/contracts.py",
+      "backend/flowtrace/demo/intake.py",
+      "backend/flowtrace/demo/run.py",
+      "backend/flowtrace/demo/sandbox.py",
+      "docs/DEMO_SCENARIOS.md",
+      "docs/ROADMAP.md",
+      "docs/T06_DEMO_PLAN.md",
+      "docs/T06_EXECUTED_DEMO.md",
+      "docs/T06_VERIFICATION.md",
+      "docs/evidence/T06_EXECUTION.json",
+      "docs/evidence/T06_VERIFICATION.json",
+      "pyproject.toml",
+      "scripts/t06_browser_backend.py",
+      "tests/test_demo.py",
+      "tests/test_demo_interfaces.py",
+      "web/e2e/t06.spec.ts",
+      "web/playwright.config.ts",
+      "web/playwright.t06.config.ts"
+    ]
+  },
+  "capture_review": "Screenshot capture now invokes the existing Fit View control and asserts readable graph scale before capture; final two journeys passed after fixing a test locator."
+}

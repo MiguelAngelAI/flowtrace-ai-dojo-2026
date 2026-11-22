@@ -1,0 +1,1907 @@
+{
+  "artifact_sha256": {
+    "D01/checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+    "D01/execution.json": "5cca7b5ea70d4ed1d09e39811ebe93058e69149aaf53ecc4b39a27e89b1fb174",
+    "D01/inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+    "D01/investigation.json": "0551a1a1b0e9a7602d9983133876bd2267f836f523efb18fd95b47e1cde0d211",
+    "D01/manifest.json": "e62b03440153e640cfbb7b92f6ae75607b6335001516afe5f96dbccf1f6a2b39",
+    "D01/orders.events.jsonl": "4bdcbc016c75abaa0a00e00ae22c694e0b565436bfc26409ef5beedc4ef5c3d6",
+    "D01/orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+    "D01/payments.events.jsonl": "cf90310cecdab0e12ea65b06a5a9a296ccb0d936c23d9afa9cc35979207e35df",
+    "D01/payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+    "D02/checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+    "D02/execution.json": "a0607d879e51a5ab5cafb347f03a4f3643b5427b7345d1a9ad847a46681ad46f",
+    "D02/inventory.events.json": "f9e225aa276c31caeff6a14015fc07ea8acf88ba5eb3018c3c55570cb9419e22",
+    "D02/inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+    "D02/investigation.json": "e4166e04f8091d6aeffd130f35d40d29798c85b98715893b14952fb6dc286dbb",
+    "D02/manifest.json": "8875681543fd8b6fec6cb94e25ed7f98de5943c0568f91d149c7b1b29cec2407",
+    "D02/orders.events.json": "d33131fe11db70090845194a45c1a41409eebbe6ac74da48645cf082a5787254",
+    "D02/orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+    "D02/payments.events.json": "3c55820a8b7372e8d39d2aaa816a033a64885031ee8e6acde2800e6211de088c",
+    "D02/payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+  },
+  "assertions": {
+    "corrected_flow_passed": true,
+    "distinct_cases": true,
+    "distinct_runs": true,
+    "distinct_traces": true,
+    "execution_assertions": true,
+    "intake_assertions": true,
+    "negative_control_failed": true,
+    "reset_between_runs": true,
+    "same_implementation": true,
+    "same_input": true,
+    "two_executions": true
+  },
+  "exit_status": 0,
+  "failure_type": null,
+  "finished_at": "2026-11-21T18:28:44.683444-06:00",
+  "limitations": [
+    "Local, unsigned execution record; re-execute to establish trust. Never import it as verification.",
+    "Only the bundled input, services and controlled mapping switch were exercised.",
+    "No external services, production fix or code patch was verified.",
+    "Imported UI/MCP analysis remains not_tested/schema_only.",
+    "Synthetic event clock starts 2026-11-20T15:00:00Z; actual execution time is recorded separately."
+  ],
+  "run_id": "t06-acceptance-20261121",
+  "schema_version": "t06-local-1",
+  "started_at": "2026-11-21T18:28:44.111014-06:00",
+  "timezone": "America/Costa_Rica",
+  "transport": "Actual HTTP requests to three in-process FastAPI ASGI apps; no service sockets",
+  "verification": {
+    "scope": "integration_flow",
+    "status": "passed"
+  },
+  "record_kind": "Reviewed extract of the executed report; complete REST analysis remains in the original local artifact",
+  "original_report": {
+    "path": "artifacts/t06/t06-acceptance-20261121/evidence/run-report.json",
+    "sha256": "e809b937034075ad252ea314848d9719ee80805ece57424d8440ae8836c5a601"
+  },
+  "runs": [
+    {
+      "scenario": "D01",
+      "execution": {
+        "assertions": {
+          "event_count": true,
+          "exchange_count": true,
+          "full_orders_input": true,
+          "inventory_invocation": true,
+          "mapping_payload": true,
+          "orders_effect": true,
+          "orders_status": true,
+          "outcome_body": true,
+          "payment_body": true,
+          "payment_effect": true,
+          "payment_status": true,
+          "reservation_effect": true,
+          "reset_records": true,
+          "reset_stock": true,
+          "stock_effect": true
+        },
+        "corrected": false,
+        "events": [
+          {
+            "record": {
+              "attempt": 1,
+              "direction": "request",
+              "event_type": "request",
+              "http": {
+                "method": "POST",
+                "path": "/orders",
+                "request": {
+                  "body": {
+                    "media_type": "application/json",
+                    "state": "present",
+                    "value": {
+                      "amount": 1250,
+                      "currency": "CRC",
+                      "order_id": "o-17",
+                      "quantity": 1,
+                      "sku": "SKU-DEMO-1"
+                    }
+                  }
+                }
+              },
+              "parent_request_id": null,
+              "parent_span_id": null,
+              "request_id": "t06-t06-acceptance-20261121-d01-orders-request",
+              "span_id": "t06-t06-acceptance-20261121-d01-orders-span",
+              "timestamp": "2026-11-20T15:00:00.000Z",
+              "trace_id": "t06-t06-acceptance-20261121-d01"
+            },
+            "service": "orders"
+          },
+          {
+            "record": {
+              "attempt": 1,
+              "direction": "request",
+              "event_type": "request",
+              "http": {
+                "method": "POST",
+                "path": "/payments",
+                "request": {
+                  "body": {
+                    "media_type": "application/json",
+                    "state": "present",
+                    "value": {
+                      "amount": 1250,
+                      "order_id": "o-17"
+                    }
+                  }
+                }
+              },
+              "parent_request_id": "t06-t06-acceptance-20261121-d01-orders-request",
+              "parent_span_id": "t06-t06-acceptance-20261121-d01-orders-span",
+              "request_id": "t06-t06-acceptance-20261121-d01-payments-request",
+              "span_id": "t06-t06-acceptance-20261121-d01-payments-span",
+              "timestamp": "2026-11-20T15:00:00.010Z",
+              "trace_id": "t06-t06-acceptance-20261121-d01"
+            },
+            "service": "payments"
+          },
+          {
+            "record": {
+              "attempt": 1,
+              "direction": "response",
+              "event_type": "response",
+              "http": {
+                "method": "POST",
+                "path": "/payments",
+                "response": {
+                  "body": {
+                    "media_type": "application/json",
+                    "state": "present",
+                    "value": {
+                      "error_code": "MISSING_CURRENCY",
+                      "message": "currency is required"
+                    }
+                  },
+                  "status": 422
+                }
+              },
+              "parent_request_id": "t06-t06-acceptance-20261121-d01-orders-request",
+              "parent_span_id": "t06-t06-acceptance-20261121-d01-orders-span",
+              "request_id": "t06-t06-acceptance-20261121-d01-payments-request",
+              "span_id": "t06-t06-acceptance-20261121-d01-payments-span",
+              "timestamp": "2026-11-20T15:00:00.020Z",
+              "trace_id": "t06-t06-acceptance-20261121-d01"
+            },
+            "service": "payments"
+          },
+          {
+            "record": {
+              "attempt": 1,
+              "direction": "response",
+              "event_type": "response",
+              "http": {
+                "method": "POST",
+                "path": "/orders",
+                "response": {
+                  "body": {
+                    "media_type": "application/json",
+                    "state": "present",
+                    "value": {
+                      "error_code": "PAYMENT_REJECTED",
+                      "order_id": "o-17",
+                      "status": "failed"
+                    }
+                  },
+                  "status": 502
+                }
+              },
+              "parent_request_id": null,
+              "parent_span_id": null,
+              "request_id": "t06-t06-acceptance-20261121-d01-orders-request",
+              "span_id": "t06-t06-acceptance-20261121-d01-orders-span",
+              "timestamp": "2026-11-20T15:00:00.030Z",
+              "trace_id": "t06-t06-acceptance-20261121-d01"
+            },
+            "service": "orders"
+          }
+        ],
+        "exchanges": [
+          {
+            "method": "POST",
+            "path": "/payments",
+            "request_body_utf8": "{\"order_id\":\"o-17\",\"amount\":1250}",
+            "request_content_type": "application/json",
+            "request_id": "t06-t06-acceptance-20261121-d01-payments-request",
+            "request_sha256": "39ca49fec112d22430aca739dc63d82b9ad7ed6996d692cf9a546ef09db216fe",
+            "response_body_utf8": "{\"error_code\":\"MISSING_CURRENCY\",\"message\":\"currency is required\"}",
+            "response_content_type": "application/json",
+            "response_sha256": "8e1047d1164554f2ddce48e4392db02dbebcda529eb7a28a1814fd1be0e092d5",
+            "service": "payments",
+            "status": 422
+          },
+          {
+            "method": "POST",
+            "path": "/orders",
+            "request_body_utf8": "{\"order_id\":\"o-17\",\"amount\":1250,\"currency\":\"CRC\",\"sku\":\"SKU-DEMO-1\",\"quantity\":1}",
+            "request_content_type": "application/json",
+            "request_id": "t06-t06-acceptance-20261121-d01-orders-request",
+            "request_sha256": "ce303e2c88fb18805de74896e4fd852f0b07937b22b487bddcb0336c37bdd212",
+            "response_body_utf8": "{\"order_id\":\"o-17\",\"status\":\"failed\",\"error_code\":\"PAYMENT_REJECTED\"}",
+            "response_content_type": "application/json",
+            "response_sha256": "c6515084ac0c8200b6e8f9238344d519f33cb1ec1dd28ccd54984646d5e4355b",
+            "service": "orders",
+            "status": 502
+          }
+        ],
+        "exit_status": 0,
+        "finished_at": "2026-11-21T18:28:44.118024-06:00",
+        "implementation_digests": {
+          "backend/flowtrace/demo/__init__.py": "095bd85b4ea97288b0741d9ad46b7e2dd6a5f9f9d6f5bb4221d2b82c8298ac77",
+          "backend/flowtrace/demo/contracts.py": "beb97077e58f8b213d0fdc669540c0972e6a5b1b870c592fb8ad0573f698b826",
+          "backend/flowtrace/demo/intake.py": "c4b993a3cbcec244674f298e5206e6d89d1bcc02b19788e0cfd4468eb4ea2f86",
+          "backend/flowtrace/demo/run.py": "0e57447059d4c56c5c98bbd0745e02158b1ea59f41c6f059a00925ca81dcbc41",
+          "backend/flowtrace/demo/sandbox.py": "813283856e178a8243737568d2913596d704584562d411c598a8428e5e8ec8a8"
+        },
+        "input": {
+          "amount": 1250,
+          "currency": "CRC",
+          "order_id": "o-17",
+          "quantity": 1,
+          "sku": "SKU-DEMO-1"
+        },
+        "input_sha256": "9dcecba5305749ae15d902836ecbfa7c68f4ad6408ec121a8ad14b09da52b18e",
+        "limitations": [
+          "Only the bundled sandbox input and selected mapping were executed.",
+          "Logical event time is not actual execution time.",
+          "This local report is not signed or an importable verification credential.",
+          "No production fix, external service or universal correctness is verified."
+        ],
+        "response": {
+          "error_code": "PAYMENT_REJECTED",
+          "order_id": "o-17",
+          "status": "failed"
+        },
+        "run_id": "t06-acceptance-20261121-d01",
+        "schema_version": "t06-local-1",
+        "started_at": "2026-11-21T18:28:44.114024-06:00",
+        "state_after": {
+          "orders": {},
+          "payments": {},
+          "reservations": {},
+          "stock": {
+            "SKU-DEMO-1": 10
+          }
+        },
+        "state_before": {
+          "orders": {},
+          "payments": {},
+          "reservations": {},
+          "stock": {
+            "SKU-DEMO-1": 10
+          }
+        },
+        "status": 502,
+        "trace_id": "t06-t06-acceptance-20261121-d01",
+        "verification": {
+          "authority": "local_harness_execution",
+          "scope": "integration_flow",
+          "status": "failed"
+        }
+      },
+      "investigation": {
+        "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+        "revision": 1,
+        "selector": {
+          "environment": "demo",
+          "identifier_namespace": "trace_id",
+          "identifier_value": "t06-t06-acceptance-20261121-d01"
+        },
+        "analysis_id": "bb7387f7040f673060c876d932b4ae2c",
+        "outcome": "issues_detected",
+        "assertions": {
+          "event_count": true,
+          "exact_required_pointer": true,
+          "excerpt_hashes": true,
+          "findings_cited": true,
+          "graph_edges_cited": true,
+          "graph_exact_relationships": true,
+          "graph_nodes_real": true,
+          "graph_source_records_captured": true,
+          "import_no_rejections": true,
+          "inventory_not_applicable": true,
+          "inventory_not_observed": true,
+          "no_inventory_missing_failure": true,
+          "no_trusted_imported_verification": true,
+          "one_missing_currency": true,
+          "payment_observation_and_expectation": true,
+          "references_resolve": true,
+          "revision_one": true,
+          "source_hashes": true,
+          "source_revision_scope": true
+        },
+        "findings": [
+          {
+            "affected_event_ids": [
+              "aee28a17e0b8a971195933c8c3ae1011"
+            ],
+            "category": "observed_failure",
+            "contract_detail": null,
+            "description": "An error HTTP status was observed; this alone does not prove a contract violation or upstream cause.",
+            "epistemic_status": "verified_fact",
+            "expectation_evidence_ids": [],
+            "id": "128471f05ce8943576f07a0a37a53d51",
+            "observation_evidence_ids": [
+              "53d36226e3388cd7eadd8d701a81fd10"
+            ],
+            "rule_id": "OBSERVED_HTTP_ERROR",
+            "verification": {
+              "scope": "schema_only",
+              "status": "not_tested"
+            }
+          },
+          {
+            "affected_event_ids": [
+              "e1424d8f496f863643ab611cff1c16bd"
+            ],
+            "category": "observed_failure",
+            "contract_detail": null,
+            "description": "An error HTTP status was observed; this alone does not prove a contract violation or upstream cause.",
+            "epistemic_status": "verified_fact",
+            "expectation_evidence_ids": [],
+            "id": "a490d058c2996b1f2a15ab0243d79fd5",
+            "observation_evidence_ids": [
+              "01803204658d9e0eeca6bc90c38e212f"
+            ],
+            "rule_id": "OBSERVED_HTTP_ERROR",
+            "verification": {
+              "scope": "schema_only",
+              "status": "not_tested"
+            }
+          },
+          {
+            "affected_event_ids": [
+              "efd64a844edf622870c1553183bd67cf"
+            ],
+            "category": "contract_violation",
+            "contract_detail": {
+              "affected_event_id": "d45c3a2cde76966bd8322dae36e76351",
+              "category": "contract_violation",
+              "epistemic_status": "verified_fact",
+              "expected": {
+                "constraint": "currency",
+                "description": "Selected OpenAPI contract constraint",
+                "evidence_ids": [
+                  "06f2e3928b2726e2be7603ef8a05e82d"
+                ],
+                "pointer": "/components/schemas/Input/required/2"
+              },
+              "id": "b888e4957cda6f42d9d68300d0f96521",
+              "instance_pointer": "/currency",
+              "keyword": "required",
+              "next_steps": [
+                "Inspect the cited observation and contract; execute a separate controlled test for any proposed correction."
+              ],
+              "observed": {
+                "constraint": null,
+                "description": "Captured evidence violates the selected constraint",
+                "evidence_ids": [
+                  "111e9e88e86c7577e7503d9e9fef7795"
+                ],
+                "pointer": "/currency"
+              },
+              "rule_id": "REQ_REQUIRED_FIELD",
+              "rule_version": "1",
+              "schema_pointer": "/components/schemas/Input/required/2",
+              "severity": "error",
+              "supporting_evidence_ids": [
+                "111e9e88e86c7577e7503d9e9fef7795",
+                "06f2e3928b2726e2be7603ef8a05e82d"
+              ],
+              "uncertainty": [
+                "Supplied evidence is not proof of authenticity or deployment identity."
+              ],
+              "verification": {
+                "scope": "schema_only",
+                "status": "not_tested"
+              }
+            },
+            "description": "Captured observation violates a selected contract constraint.",
+            "epistemic_status": "verified_fact",
+            "expectation_evidence_ids": [
+              "06f2e3928b2726e2be7603ef8a05e82d"
+            ],
+            "id": "cee4c9f34df5fd74e9584e7b363c3a06",
+            "observation_evidence_ids": [
+              "111e9e88e86c7577e7503d9e9fef7795",
+              "556ee54fa0e4e50cbc07b8bc921cf59a"
+            ],
+            "rule_id": "REQ_REQUIRED_FIELD",
+            "verification": {
+              "scope": "schema_only",
+              "status": "not_tested"
+            }
+          }
+        ],
+        "workflow": [
+          {
+            "evidence_ids": [
+              "71e5b21d08749fb159063b108b9f84a0",
+              "b16b2e9a9240fc20acdc6dc615c8ed22",
+              "db838c200b484680a90ac527b8ccab43"
+            ],
+            "observed_event_ids": [
+              "e109f4cdca64f41c2185db650a45e5fe"
+            ],
+            "reason": "The declared operation was observed; business success is not implied.",
+            "status": "observed",
+            "step_id": "order"
+          },
+          {
+            "evidence_ids": [
+              "556ee54fa0e4e50cbc07b8bc921cf59a",
+              "71e5b21d08749fb159063b108b9f84a0",
+              "b16b2e9a9240fc20acdc6dc615c8ed22",
+              "c3d506e1985b3b0cef47a5dcc03b06b5",
+              "db838c200b484680a90ac527b8ccab43"
+            ],
+            "observed_event_ids": [
+              "efd64a844edf622870c1553183bd67cf"
+            ],
+            "reason": "The declared operation was observed; business success is not implied.",
+            "status": "observed",
+            "step_id": "pay"
+          },
+          {
+            "evidence_ids": [
+              "53d36226e3388cd7eadd8d701a81fd10",
+              "556ee54fa0e4e50cbc07b8bc921cf59a",
+              "71e5b21d08749fb159063b108b9f84a0",
+              "b16b2e9a9240fc20acdc6dc615c8ed22",
+              "c3d506e1985b3b0cef47a5dcc03b06b5",
+              "db838c200b484680a90ac527b8ccab43",
+              "f6d1b31447b4e519e8c1c1e4c8507920"
+            ],
+            "observed_event_ids": [],
+            "reason": "A declared prerequisite was false; no missing-step conclusion applies.",
+            "status": "not_applicable",
+            "step_id": "reserve"
+          }
+        ],
+        "graph": {
+          "edges": [
+            {
+              "assumptions": [],
+              "certainty": "confirmed",
+              "id": "e0be4803944fdd577d21224dd6cb2828c",
+              "reason_code": "unique_scoped_identifier_pair",
+              "relation": "request_response",
+              "source": "n96e463370e64d3d7f234415942339b8d",
+              "supporting_evidence_ids": [
+                "01803204658d9e0eeca6bc90c38e212f",
+                "71e5b21d08749fb159063b108b9f84a0"
+              ],
+              "target": "nbe528325efe38035c1022da1ad16482f"
+            },
+            {
+              "assumptions": [],
+              "certainty": "confirmed",
+              "id": "e1faf1f386dde5c01f27cc1312e98f82d",
+              "reason_code": "unique_explicit_parent",
+              "relation": "parent_call",
+              "source": "n96e463370e64d3d7f234415942339b8d",
+              "supporting_evidence_ids": [
+                "556ee54fa0e4e50cbc07b8bc921cf59a",
+                "71e5b21d08749fb159063b108b9f84a0"
+              ],
+              "target": "n806321caf7f0ab0897510d57a040dbef"
+            },
+            {
+              "assumptions": [],
+              "certainty": "confirmed",
+              "id": "e5743cfc6ed0f4e7dcbeec945082f8f0d",
+              "reason_code": "unique_scoped_identifier_pair",
+              "relation": "request_response",
+              "source": "n806321caf7f0ab0897510d57a040dbef",
+              "supporting_evidence_ids": [
+                "53d36226e3388cd7eadd8d701a81fd10",
+                "556ee54fa0e4e50cbc07b8bc921cf59a"
+              ],
+              "target": "n455bc243d8c9baff2b5ba9ff910d3af3"
+            }
+          ],
+          "nodes": [
+            {
+              "event_ids": [
+                "e109f4cdca64f41c2185db650a45e5fe"
+              ],
+              "evidence_ids": [
+                "71e5b21d08749fb159063b108b9f84a0"
+              ],
+              "id": "n96e463370e64d3d7f234415942339b8d",
+              "kind": "observed_event",
+              "label": "orders request POST /orders",
+              "lane": "timed",
+              "service": "orders",
+              "timestamp": "2026-11-20T15:00:00+00:00"
+            },
+            {
+              "event_ids": [
+                "efd64a844edf622870c1553183bd67cf"
+              ],
+              "evidence_ids": [
+                "556ee54fa0e4e50cbc07b8bc921cf59a"
+              ],
+              "id": "n806321caf7f0ab0897510d57a040dbef",
+              "kind": "observed_event",
+              "label": "payments request POST /payments",
+              "lane": "timed",
+              "service": "payments",
+              "timestamp": "2026-11-20T15:00:00.010000+00:00"
+            },
+            {
+              "event_ids": [
+                "aee28a17e0b8a971195933c8c3ae1011"
+              ],
+              "evidence_ids": [
+                "53d36226e3388cd7eadd8d701a81fd10"
+              ],
+              "id": "n455bc243d8c9baff2b5ba9ff910d3af3",
+              "kind": "observed_event",
+              "label": "payments response POST /payments",
+              "lane": "timed",
+              "service": "payments",
+              "timestamp": "2026-11-20T15:00:00.020000+00:00"
+            },
+            {
+              "event_ids": [
+                "e1424d8f496f863643ab611cff1c16bd"
+              ],
+              "evidence_ids": [
+                "01803204658d9e0eeca6bc90c38e212f"
+              ],
+              "id": "nbe528325efe38035c1022da1ad16482f",
+              "kind": "observed_event",
+              "label": "orders response POST /orders",
+              "lane": "timed",
+              "service": "orders",
+              "timestamp": "2026-11-20T15:00:00.030000+00:00"
+            }
+          ],
+          "schema_version": "1.0",
+          "unresolved_links": []
+        },
+        "evidence_references": [
+          {
+            "availability": "complete",
+            "evidence_id": "01803204658d9e0eeca6bc90c38e212f",
+            "excerpt_sha256": "a4aae0127b2c300f4545a335daa890617bdb0c90976d247464ed8a55889dfadf",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/lines/2",
+            "revision": 1,
+            "source_id": "10364ff19567da801a8dfe96bec32f65",
+            "source_sha256": "cc4b78d29a84ac4b877246fa112f4f666c3f175e23b71a3bb744c4554dc37847"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "06f2e3928b2726e2be7603ef8a05e82d",
+            "excerpt_sha256": "0e4989ec47c3d70bba675521906d037a8a6bbb4ca692be343ec2b511ac64e2af",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/components/schemas/Input/required/2",
+            "revision": 1,
+            "source_id": "1a8e812b09b1a2f51b1e04ffcf1dfbdf",
+            "source_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "0997c67e391b91c0c01f83c46c2efa64",
+            "excerpt_sha256": "9dcecba5305749ae15d902836ecbfa7c68f4ad6408ec121a8ad14b09da52b18e",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/lines/1/http/request/body/value",
+            "revision": 1,
+            "source_id": "10364ff19567da801a8dfe96bec32f65",
+            "source_sha256": "cc4b78d29a84ac4b877246fa112f4f666c3f175e23b71a3bb744c4554dc37847"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "111e9e88e86c7577e7503d9e9fef7795",
+            "excerpt_sha256": "3310473c2ceee4b74b4693215c22e3c0abae349b8e037407f177750c70be2ce7",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/lines/1/http/request/body/value",
+            "revision": 1,
+            "source_id": "2fa3664204e5c736f09dc53f0b70fdf9",
+            "source_sha256": "8c3768dbc731a128b945e34b999540096e139caf441b56977eba26c56a544264"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "435329235ae977aea0ff7f47413aadf3",
+            "excerpt_sha256": "b94cd2fad20a0ee47738ca64edb42977b61e305274490fbbfd5c19064465f0ca",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/paths/~1payments/post/responses/422/content/application~1json/schema",
+            "revision": 1,
+            "source_id": "1a8e812b09b1a2f51b1e04ffcf1dfbdf",
+            "source_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "4c9a94d866606b2010a33c08cf4c7597",
+            "excerpt_sha256": "e58d0fa2214d553a472b7f78eb95f118593cfb9028e9adf2807feda0c1428e21",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/lines/2/http/response/body/value",
+            "revision": 1,
+            "source_id": "10364ff19567da801a8dfe96bec32f65",
+            "source_sha256": "cc4b78d29a84ac4b877246fa112f4f666c3f175e23b71a3bb744c4554dc37847"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "4ff596d0ee62133ca9f23f378a72fcf6",
+            "excerpt_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "",
+            "revision": 1,
+            "source_id": "3f4832a8550fee483160110419d6adf8",
+            "source_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "53d36226e3388cd7eadd8d701a81fd10",
+            "excerpt_sha256": "05b1a9d0951245ae36065d45d4bd919cfc06644e536604f3c61c8a0160d1dd8b",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/lines/2",
+            "revision": 1,
+            "source_id": "2fa3664204e5c736f09dc53f0b70fdf9",
+            "source_sha256": "8c3768dbc731a128b945e34b999540096e139caf441b56977eba26c56a544264"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "556ee54fa0e4e50cbc07b8bc921cf59a",
+            "excerpt_sha256": "b99f8c2165852c10b3a8160ab7d5d761f8c1c41ce9e810f3d6ebd8988c621e56",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/lines/1",
+            "revision": 1,
+            "source_id": "2fa3664204e5c736f09dc53f0b70fdf9",
+            "source_sha256": "8c3768dbc731a128b945e34b999540096e139caf441b56977eba26c56a544264"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "71e5b21d08749fb159063b108b9f84a0",
+            "excerpt_sha256": "44fa4fb9956707dd8cffd4e5b217db7fd3558a21fe6130111788a6ac5ecd81e6",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/lines/1",
+            "revision": 1,
+            "source_id": "10364ff19567da801a8dfe96bec32f65",
+            "source_sha256": "cc4b78d29a84ac4b877246fa112f4f666c3f175e23b71a3bb744c4554dc37847"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "7ee71aaf2328a24616dba8f0d45da100",
+            "excerpt_sha256": "44a714d7f019fa75edd380bb191f67cd0e50e17f72a55d1140b189d480c7c528",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/paths/~1orders/post",
+            "revision": 1,
+            "source_id": "3f4832a8550fee483160110419d6adf8",
+            "source_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "9a1ba3eebbedcbf4729954f484da569d",
+            "excerpt_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "",
+            "revision": 1,
+            "source_id": "1a8e812b09b1a2f51b1e04ffcf1dfbdf",
+            "source_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "a61269ea710cc0654e6900431aff6a4a",
+            "excerpt_sha256": "db38abd60c9914d64f8d7ecdb49c5a39a1a19fff33c26a865eea569e5de4f4ca",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/components/schemas/Input",
+            "revision": 1,
+            "source_id": "3f4832a8550fee483160110419d6adf8",
+            "source_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "adeba7e373d68effcac3da17685cfe7b",
+            "excerpt_sha256": "05449773e70ae5788f0aec7ddbf0949a5600df0065fbc4a5ea6e0465c4948e3c",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/paths/~1orders/post/responses/502/content/application~1json/schema",
+            "revision": 1,
+            "source_id": "3f4832a8550fee483160110419d6adf8",
+            "source_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "b16b2e9a9240fc20acdc6dc615c8ed22",
+            "excerpt_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "",
+            "revision": 1,
+            "source_id": "8bca12ff86f582388ed757a195abf9bb",
+            "source_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "b73c13b85bacddbc695d3ce9f15b7786",
+            "excerpt_sha256": "4e3b034b5c62dc8e804cbc8c51ce17cc0249e8c4fa400ec883739d9abf7acff7",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/paths/~1payments/post",
+            "revision": 1,
+            "source_id": "1a8e812b09b1a2f51b1e04ffcf1dfbdf",
+            "source_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "be2f2bf1cf9ea7d31edc00bc043046ab",
+            "excerpt_sha256": "8e1047d1164554f2ddce48e4392db02dbebcda529eb7a28a1814fd1be0e092d5",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/lines/2/http/response/body/value",
+            "revision": 1,
+            "source_id": "2fa3664204e5c736f09dc53f0b70fdf9",
+            "source_sha256": "8c3768dbc731a128b945e34b999540096e139caf441b56977eba26c56a544264"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "c3d506e1985b3b0cef47a5dcc03b06b5",
+            "excerpt_sha256": "237c8daefeea9abdd7bf086d384e92cd3ba00112d19ab4fa626b7b21fd9e6f3d",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/steps/1",
+            "revision": 1,
+            "source_id": "8bca12ff86f582388ed757a195abf9bb",
+            "source_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "db838c200b484680a90ac527b8ccab43",
+            "excerpt_sha256": "61c8f2d5472f25b2306cecd56eeeeca70b63c66af7eeff1b40e6bd250283f026",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/steps/0",
+            "revision": 1,
+            "source_id": "8bca12ff86f582388ed757a195abf9bb",
+            "source_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "f6d1b31447b4e519e8c1c1e4c8507920",
+            "excerpt_sha256": "5fe52aa0ee3c5f435a22cb8a5959f1fbe20ded90933bbb51a9a92c9c16f1c42a",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/steps/2",
+            "revision": 1,
+            "source_id": "8bca12ff86f582388ed757a195abf9bb",
+            "source_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "fd90e061282d41d015d5a55ae69190c6",
+            "excerpt_sha256": "5888a7b74fae1e0499a41505685fcec328c3a707b2f57c7b2ee328eb8033f3a2",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "locator": "/components/schemas/Input",
+            "revision": 1,
+            "source_id": "1a8e812b09b1a2f51b1e04ffcf1dfbdf",
+            "source_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+          }
+        ],
+        "upload_sha256": {
+          "checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+          "inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+          "orders.events.jsonl": "4bdcbc016c75abaa0a00e00ae22c694e0b565436bfc26409ef5beedc4ef5c3d6",
+          "orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+          "payments.events.jsonl": "cf90310cecdab0e12ea65b06a5a9a296ccb0d936c23d9afa9cc35979207e35df",
+          "payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+        },
+        "sources": [
+          {
+            "accepted": 2,
+            "api_version": "1",
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "orders.events.jsonl",
+            "environment": "demo",
+            "id": "10364ff19567da801a8dfe96bec32f65",
+            "imported_at": "2026-11-22T00:28:44.151607+00:00",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "kind": "events_jsonl",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "4bdcbc016c75abaa0a00e00ae22c694e0b565436bfc26409ef5beedc4ef5c3d6",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "cc4b78d29a84ac4b877246fa112f4f666c3f175e23b71a3bb744c4554dc37847",
+            "service": "orders"
+          },
+          {
+            "accepted": 1,
+            "api_version": "1",
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "orders.openapi.json",
+            "environment": "demo",
+            "id": "3f4832a8550fee483160110419d6adf8",
+            "imported_at": "2026-11-22T00:28:44.152612+00:00",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "kind": "openapi_json",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+            "service": "orders"
+          },
+          {
+            "accepted": 2,
+            "api_version": "1",
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "payments.events.jsonl",
+            "environment": "demo",
+            "id": "2fa3664204e5c736f09dc53f0b70fdf9",
+            "imported_at": "2026-11-22T00:28:44.297936+00:00",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "kind": "events_jsonl",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "cf90310cecdab0e12ea65b06a5a9a296ccb0d936c23d9afa9cc35979207e35df",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "8c3768dbc731a128b945e34b999540096e139caf441b56977eba26c56a544264",
+            "service": "payments"
+          },
+          {
+            "accepted": 1,
+            "api_version": "1",
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "payments.openapi.json",
+            "environment": "demo",
+            "id": "1a8e812b09b1a2f51b1e04ffcf1dfbdf",
+            "imported_at": "2026-11-22T00:28:44.297936+00:00",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "kind": "openapi_json",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+            "service": "payments"
+          },
+          {
+            "accepted": 1,
+            "api_version": "1",
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "inventory.openapi.json",
+            "environment": "demo",
+            "id": "82221867dbb0324ed3e0d234a1af9e2d",
+            "imported_at": "2026-11-22T00:28:44.309458+00:00",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "kind": "openapi_json",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+            "service": "inventory"
+          },
+          {
+            "accepted": 1,
+            "api_version": null,
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "checkout.workflow.json",
+            "environment": null,
+            "id": "8bca12ff86f582388ed757a195abf9bb",
+            "imported_at": "2026-11-22T00:28:44.324999+00:00",
+            "investigation_id": "7c485ff79b26463c8d04f9122374939f",
+            "kind": "workflow_json",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+            "service": null
+          }
+        ],
+        "import_counts": {
+          "accepted": 8,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "scenario": "D02",
+      "execution": {
+        "assertions": {
+          "event_count": true,
+          "exchange_count": true,
+          "full_orders_input": true,
+          "inventory_body": true,
+          "inventory_invocation": true,
+          "inventory_payload": true,
+          "inventory_status": true,
+          "mapping_payload": true,
+          "orders_effect": true,
+          "orders_status": true,
+          "outcome_body": true,
+          "payment_body": true,
+          "payment_effect": true,
+          "payment_status": true,
+          "reservation_effect": true,
+          "reset_records": true,
+          "reset_stock": true,
+          "stock_effect": true
+        },
+        "corrected": true,
+        "events": [
+          {
+            "record": {
+              "attempt": 1,
+              "direction": "request",
+              "event_type": "request",
+              "http": {
+                "method": "POST",
+                "path": "/orders",
+                "request": {
+                  "body": {
+                    "media_type": "application/json",
+                    "state": "present",
+                    "value": {
+                      "amount": 1250,
+                      "currency": "CRC",
+                      "order_id": "o-17",
+                      "quantity": 1,
+                      "sku": "SKU-DEMO-1"
+                    }
+                  }
+                }
+              },
+              "parent_request_id": null,
+              "parent_span_id": null,
+              "request_id": "t06-t06-acceptance-20261121-d02-orders-request",
+              "span_id": "t06-t06-acceptance-20261121-d02-orders-span",
+              "timestamp": "2026-11-20T15:00:00.000Z",
+              "trace_id": "t06-t06-acceptance-20261121-d02"
+            },
+            "service": "orders"
+          },
+          {
+            "record": {
+              "attempt": 1,
+              "direction": "request",
+              "event_type": "request",
+              "http": {
+                "method": "POST",
+                "path": "/payments",
+                "request": {
+                  "body": {
+                    "media_type": "application/json",
+                    "state": "present",
+                    "value": {
+                      "amount": 1250,
+                      "currency": "CRC",
+                      "order_id": "o-17"
+                    }
+                  }
+                }
+              },
+              "parent_request_id": "t06-t06-acceptance-20261121-d02-orders-request",
+              "parent_span_id": "t06-t06-acceptance-20261121-d02-orders-span",
+              "request_id": "t06-t06-acceptance-20261121-d02-payments-request",
+              "span_id": "t06-t06-acceptance-20261121-d02-payments-span",
+              "timestamp": "2026-11-20T15:00:00.010Z",
+              "trace_id": "t06-t06-acceptance-20261121-d02"
+            },
+            "service": "payments"
+          },
+          {
+            "record": {
+              "attempt": 1,
+              "direction": "response",
+              "event_type": "response",
+              "http": {
+                "method": "POST",
+                "path": "/payments",
+                "response": {
+                  "body": {
+                    "media_type": "application/json",
+                    "state": "present",
+                    "value": {
+                      "payment_id": "payment-1",
+                      "status": "authorized"
+                    }
+                  },
+                  "status": 201
+                }
+              },
+              "parent_request_id": "t06-t06-acceptance-20261121-d02-orders-request",
+              "parent_span_id": "t06-t06-acceptance-20261121-d02-orders-span",
+              "request_id": "t06-t06-acceptance-20261121-d02-payments-request",
+              "span_id": "t06-t06-acceptance-20261121-d02-payments-span",
+              "timestamp": "2026-11-20T15:00:00.020Z",
+              "trace_id": "t06-t06-acceptance-20261121-d02"
+            },
+            "service": "payments"
+          },
+          {
+            "record": {
+              "attempt": 1,
+              "direction": "request",
+              "event_type": "request",
+              "http": {
+                "method": "POST",
+                "path": "/reservations",
+                "request": {
+                  "body": {
+                    "media_type": "application/json",
+                    "state": "present",
+                    "value": {
+                      "order_id": "o-17",
+                      "quantity": 1,
+                      "sku": "SKU-DEMO-1"
+                    }
+                  }
+                }
+              },
+              "parent_request_id": "t06-t06-acceptance-20261121-d02-orders-request",
+              "parent_span_id": "t06-t06-acceptance-20261121-d02-orders-span",
+              "request_id": "t06-t06-acceptance-20261121-d02-inventory-request",
+              "span_id": "t06-t06-acceptance-20261121-d02-inventory-span",
+              "timestamp": "2026-11-20T15:00:00.030Z",
+              "trace_id": "t06-t06-acceptance-20261121-d02"
+            },
+            "service": "inventory"
+          },
+          {
+            "record": {
+              "attempt": 1,
+              "direction": "response",
+              "event_type": "response",
+              "http": {
+                "method": "POST",
+                "path": "/reservations",
+                "response": {
+                  "body": {
+                    "media_type": "application/json",
+                    "state": "present",
+                    "value": {
+                      "reservation_id": "reservation-1",
+                      "status": "reserved"
+                    }
+                  },
+                  "status": 201
+                }
+              },
+              "parent_request_id": "t06-t06-acceptance-20261121-d02-orders-request",
+              "parent_span_id": "t06-t06-acceptance-20261121-d02-orders-span",
+              "request_id": "t06-t06-acceptance-20261121-d02-inventory-request",
+              "span_id": "t06-t06-acceptance-20261121-d02-inventory-span",
+              "timestamp": "2026-11-20T15:00:00.040Z",
+              "trace_id": "t06-t06-acceptance-20261121-d02"
+            },
+            "service": "inventory"
+          },
+          {
+            "record": {
+              "attempt": 1,
+              "direction": "response",
+              "event_type": "response",
+              "http": {
+                "method": "POST",
+                "path": "/orders",
+                "response": {
+                  "body": {
+                    "media_type": "application/json",
+                    "state": "present",
+                    "value": {
+                      "order_id": "o-17",
+                      "status": "confirmed"
+                    }
+                  },
+                  "status": 201
+                }
+              },
+              "parent_request_id": null,
+              "parent_span_id": null,
+              "request_id": "t06-t06-acceptance-20261121-d02-orders-request",
+              "span_id": "t06-t06-acceptance-20261121-d02-orders-span",
+              "timestamp": "2026-11-20T15:00:00.050Z",
+              "trace_id": "t06-t06-acceptance-20261121-d02"
+            },
+            "service": "orders"
+          }
+        ],
+        "exchanges": [
+          {
+            "method": "POST",
+            "path": "/payments",
+            "request_body_utf8": "{\"order_id\":\"o-17\",\"amount\":1250,\"currency\":\"CRC\"}",
+            "request_content_type": "application/json",
+            "request_id": "t06-t06-acceptance-20261121-d02-payments-request",
+            "request_sha256": "b1b4d345a77cb950a5eb9d61405c1349e3200b56fd0b57c0ed03f68db6e58bf2",
+            "response_body_utf8": "{\"payment_id\":\"payment-1\",\"status\":\"authorized\"}",
+            "response_content_type": "application/json",
+            "response_sha256": "8d3503e2be80d42c74edbb51ba45e64cbcb5f4878aad73c6d61383b278296efd",
+            "service": "payments",
+            "status": 201
+          },
+          {
+            "method": "POST",
+            "path": "/reservations",
+            "request_body_utf8": "{\"order_id\":\"o-17\",\"sku\":\"SKU-DEMO-1\",\"quantity\":1}",
+            "request_content_type": "application/json",
+            "request_id": "t06-t06-acceptance-20261121-d02-inventory-request",
+            "request_sha256": "abc3ff9c971698a20f08d974e9b93948a55ba2c2765bb215fbe24e5fb1a2f19b",
+            "response_body_utf8": "{\"reservation_id\":\"reservation-1\",\"status\":\"reserved\"}",
+            "response_content_type": "application/json",
+            "response_sha256": "47e868f33b9d33452a06cd4285b0e0c185b0b1241d47f61b616ee38d07854a58",
+            "service": "inventory",
+            "status": 201
+          },
+          {
+            "method": "POST",
+            "path": "/orders",
+            "request_body_utf8": "{\"order_id\":\"o-17\",\"amount\":1250,\"currency\":\"CRC\",\"sku\":\"SKU-DEMO-1\",\"quantity\":1}",
+            "request_content_type": "application/json",
+            "request_id": "t06-t06-acceptance-20261121-d02-orders-request",
+            "request_sha256": "ce303e2c88fb18805de74896e4fd852f0b07937b22b487bddcb0336c37bdd212",
+            "response_body_utf8": "{\"order_id\":\"o-17\",\"status\":\"confirmed\"}",
+            "response_content_type": "application/json",
+            "response_sha256": "89699098a5e2803e8285a93159133292525f60a3c5cef5d6244bc0fa8c0132ba",
+            "service": "orders",
+            "status": 201
+          }
+        ],
+        "exit_status": 0,
+        "finished_at": "2026-11-21T18:28:44.416242-06:00",
+        "implementation_digests": {
+          "backend/flowtrace/demo/__init__.py": "095bd85b4ea97288b0741d9ad46b7e2dd6a5f9f9d6f5bb4221d2b82c8298ac77",
+          "backend/flowtrace/demo/contracts.py": "beb97077e58f8b213d0fdc669540c0972e6a5b1b870c592fb8ad0573f698b826",
+          "backend/flowtrace/demo/intake.py": "c4b993a3cbcec244674f298e5206e6d89d1bcc02b19788e0cfd4468eb4ea2f86",
+          "backend/flowtrace/demo/run.py": "0e57447059d4c56c5c98bbd0745e02158b1ea59f41c6f059a00925ca81dcbc41",
+          "backend/flowtrace/demo/sandbox.py": "813283856e178a8243737568d2913596d704584562d411c598a8428e5e8ec8a8"
+        },
+        "input": {
+          "amount": 1250,
+          "currency": "CRC",
+          "order_id": "o-17",
+          "quantity": 1,
+          "sku": "SKU-DEMO-1"
+        },
+        "input_sha256": "9dcecba5305749ae15d902836ecbfa7c68f4ad6408ec121a8ad14b09da52b18e",
+        "limitations": [
+          "Only the bundled sandbox input and selected mapping were executed.",
+          "Logical event time is not actual execution time.",
+          "This local report is not signed or an importable verification credential.",
+          "No production fix, external service or universal correctness is verified."
+        ],
+        "response": {
+          "order_id": "o-17",
+          "status": "confirmed"
+        },
+        "run_id": "t06-acceptance-20261121-d02",
+        "schema_version": "t06-local-1",
+        "started_at": "2026-11-21T18:28:44.410229-06:00",
+        "state_after": {
+          "orders": {
+            "o-17": {
+              "amount": 1250,
+              "currency": "CRC",
+              "order_id": "o-17",
+              "quantity": 1,
+              "sku": "SKU-DEMO-1"
+            }
+          },
+          "payments": {
+            "payment-1": {
+              "amount": 1250,
+              "currency": "CRC",
+              "order_id": "o-17"
+            }
+          },
+          "reservations": {
+            "reservation-1": {
+              "order_id": "o-17",
+              "quantity": 1,
+              "sku": "SKU-DEMO-1"
+            }
+          },
+          "stock": {
+            "SKU-DEMO-1": 9
+          }
+        },
+        "state_before": {
+          "orders": {},
+          "payments": {},
+          "reservations": {},
+          "stock": {
+            "SKU-DEMO-1": 10
+          }
+        },
+        "status": 201,
+        "trace_id": "t06-t06-acceptance-20261121-d02",
+        "verification": {
+          "authority": "local_harness_execution",
+          "scope": "integration_flow",
+          "status": "passed"
+        }
+      },
+      "investigation": {
+        "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+        "revision": 1,
+        "selector": {
+          "environment": "demo",
+          "identifier_namespace": "trace_id",
+          "identifier_value": "t06-t06-acceptance-20261121-d02"
+        },
+        "analysis_id": "7a946fa6fd1644f8aef02575cbc6d191",
+        "outcome": "no_issues_in_supported_checks",
+        "assertions": {
+          "event_count": true,
+          "excerpt_hashes": true,
+          "findings_cited": true,
+          "graph_edges_cited": true,
+          "graph_exact_relationships": true,
+          "graph_nodes_real": true,
+          "graph_source_records_captured": true,
+          "import_no_rejections": true,
+          "no_contract_violations": true,
+          "no_inventory_missing_failure": true,
+          "no_trusted_imported_verification": true,
+          "references_resolve": true,
+          "revision_one": true,
+          "source_hashes": true,
+          "source_revision_scope": true,
+          "supported_checks_outcome": true,
+          "workflow_observed": true
+        },
+        "findings": [],
+        "workflow": [
+          {
+            "evidence_ids": [
+              "2a682f3f4adccf54a3d3114a6b826570",
+              "2be7b0d4499b3b06eb4f08c1b8e6f54b",
+              "9e2cde232409241d0a12d98809cf1bf9"
+            ],
+            "observed_event_ids": [
+              "91bc7c177c4999c36f9ae9d9001fd872"
+            ],
+            "reason": "The declared operation was observed; business success is not implied.",
+            "status": "observed",
+            "step_id": "order"
+          },
+          {
+            "evidence_ids": [
+              "17ad045cebeb3d4b5603b81e0db72348",
+              "2a682f3f4adccf54a3d3114a6b826570",
+              "2be7b0d4499b3b06eb4f08c1b8e6f54b",
+              "963201558500bfa4638881c5d66fe9cd",
+              "9e2cde232409241d0a12d98809cf1bf9"
+            ],
+            "observed_event_ids": [
+              "8c5d222e9e184fa484c6c55d5a57d104"
+            ],
+            "reason": "The declared operation was observed; business success is not implied.",
+            "status": "observed",
+            "step_id": "pay"
+          },
+          {
+            "evidence_ids": [
+              "09d85ebeb7e66cb424dbe4139abc3f8a",
+              "17ad045cebeb3d4b5603b81e0db72348",
+              "2750b105f492ccc0b42fde6a185d2841",
+              "2a682f3f4adccf54a3d3114a6b826570",
+              "2be7b0d4499b3b06eb4f08c1b8e6f54b",
+              "314f3a685e7c5859f8df8502f1a6f867",
+              "963201558500bfa4638881c5d66fe9cd",
+              "9e2cde232409241d0a12d98809cf1bf9"
+            ],
+            "observed_event_ids": [
+              "d36cff43a84e2e01bf3479922c82cec6"
+            ],
+            "reason": "The declared operation was observed; business success is not implied.",
+            "status": "observed",
+            "step_id": "reserve"
+          }
+        ],
+        "graph": {
+          "edges": [
+            {
+              "assumptions": [],
+              "certainty": "confirmed",
+              "id": "e00fd9c349e91b0fd4c78b35d744fd238",
+              "reason_code": "unique_explicit_parent",
+              "relation": "parent_call",
+              "source": "n7dfc55d236d2b293e28f86992f0bdf10",
+              "supporting_evidence_ids": [
+                "2be7b0d4499b3b06eb4f08c1b8e6f54b",
+                "963201558500bfa4638881c5d66fe9cd"
+              ],
+              "target": "n02de752a6691267034db7a5df52e322d"
+            },
+            {
+              "assumptions": [],
+              "certainty": "confirmed",
+              "id": "e1dac209624fea98e2e952f4d46964d55",
+              "reason_code": "unique_scoped_identifier_pair",
+              "relation": "request_response",
+              "source": "n528726a0f82e562a22817ec27c62baee",
+              "supporting_evidence_ids": [
+                "2750b105f492ccc0b42fde6a185d2841",
+                "ae6cc3f6b607e63e187521e2c06c9820"
+              ],
+              "target": "n87d6f4c2fc64d6ee21741a7053df17eb"
+            },
+            {
+              "assumptions": [],
+              "certainty": "confirmed",
+              "id": "e7e4979729ce0418f7f0ed413fa20ca42",
+              "reason_code": "unique_scoped_identifier_pair",
+              "relation": "request_response",
+              "source": "n02de752a6691267034db7a5df52e322d",
+              "supporting_evidence_ids": [
+                "09d85ebeb7e66cb424dbe4139abc3f8a",
+                "963201558500bfa4638881c5d66fe9cd"
+              ],
+              "target": "n8d3ad1126772dec529d4eb47e4bc2265"
+            },
+            {
+              "assumptions": [],
+              "certainty": "confirmed",
+              "id": "eb91d5115a31b4f0a734b2a38d64fa53f",
+              "reason_code": "unique_explicit_parent",
+              "relation": "parent_call",
+              "source": "n7dfc55d236d2b293e28f86992f0bdf10",
+              "supporting_evidence_ids": [
+                "2750b105f492ccc0b42fde6a185d2841",
+                "2be7b0d4499b3b06eb4f08c1b8e6f54b"
+              ],
+              "target": "n528726a0f82e562a22817ec27c62baee"
+            },
+            {
+              "assumptions": [],
+              "certainty": "confirmed",
+              "id": "ebdec49c6674215c0952203e90c9bd56d",
+              "reason_code": "unique_scoped_identifier_pair",
+              "relation": "request_response",
+              "source": "n7dfc55d236d2b293e28f86992f0bdf10",
+              "supporting_evidence_ids": [
+                "13b503d5fe5aca324626012b1f03a129",
+                "2be7b0d4499b3b06eb4f08c1b8e6f54b"
+              ],
+              "target": "nb53fefe695599c2b08addda9d0803bcf"
+            }
+          ],
+          "nodes": [
+            {
+              "event_ids": [
+                "91bc7c177c4999c36f9ae9d9001fd872"
+              ],
+              "evidence_ids": [
+                "2be7b0d4499b3b06eb4f08c1b8e6f54b"
+              ],
+              "id": "n7dfc55d236d2b293e28f86992f0bdf10",
+              "kind": "observed_event",
+              "label": "orders request POST /orders",
+              "lane": "timed",
+              "service": "orders",
+              "timestamp": "2026-11-20T15:00:00+00:00"
+            },
+            {
+              "event_ids": [
+                "8c5d222e9e184fa484c6c55d5a57d104"
+              ],
+              "evidence_ids": [
+                "963201558500bfa4638881c5d66fe9cd"
+              ],
+              "id": "n02de752a6691267034db7a5df52e322d",
+              "kind": "observed_event",
+              "label": "payments request POST /payments",
+              "lane": "timed",
+              "service": "payments",
+              "timestamp": "2026-11-20T15:00:00.010000+00:00"
+            },
+            {
+              "event_ids": [
+                "86d6f6bed201576362655c4248ae36e4"
+              ],
+              "evidence_ids": [
+                "09d85ebeb7e66cb424dbe4139abc3f8a"
+              ],
+              "id": "n8d3ad1126772dec529d4eb47e4bc2265",
+              "kind": "observed_event",
+              "label": "payments response POST /payments",
+              "lane": "timed",
+              "service": "payments",
+              "timestamp": "2026-11-20T15:00:00.020000+00:00"
+            },
+            {
+              "event_ids": [
+                "d36cff43a84e2e01bf3479922c82cec6"
+              ],
+              "evidence_ids": [
+                "2750b105f492ccc0b42fde6a185d2841"
+              ],
+              "id": "n528726a0f82e562a22817ec27c62baee",
+              "kind": "observed_event",
+              "label": "inventory request POST /reservations",
+              "lane": "timed",
+              "service": "inventory",
+              "timestamp": "2026-11-20T15:00:00.030000+00:00"
+            },
+            {
+              "event_ids": [
+                "10dca06596f06ffa90a0e02ae72cfb8f"
+              ],
+              "evidence_ids": [
+                "ae6cc3f6b607e63e187521e2c06c9820"
+              ],
+              "id": "n87d6f4c2fc64d6ee21741a7053df17eb",
+              "kind": "observed_event",
+              "label": "inventory response POST /reservations",
+              "lane": "timed",
+              "service": "inventory",
+              "timestamp": "2026-11-20T15:00:00.040000+00:00"
+            },
+            {
+              "event_ids": [
+                "fbddbdefc462e48c44dbab7847824bf2"
+              ],
+              "evidence_ids": [
+                "13b503d5fe5aca324626012b1f03a129"
+              ],
+              "id": "nb53fefe695599c2b08addda9d0803bcf",
+              "kind": "observed_event",
+              "label": "orders response POST /orders",
+              "lane": "timed",
+              "service": "orders",
+              "timestamp": "2026-11-20T15:00:00.050000+00:00"
+            }
+          ],
+          "schema_version": "1.0",
+          "unresolved_links": []
+        },
+        "evidence_references": [
+          {
+            "availability": "complete",
+            "evidence_id": "006bcb6df465edad100fe891a1540394",
+            "excerpt_sha256": "fde15db0ecea0e1df6e27276b130b5468c49f5c4312f62df2ed4f6567a0cef5d",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/paths/~1payments/post/responses/201/content/application~1json/schema",
+            "revision": 1,
+            "source_id": "45912d5c7e345972bc88c4684fb80df5",
+            "source_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "06b00d4ef98ac7ef8d01251b8697cdaf",
+            "excerpt_sha256": "e1a38c62c438552d48242c8d677672bc104515e1ea3c08fbfa1a6506c8c2068e",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/paths/~1reservations/post/responses/201/content/application~1json/schema",
+            "revision": 1,
+            "source_id": "1abd94e1ce38b4377eba1f63f139fee0",
+            "source_sha256": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "09d85ebeb7e66cb424dbe4139abc3f8a",
+            "excerpt_sha256": "9e6ebb390b98143d48ad366b8f76ab5ebae5b52c3db4ee8a382b7e09cff7aec2",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/1",
+            "revision": 1,
+            "source_id": "4372ad037e67c2900ca810353d550205",
+            "source_sha256": "3c55820a8b7372e8d39d2aaa816a033a64885031ee8e6acde2800e6211de088c"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "13b503d5fe5aca324626012b1f03a129",
+            "excerpt_sha256": "08fdda127aef1ad126e33d6deb04819555a569ed38aa885aa5e6a58c364abd7e",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/1",
+            "revision": 1,
+            "source_id": "437bfc086395bcae1825ec573c8c2960",
+            "source_sha256": "d33131fe11db70090845194a45c1a41409eebbe6ac74da48645cf082a5787254"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "17ad045cebeb3d4b5603b81e0db72348",
+            "excerpt_sha256": "237c8daefeea9abdd7bf086d384e92cd3ba00112d19ab4fa626b7b21fd9e6f3d",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/steps/1",
+            "revision": 1,
+            "source_id": "09c78cfb67fef5872cd9621f7bb73906",
+            "source_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "20bf558e4bb590f78f7134fa28ef8d27",
+            "excerpt_sha256": "9dcecba5305749ae15d902836ecbfa7c68f4ad6408ec121a8ad14b09da52b18e",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/0/http/request/body/value",
+            "revision": 1,
+            "source_id": "437bfc086395bcae1825ec573c8c2960",
+            "source_sha256": "d33131fe11db70090845194a45c1a41409eebbe6ac74da48645cf082a5787254"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "2750b105f492ccc0b42fde6a185d2841",
+            "excerpt_sha256": "ca03e986f23a48b499cde608e96a52f48eb2636e426b72deb563561967a34930",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/0",
+            "revision": 1,
+            "source_id": "f68fe3e8eb1cb4ff7f95b1ab44ac81cb",
+            "source_sha256": "f9e225aa276c31caeff6a14015fc07ea8acf88ba5eb3018c3c55570cb9419e22"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "2a682f3f4adccf54a3d3114a6b826570",
+            "excerpt_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "",
+            "revision": 1,
+            "source_id": "09c78cfb67fef5872cd9621f7bb73906",
+            "source_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "2be7b0d4499b3b06eb4f08c1b8e6f54b",
+            "excerpt_sha256": "fef683334de4c08a28952dccd6d18955ecbbfb00fe4f6f0176e876122d805def",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/0",
+            "revision": 1,
+            "source_id": "437bfc086395bcae1825ec573c8c2960",
+            "source_sha256": "d33131fe11db70090845194a45c1a41409eebbe6ac74da48645cf082a5787254"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "2d8e313f839a6bb0c918abe3fe2e8959",
+            "excerpt_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "",
+            "revision": 1,
+            "source_id": "8a94bb53c0d2c008d90cc60d6b5e3f84",
+            "source_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "314f3a685e7c5859f8df8502f1a6f867",
+            "excerpt_sha256": "5fe52aa0ee3c5f435a22cb8a5959f1fbe20ded90933bbb51a9a92c9c16f1c42a",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/steps/2",
+            "revision": 1,
+            "source_id": "09c78cfb67fef5872cd9621f7bb73906",
+            "source_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "317d43871f86d5dc688e5140e53cc357",
+            "excerpt_sha256": "44a714d7f019fa75edd380bb191f67cd0e50e17f72a55d1140b189d480c7c528",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/paths/~1orders/post",
+            "revision": 1,
+            "source_id": "8a94bb53c0d2c008d90cc60d6b5e3f84",
+            "source_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "4880c3249327cf11ed1913f1e986b6f5",
+            "excerpt_sha256": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "",
+            "revision": 1,
+            "source_id": "1abd94e1ce38b4377eba1f63f139fee0",
+            "source_sha256": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "4f9ed0b8974c27130e37fd2694287d87",
+            "excerpt_sha256": "db38abd60c9914d64f8d7ecdb49c5a39a1a19fff33c26a865eea569e5de4f4ca",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/components/schemas/Input",
+            "revision": 1,
+            "source_id": "8a94bb53c0d2c008d90cc60d6b5e3f84",
+            "source_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "5cd35f29c1992468d0670736d65e2d5e",
+            "excerpt_sha256": "89699098a5e2803e8285a93159133292525f60a3c5cef5d6244bc0fa8c0132ba",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/1/http/response/body/value",
+            "revision": 1,
+            "source_id": "437bfc086395bcae1825ec573c8c2960",
+            "source_sha256": "d33131fe11db70090845194a45c1a41409eebbe6ac74da48645cf082a5787254"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "77619886bbeb023d571f8c400e3c029c",
+            "excerpt_sha256": "2076b4957d18a6c0760c2abe87ffbd0f9486c7389a768588eb7805db7db65f5c",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/0/http/request/body/value",
+            "revision": 1,
+            "source_id": "f68fe3e8eb1cb4ff7f95b1ab44ac81cb",
+            "source_sha256": "f9e225aa276c31caeff6a14015fc07ea8acf88ba5eb3018c3c55570cb9419e22"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "923afd4446960f0d1045cb146f4635de",
+            "excerpt_sha256": "47e868f33b9d33452a06cd4285b0e0c185b0b1241d47f61b616ee38d07854a58",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/1/http/response/body/value",
+            "revision": 1,
+            "source_id": "f68fe3e8eb1cb4ff7f95b1ab44ac81cb",
+            "source_sha256": "f9e225aa276c31caeff6a14015fc07ea8acf88ba5eb3018c3c55570cb9419e22"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "963201558500bfa4638881c5d66fe9cd",
+            "excerpt_sha256": "8cc28463f4c7d130a46398f0612ab9bd50d0febc3199c4aae94798cab81d346b",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/0",
+            "revision": 1,
+            "source_id": "4372ad037e67c2900ca810353d550205",
+            "source_sha256": "3c55820a8b7372e8d39d2aaa816a033a64885031ee8e6acde2800e6211de088c"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "9bfc42f8f8b1023bd594f1ce8a534eb0",
+            "excerpt_sha256": "dff9e2c4acae3957ad2478ff9a144bcdf26af30c499ee85b0236bf6b52fd63ee",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/paths/~1reservations/post",
+            "revision": 1,
+            "source_id": "1abd94e1ce38b4377eba1f63f139fee0",
+            "source_sha256": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "9e2403a4eb90b4f68ba2171d8674d092",
+            "excerpt_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "",
+            "revision": 1,
+            "source_id": "45912d5c7e345972bc88c4684fb80df5",
+            "source_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "9e2cde232409241d0a12d98809cf1bf9",
+            "excerpt_sha256": "61c8f2d5472f25b2306cecd56eeeeca70b63c66af7eeff1b40e6bd250283f026",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/steps/0",
+            "revision": 1,
+            "source_id": "09c78cfb67fef5872cd9621f7bb73906",
+            "source_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "a90591c2d6654095172ba294b2f46946",
+            "excerpt_sha256": "fbcb04d4503c19d938598ca8238e450fb64bc7b67b29a7c83c677b35463b9ce1",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/paths/~1orders/post/responses/201/content/application~1json/schema",
+            "revision": 1,
+            "source_id": "8a94bb53c0d2c008d90cc60d6b5e3f84",
+            "source_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "ae6cc3f6b607e63e187521e2c06c9820",
+            "excerpt_sha256": "40bb089e4cb766b8d4509e25dd92a0d0ddb686ff0108e6542c1506375f2cf06a",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/1",
+            "revision": 1,
+            "source_id": "f68fe3e8eb1cb4ff7f95b1ab44ac81cb",
+            "source_sha256": "f9e225aa276c31caeff6a14015fc07ea8acf88ba5eb3018c3c55570cb9419e22"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "b8a87587bbf2222ba13a7e361a34bdcd",
+            "excerpt_sha256": "4e3b034b5c62dc8e804cbc8c51ce17cc0249e8c4fa400ec883739d9abf7acff7",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/paths/~1payments/post",
+            "revision": 1,
+            "source_id": "45912d5c7e345972bc88c4684fb80df5",
+            "source_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "bad89b3a03c03be8ff7600221493e645",
+            "excerpt_sha256": "49b48cdb12f8968d99c2fd25d5669e81d8cbc33f419cb5e9026de550de26e566",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/0/http/request/body/value",
+            "revision": 1,
+            "source_id": "4372ad037e67c2900ca810353d550205",
+            "source_sha256": "3c55820a8b7372e8d39d2aaa816a033a64885031ee8e6acde2800e6211de088c"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "cf91c3e8628b4ac0fe5d1ae9f75c2883",
+            "excerpt_sha256": "9c7ac7af2c2f9132e21fa78428f8417967c68a94892c9b9ab0093f385b819551",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/components/schemas/Input",
+            "revision": 1,
+            "source_id": "1abd94e1ce38b4377eba1f63f139fee0",
+            "source_sha256": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "dddd49dde2882a1156b40c05a434484f",
+            "excerpt_sha256": "5888a7b74fae1e0499a41505685fcec328c3a707b2f57c7b2ee328eb8033f3a2",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/components/schemas/Input",
+            "revision": 1,
+            "source_id": "45912d5c7e345972bc88c4684fb80df5",
+            "source_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+          },
+          {
+            "availability": "complete",
+            "evidence_id": "e0012bbc63807aa5bdb0415547627989",
+            "excerpt_sha256": "8d3503e2be80d42c74edbb51ba45e64cbcb5f4878aad73c6d61383b278296efd",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "locator": "/1/http/response/body/value",
+            "revision": 1,
+            "source_id": "4372ad037e67c2900ca810353d550205",
+            "source_sha256": "3c55820a8b7372e8d39d2aaa816a033a64885031ee8e6acde2800e6211de088c"
+          }
+        ],
+        "upload_sha256": {
+          "checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+          "inventory.events.json": "f9e225aa276c31caeff6a14015fc07ea8acf88ba5eb3018c3c55570cb9419e22",
+          "inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+          "orders.events.json": "d33131fe11db70090845194a45c1a41409eebbe6ac74da48645cf082a5787254",
+          "orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+          "payments.events.json": "3c55820a8b7372e8d39d2aaa816a033a64885031ee8e6acde2800e6211de088c",
+          "payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03"
+        },
+        "sources": [
+          {
+            "accepted": 2,
+            "api_version": "1",
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "orders.events.json",
+            "environment": "demo",
+            "id": "437bfc086395bcae1825ec573c8c2960",
+            "imported_at": "2026-11-22T00:28:44.446288+00:00",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "kind": "events_json",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "d33131fe11db70090845194a45c1a41409eebbe6ac74da48645cf082a5787254",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "d33131fe11db70090845194a45c1a41409eebbe6ac74da48645cf082a5787254",
+            "service": "orders"
+          },
+          {
+            "accepted": 1,
+            "api_version": "1",
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "orders.openapi.json",
+            "environment": "demo",
+            "id": "8a94bb53c0d2c008d90cc60d6b5e3f84",
+            "imported_at": "2026-11-22T00:28:44.447289+00:00",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "kind": "openapi_json",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+            "service": "orders"
+          },
+          {
+            "accepted": 2,
+            "api_version": "1",
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "payments.events.json",
+            "environment": "demo",
+            "id": "4372ad037e67c2900ca810353d550205",
+            "imported_at": "2026-11-22T00:28:44.463324+00:00",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "kind": "events_json",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "3c55820a8b7372e8d39d2aaa816a033a64885031ee8e6acde2800e6211de088c",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "3c55820a8b7372e8d39d2aaa816a033a64885031ee8e6acde2800e6211de088c",
+            "service": "payments"
+          },
+          {
+            "accepted": 1,
+            "api_version": "1",
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "payments.openapi.json",
+            "environment": "demo",
+            "id": "45912d5c7e345972bc88c4684fb80df5",
+            "imported_at": "2026-11-22T00:28:44.464321+00:00",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "kind": "openapi_json",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+            "service": "payments"
+          },
+          {
+            "accepted": 2,
+            "api_version": "1",
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "inventory.events.json",
+            "environment": "demo",
+            "id": "f68fe3e8eb1cb4ff7f95b1ab44ac81cb",
+            "imported_at": "2026-11-22T00:28:44.476341+00:00",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "kind": "events_json",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "f9e225aa276c31caeff6a14015fc07ea8acf88ba5eb3018c3c55570cb9419e22",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "f9e225aa276c31caeff6a14015fc07ea8acf88ba5eb3018c3c55570cb9419e22",
+            "service": "inventory"
+          },
+          {
+            "accepted": 1,
+            "api_version": "1",
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "inventory.openapi.json",
+            "environment": "demo",
+            "id": "1abd94e1ce38b4377eba1f63f139fee0",
+            "imported_at": "2026-11-22T00:28:44.476341+00:00",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "kind": "openapi_json",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+            "service": "inventory"
+          },
+          {
+            "accepted": 1,
+            "api_version": null,
+            "configured_redact_pointers": [],
+            "diagnostics": [],
+            "display_name": "checkout.workflow.json",
+            "environment": null,
+            "id": "09c78cfb67fef5872cd9621f7bb73906",
+            "imported_at": "2026-11-22T00:28:44.492914+00:00",
+            "investigation_id": "9ff361899b3b4b16923dc23180e9dc18",
+            "kind": "workflow_json",
+            "mapping_version": "flowtrace-v1",
+            "original_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+            "redacted_paths": [],
+            "redaction_policy_version": "flowtrace-redaction-1",
+            "rejected": 0,
+            "revision_added": 1,
+            "sanitized_sha256": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+            "service": null
+          }
+        ],
+        "import_counts": {
+          "accepted": 10,
+          "rejected": 0
+        }
+      }
+    }
+  ]
+}

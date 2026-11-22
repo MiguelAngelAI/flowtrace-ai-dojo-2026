@@ -1,5 +1,7 @@
 # Three-Day Implementation Roadmap
 
+**T06 event update, 2026-11-21:** the bundled Orders, Payments and Inventory services now execute failing and corrected ASGI runs, import actual captures through REST, and produce a separate sandbox verification report. Real MCP and Chromium checks preserve evidence parity and imported `not_tested` semantics. See [execution, verification and limits](T06_EXECUTED_DEMO.md). Main is unchanged; T07 has not started. Older notices below are historical snapshots.
+
 **T05 event update, 2026-11-21:** the standalone Next.js workspace consumes the shared REST engine with import, transaction graph, findings, exact evidence and Understand It. See [setup, real browser verification and limitations](T05_WORKSPACE.md). Main remains unchanged. T06 has not started; older notices below are historical snapshots.
 
 **T04 event update:** shared REST and exactly three official-SDK stdio tools are implemented and tested against a fixed authenticated local backend. See [configuration, verification and limitations](T04_INTERFACES.md). T05 has not started; main remains unchanged. Earlier notices below are dated snapshots.
