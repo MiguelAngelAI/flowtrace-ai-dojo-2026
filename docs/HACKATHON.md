@@ -3,11 +3,13 @@
 All event times use America/Costa_Rica (UTC−06:00). The user-supplied window is
 November 20, 2026 at 09:00 through **November 22, 2026 at 23:59**.
 This is an evidence-backed local record, not proof of organizer eligibility or a
-submission receipt. T09.2 remains local; no publication or submission was performed.
+submission receipt. Release preparation remains local; no implementation publication or submission
+was performed. The current documentation audit is recorded under T09.5 below.
 
 ## Baseline and disclosure
 
-Independent public T00: `8fd506fccaa617f0dd47f9db4d455c5e695f044d`, November 16.
+Independent public T00: `8fd506fccaa617f0dd47f9db4d455c5e695f044d`, November 16, 2026.
+It contains planning and disclosure, not private prototype implementation.
 Planning and a separate private T01 prototype predated the event. Its original
 repository/backups and temporal attribution remain separate; its code/history
 were not imported into this independent event implementation.
@@ -15,8 +17,12 @@ were not imported into this independent event implementation.
 Actual event-start capture: **2026-11-20T17:44:20.159143-06:00, LATE_CAPTURE**.
 It is not a backdated 09:00 record. See [PUBLIC_BASELINE](../PUBLIC_BASELINE.md);
 the full initial Git/file/version inventory is preserved in the archive's
-`docs/EVENT_BASELINE_20261120.md`. Existing authors, dates, parents and commits
-remain unchanged. The event branch is `codex/event-20261120`; main remains T00.
+`docs/EVENT_BASELINE_20261120.md`. The original `PUBLIC_BASELINE.md`, publication
+checks and pre-event references also remain byte-for-byte in
+[the historical archive](archive/pre-t09.1.jsonl), sourced from
+`883450550615b5e89bc431c2428c421bf1d057b3`. Existing authors, dates, parents and
+commits remain unchanged. The event branch is `codex/event-20261120`; main remains
+T00. The original private repository and its backups remain separately preserved.
 
 Codex assisted planning, implementation, review, tests and presentation preparation.
 The owner selected scope and approvals. Generated explanations are not execution
@@ -45,6 +51,9 @@ hashes and limitations. Original task narratives are preserved without edits in
 | 2026-11-21T23:20:10-06:00 | `cb9c28a64824b330e2a2e1abd60f39e67145221e` | docs: prepare recorded demo and pitch assets |
 | 2026-11-21T23:46:14-06:00 | `883450550615b5e89bc431c2428c421bf1d057b3` | docs: package the release for submission review |
 | 2026-11-22T00:20:50-06:00 | `3849b40df8d989b94fd7894b41c62aa1a0b445dc` | docs: simplify project documentation |
+| 2026-11-22T02:07:01-06:00 | `ffff7059855cd8921f915a3480a12b36a5706e1a` | docs: finalize branding and narrated release assets |
+| 2026-11-22T02:32:24-06:00 | `d364d198878cc521842da5240b4a54a20a0aac1d` | fix: polish public video and pitch closing |
+| 2026-11-22T02:43:04-06:00 | `c76eaced643e3f735ec25057d757b71a1659b540` | fix: package the approved public demo media |
 
 T01 established deterministic supported OpenAPI checks; T02 persisted bounded,
 redacted revisioned intake; T03 added conservative correlation/workflows; T04
@@ -65,18 +74,21 @@ remain outside implemented P0. Cleanup does not start them.
 | [T09_LICENSES.json](evidence/T09_LICENSES.json) | Dependency/version/license-file inventory; distribution decisions remain partial. |
 | [T09_1_VERIFICATION.json](evidence/T09_1_VERIFICATION.json) | New cleanup checks, before/after inventory, archive/source/evidence preservation, isolated regression results and limitations. |
 | [T09_2_REGRESSION.json](evidence/T09_2_REGRESSION.json) | Fresh installed source: 299 backend, 8 frontend units, 22 regular + 2 executed-flow browser passes; real MCP parity and 11 standalone sandbox assertions. Two initial port refusals retained separately. |
-| [T09_2_MEDIA.json](evidence/T09_2_MEDIA.json) | Current reviewed media inventory, actual rendering/visual checks, source revision and narration status. |
+| [T09_2_MEDIA.json](evidence/T09_2_MEDIA.json) | ElevenLabs narration replacement, rendering/visual checks, source revision and reviewed media before the public closing polish. |
+| [T09_3_MEDIA.json](evidence/T09_3_MEDIA.json) | Approved 175.019s public video with no persistent revision badge, updated closing, synchronized captions and matching deck/PDF. Actual decode, playback and visual checks retained. |
+| [T09_4_PACKAGE_MEDIA.json](evidence/T09_4_PACKAGE_MEDIA.json) | Exact approved T09.3 MP4/PPTX/PDF/SRT selection and hashes for the completed T09.4 package; post-commit package checks are recorded below and in its sidecars. |
 
 Historical results above retain their original scope; they do not stand in for
-T09.1 reruns. Reports are local and unsigned. Every sandbox success remains
+checks of later changes. Reports are local and unsigned. Every sandbox success remains
 distinct from production verification. Full human listening, spoken five-minute
 presentation timing, additional browsers and desktop MCP client hosts remain
 NOT RUN. Peak RAM was not measured.
 
-Accepted deliverables remain at `artifacts/t08/video/flowtrace-demo.mp4`,
-`artifacts/t08/deck/v5/FlowTrace-T08-Pitch.pptx` and its PDF sibling.
-The original source package `artifacts/t09/flowtrace-t09-review.zip` and sidecars
-remain local backups. They are not overwritten or included as redundant ZIPs.
+The approved public media are `artifacts/t093/video/flowtrace-ai-public-1080p.mp4`,
+its SRT sibling, and `artifacts/t093/deck/FlowTrace-T08-Pitch.pptx` with its PDF
+sibling. [T09.4](#t094--final-submission-package) packages these exact assets.
+Original T08 media and earlier reviewer ZIPs remain local backups; they are not
+overwritten or included as redundant media/packages.
 
 ## T09.1 — documentation cleanup
 
@@ -204,8 +216,8 @@ revision provenance remain in this record and the description draft below.
 The pitch cover/closing received matching wording changes. Original pre-event
 disclosure remains in speaker notes; the other six slides and all four product
 captures are unchanged. T09.2 videos, deck, PDF and ZIP remain preserved.
-The T09.2 ZIP still contains its earlier media; the T09.3 files are separate
-reviewed replacements, not a rebuilt submission package.
+At T09.3 completion, its files were separate reviewed replacements; the T09.2 ZIP
+retained its earlier media. T09.4 subsequently packaged the approved replacements.
 
 The [media verification](evidence/T09_3_MEDIA.json) records the new 175.019-second,
 1920x1080/30 fps MP4, deck/PDF, hashes and commands. Complete audio/video decoding,
@@ -219,6 +231,50 @@ for these media-only edits.
 Video description draft:
 
 > FlowTrace AI: Trace it. Understand it. Fix it. Evidence-driven API investigation through a standalone workspace and MCP. This recorded demonstration uses authentic captures of an executed synthetic sandbox scenario. The corrected-flow assertions verify that local sandbox; production behavior remains untested. Planning and a separate private prototype predated the event. Their code/history was not imported into the independent event implementation. Codex assisted development and presentation. Recorded application revision: ed232255f09da83f684c8803f4bb862816e4443a.
+
+## T09.4 — final submission package
+
+Status: **completed locally**. Source commit
+`c76eaced643e3f735ec25057d757b71a1659b540` changed only the packager's approved
+media directories and [selection manifest](evidence/T09_4_PACKAGE_MEDIA.json).
+It packages the four exact T09.3 media assets; nothing was rendered again.
+Application, tests, prior evidence, baseline and history were preserved.
+
+`artifacts/t09/flowtrace-t094-final.zip`: **52,307,529 bytes**, SHA-256
+`5e1cbf0167696637f95c1ab8d727fb4e7c2813c34da5acd5e4f07cf7b469927e`.
+Adjacent `.verification.json` and `.audit.json` verify CRC, 242 manifest hashes,
+243 total entries and 151 source files matching the Git snapshot. Previous ZIPs
+remain intact; private paths, credentials, backups and environments are excluded.
+
+Extracted-source smoke at `2026-11-22T02:44:36.421129-06:00` passed **308 tests**
+with **1 Windows symlink-permission skip**, zero failures/errors. Actual SDK 2.3.0
+stdio matched REST with 21/28 D01/D02 evidence references; a fresh standalone
+D01/D02 run passed all **11 sandbox assertions**. Commands, exit codes and hashes
+are in `artifacts/t094/package-smoke-results.json`. The pinned T09.2 Python
+environment was reused with parent/child extracted-source imports asserted.
+Frontend/build/browser checks were NOT RUN again. No publication occurred.
+
+## T09.5 — repository audit
+
+Status: **documentation audit completed; package checks recorded separately**.
+On November 22, 2026, the audit started from clean commit
+`c76eaced643e3f735ec25057d757b71a1659b540`. The [per-file record](evidence/T09_5_AUDIT.json)
+covers all twelve source Markdown files plus the ZIP entry point. None was empty
+or an unresolved placeholder; all were retained for their documented purpose.
+
+This ledger owns current disclosure, baseline, AI methodology and progress.
+Root compatibility pointers were shortened; README now explains create/import;
+development and legal notes identify the approved media. Code, tests, locks,
+original evidence and media are unchanged. No license or publication was added.
+The audit records actual link/archive, notice, history, selector and bounded
+secret-scan results. The selector suite passed 9 tests with one Windows skip.
+
+Rebuild the committed source with the unchanged `T09_4_PACKAGE_MEDIA.json` into
+`artifacts/t09/flowtrace-t095-final.zip`. Its adjacent verification/audit sidecars
+and `artifacts/t095/package-smoke-results.json` record the final commit, checksum
+and extracted-source SDK/demo results after execution. Previous packages remain
+intact. No fresh installation, frontend/browser rerun, render or human listening
+is claimed by this documentation audit.
 
 ## GitHub and publication boundary
 

@@ -57,7 +57,21 @@ Keep ports 8000 and 3000 free before starting; stop servers with Ctrl+C.
 
 For persistent user-created cases, run
 `.venv/Scripts/python.exe -m flowtrace.api.app` instead of the temporary demo server.
-Use the same token configuration. See [input formats and limits](docs/ARCHITECTURE.md).
+Use the same token configuration, then:
+
+1. Enter a name under **New investigation** and select **Create case**.
+2. Open **Import evidence**, choose files and set each **File type**. For contracts,
+   supply **Service**, **Environment** and **API version**, then import. Earlier
+   revisions remain available; conflicting contracts require an explicit selection.
+3. Select a transaction, follow its graph or keyboard-accessible event list, then
+   inspect a finding's observation and expectation. **Understand It** summarizes
+   the supported conclusions and what the evidence cannot establish.
+
+Imports accept `flowtrace-v1` JSON event arrays or JSONL, OpenAPI 3.0.x/3.1.x
+**JSON**, and the documented workflow/HTTP-example JSON formats. The limit is
+20 files and 10 MiB total per import. Arbitrary log formats, YAML, archives and
+external OpenAPI references are unsupported. See [mapping, schema support and
+limits](docs/ARCHITECTURE.md) before importing your own evidence.
 
 ## Connect MCP
 
@@ -79,10 +93,9 @@ calls are tested; compatibility with every desktop client is not claimed.
 - [Hackathon history, evidence, package and submission status](docs/HACKATHON.md)
 - [Third-party notices and unresolved distribution decisions](THIRD_PARTY_NOTICES.md)
 
-Planning and a separate private prototype predated the event. The independent
-event implementation did not import that prototype's code/history. The actual
-event baseline is **LATE_CAPTURE**, without backdating; see
-[PUBLIC_BASELINE.md](PUBLIC_BASELINE.md). Codex assisted development and review.
+Planning and a separate private prototype predated the event; its code and history
+were not imported. The [hackathon record](docs/HACKATHON.md) documents the late
+baseline capture, AI-assisted development and verification history.
 The intended distribution is proprietary; no open-source license or public reuse
 grant has been added for original FlowTrace AI code. See the third-party notices
 for dependency terms and pending platform decisions. This local checkout does not imply

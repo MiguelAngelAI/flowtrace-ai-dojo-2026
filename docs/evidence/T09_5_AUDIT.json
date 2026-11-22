@@ -1,0 +1,498 @@
+{
+  "task": "T09.5",
+  "phase": "precommit_documentation_audit",
+  "recorded_at": "2026-11-22T03:00:06.215135-06:00",
+  "timezone": "America/Costa_Rica",
+  "starting_commit": "c76eaced643e3f735ec25057d757b71a1659b540",
+  "branch": "codex/event-20261120",
+  "initial_worktree": "clean",
+  "scope": "Seven Markdown edits and this audit manifest only. No application, test, fixture, dependency, media, packaging-script or historical-evidence changes.",
+  "markdown_counts": {
+    "tracked_before": 12,
+    "tracked_after": 12,
+    "previous_zip": 13,
+    "planned_final_zip": 13
+  },
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes_before": 4177,
+      "bytes_after": 4002,
+      "sha256_before": "6d3a7a91b40cebd71631baee99ba40eb7cd6a6726116249f7848103f9fdffe77",
+      "sha256_after": "68ca8df60b1a6ffe2991a57120a11d9dcaedd82bf5b0985f9a4bfa0a2ee2ced6",
+      "purpose": "Architecture, security, evidence semantics, relevant testing commands and change boundaries for maintainers.",
+      "maintainer_or_reviewer_need": "Retain for the documented role and incoming references.",
+      "duplication": "Brief operational invariants intentionally overlap architecture; redundant reading ritual trimmed.",
+      "accuracy": "Commands and module locations checked against source; no obsolete T00 implementation prohibition.",
+      "references": [
+        "Repository agent entry point"
+      ],
+      "removal_risk": "Would remove engineering constraints and relevant verification guidance.",
+      "decision": "retain; remove redundant name confirmation and reading requirements",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "HACKATHON_PROGRESS.md",
+      "bytes_before": 919,
+      "bytes_after": 254,
+      "sha256_before": "ca0aad41c8152df6ad270198cdd184dd8c84fe806f50b290a6048673a4daae41",
+      "sha256_after": "dc5f0afaf19ed2c9324cccfd58c6c1bd35f1e6fc050d44988d5861e1f659da24",
+      "purpose": "Legacy contributor pointer to canonical hackathon ledger, with stale T09.1 status.",
+      "maintainer_or_reviewer_need": true,
+      "duplication": [
+        "Canonical ledger link, archive source, pre-event preservation, and task status all repeat docs/HACKATHON.md."
+      ],
+      "accuracy": "Removed stale current-facing T09.1 status; canonical progress/disclosure delegated.",
+      "references": [
+        "AGENTS.md:65 keep-pointer instruction",
+        "presentation/t08/deck/slides.json:72 speaker-note source list"
+      ],
+      "removal_risk": "Approved PPTX/source speaker notes reference this path; removing it would require avoidable approved-asset changes.",
+      "decision": "retain compact compatibility pointer",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "PUBLIC_BASELINE.md",
+      "bytes_before": 1520,
+      "bytes_after": 749,
+      "sha256_before": "500ed525b20dc5ca525936881644eff3c34a827cfd15daf30ec616e843e14e9e",
+      "sha256_after": "eeec2b16a14643200d65bf3def160c794aef94d18239e8562c1eab32f701e3eb",
+      "purpose": "Independent T00 SHA, pre-event prototype disclosure, actual late event capture, preserved-history guard and archive pointer.",
+      "maintainer_or_reviewer_need": true,
+      "duplication": [
+        "Baseline facts intentionally summarize the canonical ledger for a durable root-level disclosure/runtime marker."
+      ],
+      "accuracy": [
+        "Scope sentence refers specifically to T09.1 and should be durable rather than task-specific."
+      ],
+      "references": [
+        "backend/flowtrace/demo/run.py:85 checks file existence beside pyproject.toml before executing sandbox",
+        "scripts/t09_package.py:230 requires file in source package",
+        "README.md:85 baseline disclosure",
+        "docs/HACKATHON.md:16 baseline reference",
+        "docs/DEVELOPMENT.md:163 root-guard troubleshooting"
+      ],
+      "removal_risk": "Deletion breaks executed sandbox guard and mandatory package inventory; also loses convenient root-level pre-event disclosure.",
+      "decision": "Condensed runtime marker; moved detailed disclosure ownership to the canonical ledger; preserved core origin and history facts.",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "README.md",
+      "bytes_before": 4773,
+      "bytes_after": 5595,
+      "sha256_before": "8d589573478fbb05ac4a658d4f4a28631b720ca4436412f558f4f2b8b046e46e",
+      "sha256_after": "e2d7034696ebbc718fb2b90c7b5eaf1d636f3b0e9b5aecd7687445c2998a3178",
+      "purpose": "Primary product, install, UI, demo and MCP entry point.",
+      "maintainer_or_reviewer_need": "Retain for the documented role and incoming references.",
+      "duplication": "Short capability and disclosure summaries link to canonical detail.",
+      "accuracy": "Verified UI labels, local backend/demo commands, mapping and OpenAPI limits against source; added missing create/import workflow.",
+      "references": [
+        "Package README-FIRST.md",
+        "GitHub default entry point",
+        "docs/DEVELOPMENT.md"
+      ],
+      "removal_risk": "Would remove installation and first-use instructions.",
+      "decision": "retain; clarify actual import steps and consolidate disclosure links",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes_before": 10385,
+      "bytes_after": 10676,
+      "sha256_before": "da01fc1d4a095e35bc74f952f5bef145e269ea26c46137b660dbf72cd46f9a3c",
+      "sha256_after": "f3218a4b604d4b54bd345afb7a42acc46208dce09f19f76606545f8e125df64e",
+      "purpose": "Own-code proprietary boundary, copied caption attribution, separately installed dependencies, current media rights evidence and unresolved distribution conditions.",
+      "maintainer_or_reviewer_need": "Retain for the documented role and incoming references.",
+      "duplication": "Current rights summary supplements the unchanged upstream text and versioned legal inventory.",
+      "accuracy": "Cross-checked with actual implementation, recorded license hashes or approved media evidence; current corrections included.",
+      "references": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/HACKATHON.md",
+        "scripts/t09_package.py",
+        "presentation/t08/video/narration-en.json",
+        "docs/evidence/T09_4_PACKAGE_MEDIA.json"
+      ],
+      "removal_risk": "Deleting or folding away attribution obscures copied source ownership and media rights; preserve current obligations and pending platform/entity entitlement decisions.",
+      "decision": "KEEP; narrowly correct current narration composition and link T09.3 evidence. Condense OAuth discovery and draft chronology already retained in T09.2 evidence.",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes_before": 14480,
+      "bytes_after": 14480,
+      "sha256_before": "c0e0439c00218a887a676fd567351313faa25826d44ed4a6eb237e3f3ecf5ca9",
+      "sha256_after": "c0e0439c00218a887a676fd567351313faa25826d44ed4a6eb237e3f3ecf5ca9",
+      "purpose": "Canonical implemented semantics: intake bounds, identity/provenance, schema support, correlation/workflow, REST/MCP and security.",
+      "maintainer_or_reviewer_need": "Retain for the documented role and incoming references.",
+      "duplication": "Small intentional boundary summaries overlap AGENTS/README; detailed model semantics are unique.",
+      "accuracy": "Cross-checked with actual implementation, recorded license hashes or approved media evidence; current corrections included.",
+      "references": "README, AGENTS, DEMO_SCENARIOS, web guidance, deck notes",
+      "removal_risk": "Removal would strand canonical semantics and active incoming links.",
+      "decision": "retain",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "docs/DEMO_SCENARIOS.md",
+      "bytes_before": 3753,
+      "bytes_after": 3753,
+      "sha256_before": "cd7ca424548e5a9ba3a8cd7d5a015c224b1f5c845220c9995a1730da86fc3a83",
+      "sha256_after": "cd7ca424548e5a9ba3a8cd7d5a015c224b1f5c845220c9995a1730da86fc3a83",
+      "purpose": "Concise D01-D12 executable expected behavior/negative controls, provenance pointer distinction and release acceptance gates.",
+      "maintainer_or_reviewer_need": true,
+      "duplication": [
+        "Summarizes architectural semantics only where needed for scenario test expectations; links rather than duplicates reproduction commands."
+      ],
+      "accuracy": [
+        "No stale claim identified: D02 explicitly separates executed harness success from imported schema-only verification.",
+        "D01 actual bundled Input schema pointer distinguished from foundational Payment fixture pointer."
+      ],
+      "references": [
+        "README.md",
+        "docs/DEVELOPMENT.md:47",
+        "web/DESIGN.md:3",
+        "web/PRODUCT.md:5"
+      ],
+      "removal_risk": "Loses maintained acceptance oracles and critical negative controls absent from generic setup docs. No runtime filename requirement but important maintenance purpose.",
+      "decision": "Keep unchanged; compact 12-scenario table is useful and not generic duplication.",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "bytes_before": 13926,
+      "bytes_after": 14201,
+      "sha256_before": "f30157e74e3c7df83de6a39f429a094e01d392108950f406d0196eb998a123e6",
+      "sha256_after": "7413549a67e2532da8a686ba39d5b950eb37b9d4576c032d8c01b5f887a0ec95",
+      "purpose": "Reproduction commands, MCP configuration, tests, demo/recording, troubleshooting, packaging and historical-doc lookup.",
+      "maintainer_or_reviewer_need": "Retain for the documented role and incoming references.",
+      "duplication": "First-install instructions correctly delegated to README; historical test details are bounded context.",
+      "accuracy": "Cross-checked with actual implementation, recorded license hashes or approved media evidence; current corrections included.",
+      "references": "README, AGENTS, DEMO_SCENARIOS, deck notes, packager wrapper",
+      "removal_risk": "Removal would lose operational instructions and required ZIP source entry.",
+      "decision": "update_then_retain",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "docs/HACKATHON.md",
+      "bytes_before": 20763,
+      "bytes_after": 24862,
+      "sha256_before": "4be188abd5b09d609f38912e390cc0cb39400ffdb1e27b81a1f5a77f88b47cb6",
+      "sha256_after": "a439d9d82cb55c60a7d66f20198b2f7087860dbc241dd7b30fd698a99f6a2b4b",
+      "purpose": "Canonical dated event/AI/pre-event disclosure, exact implementation history, executed verification, release preparation and remaining submission actions.",
+      "maintainer_or_reviewer_need": true,
+      "duplication": [
+        "Intentional concise baseline summary links runtime root disclosure.",
+        "T09.1/T09.2 sections repeat inventory counts as dated task evidence, not removable current-status claims."
+      ],
+      "accuracy": [
+        "Opening still says T09.2 remains local.",
+        "Commit table stops at T09.1; add exact T09.2, T09.3 and T09.4 commits and observed commit timestamps.",
+        "Evidence table labels T09.2 media as current and omits T09.3/T09.4 records.",
+        "Accepted deliverables paragraph still points to original T08 Zira/deck paths; these are local backups, not current submission assets.",
+        "T09.3 section accurately states its replacements were not yet packaged at that time, but needs explicit subsequent T09.4 link/status.",
+        "No T09.4 completed-package record or current ZIP checksum/smoke outcomes."
+      ],
+      "references": [
+        "AGENTS.md workflow",
+        "README.md release index",
+        "PUBLIC_BASELINE.md",
+        "THIRD_PARTY_NOTICES.md:157 T09.2 rights anchor",
+        "scripts/t09_package.py wrapper/required inventory",
+        "presentation narration and deck sources"
+      ],
+      "removal_risk": "Would fragment required disclosure, evidence interpretation and publication boundaries. Keep existing section anchors and chronological facts.",
+      "decision": "Updated canonical status, provenance and completed T09.4 results.",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "presentation/t08/video/REMOTION_LICENSE.md",
+      "bytes_before": 2849,
+      "bytes_after": 2849,
+      "sha256_before": "53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09",
+      "sha256_after": "53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09",
+      "purpose": "Exact 4.0.545 upstream copyright and complete custom license text retained for adapted Basic Captions source.",
+      "maintainer_or_reviewer_need": "Retain for the documented role and incoming references.",
+      "duplication": "Current rights summary supplements the unchanged upstream text and versioned legal inventory.",
+      "accuracy": "Cross-checked with actual implementation, recorded license hashes or approved media evidence; current corrections included.",
+      "references": [
+        "THIRD_PARTY_NOTICES.md",
+        "presentation/t08/video/scripts/import-elevenlabs.py",
+        "docs/evidence/T09_LICENSES.json",
+        "docs/evidence/T09_2_MEDIA.json"
+      ],
+      "removal_risk": "Do not shorten upstream copyright, eligibility, allowed/disallowed use, warranty or company license text. Dependency metadata MIT for captions does not relicense Remotion source.",
+      "decision": "KEEP UNCHANGED. No legal text removed or abbreviated.",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "web/DESIGN.md",
+      "bytes_before": 3242,
+      "bytes_after": 3242,
+      "sha256_before": "3834986d24fe2ccd07ae53707fe805a0bbc362c4754aff9185f309800b143897",
+      "sha256_after": "3834986d24fe2ccd07ae53707fe805a0bbc362c4754aff9185f309800b143897",
+      "purpose": "UI design tokens, interaction/layout constraints and accessibility verification limits.",
+      "maintainer_or_reviewer_need": "Retain for the documented role and incoming references.",
+      "duplication": "Some security/scope reminders intentionally summarize architecture for UI work; design tokens and interaction detail are unique.",
+      "accuracy": "Cross-checked with actual implementation, recorded license hashes or approved media evidence; current corrections included.",
+      "references": "AGENTS; T07 tested_source_sha256; scripts/t09_package.py exception",
+      "removal_risk": "Deletion causes git show failure in recording-integrity gate; preserve original T07 evidence.",
+      "decision": "retain",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "web/PRODUCT.md",
+      "bytes_before": 738,
+      "bytes_after": 738,
+      "sha256_before": "5fdee17b2259700a96cf4bca21cc2d8882080e27b761c5d1b57330f9e7830696",
+      "sha256_after": "5fdee17b2259700a96cf4bca21cc2d8882080e27b761c5d1b57330f9e7830696",
+      "purpose": "Seven-line entry point for stack, operator intent and frontend boundaries.",
+      "maintainer_or_reviewer_need": "Retain for the documented role and incoming references.",
+      "duplication": "Mostly concise orientation also summarized in DESIGN/architecture; 738 bytes is useful co-located context.",
+      "accuracy": "Cross-checked with actual implementation, recorded license hashes or approved media evidence; current corrections included.",
+      "references": "AGENTS; T07 tested_source_sha256; scripts/t09_package.py exception",
+      "removal_risk": "Deletion would require avoidable packaging/source-hash guard edits and AGENTS relinking.",
+      "decision": "retain",
+      "read_complete": true,
+      "empty": false
+    },
+    {
+      "path": "README-FIRST.md (ZIP only)",
+      "bytes_before": 996,
+      "bytes_after_template": "Unchanged template; source SHA is inserted during rebuild.",
+      "purpose": "Explains wrapper layout and directs the reviewer to source/README.md before running commands.",
+      "maintainer_or_reviewer_need": "Required because ZIP adds media, evidence and history outside source/.",
+      "duplication": "Only short navigation and distribution boundary; no duplicate setup commands.",
+      "accuracy": "Read complete; selected media are defined by PACKAGE.json, not an old hardcoded artifact.",
+      "references": [
+        "scripts/t09_package.py generated entry point"
+      ],
+      "removal_risk": "Reviewer may run source commands from the wrong directory or miss package identity.",
+      "decision": "retain unchanged template",
+      "read_complete": true,
+      "empty": false
+    }
+  ],
+  "consolidation": {
+    "canonical": "docs/HACKATHON.md",
+    "shortened_compatibility_entries": [
+      "HACKATHON_PROGRESS.md",
+      "PUBLIC_BASELINE.md"
+    ],
+    "deleted_files": [],
+    "empty_or_unresolved_placeholder_files": []
+  },
+  "package_boundaries": {
+    "github": "Tracked source, tests, fixtures, locks, concise guides, legal notices, presentation source, immutable historical archive and verification manifests.",
+    "zip_additions": "README-FIRST.md, PACKAGE.json, FILES.json, four approved T09.3 media files, portable selected execution/capture evidence and chronological commit identities.",
+    "local_only": "Old ZIPs/renders, original audio, provider responses, raw installation/browser logs, environments, databases and temporary audit scripts.",
+    "historical_documentation": "53 original Markdown records remain losslessly archived in Git and the ZIP; they are not discarded as disposable local history."
+  },
+  "preservation": {
+    "all_prior_non_markdown_files_byte_equal": 139,
+    "all_original_evidence_and_archive_unchanged": true,
+    "main_unchanged": true,
+    "history_sha_references_resolved": [
+      "19d844f36d47a9357f54df21bfaca48300fefc60",
+      "3849b40df8d989b94fd7894b41c62aa1a0b445dc",
+      "5c65b9ee77d9c9cb330a4ed28672e46721e171e5",
+      "883450550615b5e89bc431c2428c421bf1d057b3",
+      "8d1b0c5f3f8932eb45b4f61a8bfc93e64fc07526",
+      "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+      "9d96f933b653564de7c082d5958b0c5c5c5cbb13",
+      "b5831962a5fe5f57ad6d7344b074e70f7537ee6f",
+      "c76eaced643e3f735ec25057d757b71a1659b540",
+      "c8163458fa1f784cc7fcf375954a863525bf7eae",
+      "c97360932eb58319a7881a50c9df35518feba19e",
+      "cb9c28a64824b330e2a2e1abd60f39e67145221e",
+      "cdd71b5c37e836c1b9dda0d621479675974a4221",
+      "d364d198878cc521842da5240b4a54a20a0aac1d",
+      "ed232255f09da83f684c8803f4bb862816e4443a",
+      "ffff7059855cd8921f915a3480a12b36a5706e1a"
+    ],
+    "remotion_upstream_license_unchanged": true,
+    "private_prototype_or_backups_accessed": false,
+    "original_code_license_changed": false
+  },
+  "legal_review": {
+    "lock_hashes": {
+      "requirements-win-py312.lock": {
+        "sha256": "8fc84ec44b11702a57c61940217f4d8cc27c162cab818b668ab56189afb98873",
+        "matches_inventory": true
+      },
+      "web/package-lock.json": {
+        "sha256": "c7a27e2fa69e316d6a2efe610cf80bf16ac64bf698c314a8bc769b6cbcfa2511",
+        "matches_inventory": true
+      },
+      "presentation/t08/video/package-lock.json": {
+        "sha256": "7b0d21a8541a3e4a273f53b10f382042764c9557f749a4ecc59422e52c4ede22",
+        "matches_inventory": true
+      }
+    },
+    "installed_metadata_and_notice_checks": {
+      "total": 812,
+      "passed": 812,
+      "failed": [],
+      "scope_limit": "All recorded installed versions and discovered notice hashes match. This does not certify notices omitted by the original discovery method or nested/native component obligations."
+    },
+    "specific_notices": [
+      {
+        "package": "mcp",
+        "version": "2.3.0",
+        "license": "MIT",
+        "copyright": "2024 Anthropic, PBC",
+        "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+        "obligation": "Retain copyright and permission notice with distributed copies/substantial portions; SDK installed separately, no SDK implementation in source ZIP."
+      },
+      {
+        "package": "@xyflow/react",
+        "version": "12.12.1",
+        "license": "MIT",
+        "copyright": "2019-2025 webkid GmbH",
+        "sha256": "023119ac20fb1c8c9930abe0bcd196989a1960388529a96fc43cebf96f07c9ff",
+        "obligation": "Retain copyright and permission notice with distributed copies/substantial portions; separately installed dependency in current package."
+      },
+      {
+        "package": "remotion",
+        "version": "4.0.545",
+        "license": "Custom retained text",
+        "copyright": "2026 Remotion",
+        "sha256": "53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09",
+        "preserved_copy_byte_equal": true,
+        "obligation": "Preserve complete existing text and Basic Captions attribution. Reported sole-developer individual status fits stated license; different distributing entity requires review."
+      }
+    ],
+    "primary_sources": [
+      {
+        "url": "https://www.remotion.dev/docs/terms-4-0",
+        "method": "web.open",
+        "result": "Version-specific terms reachable; license controls software permissions."
+      },
+      {
+        "url": "https://www.remotion.dev/docs/license/faq",
+        "method": "web.open",
+        "result": "Individual commercial eligibility supported; installed version text remains authoritative for this audit."
+      },
+      {
+        "url": "https://www.remotion.dev/elements/captions/basic-captions.md",
+        "method": "web.open",
+        "result": "Official manual installation source matches adapted component structure; retain attribution."
+      },
+      {
+        "url": "https://elevenlabs.io/terms-of-use",
+        "method": "web.open",
+        "result": "Updated 2026-10-09; section 1(c) distinguishes free noncommercial and paid commercial use, subject to policy and supplemental rights."
+      },
+      {
+        "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#5-license-grant-to-other-users",
+        "method": "web.open/find",
+        "result": "Public repositories permit viewing/forking under platform terms without a separate OSS project license."
+      },
+      {
+        "url": "https://www.trydojo.io/terms-of-service#user-content",
+        "method": "web.open",
+        "result": "Web parser inaccessible; deployed public terms asset fetched below."
+      },
+      {
+        "url": "https://www.trydojo.io/assets/terms-of-service-CY8GNA2M.js",
+        "method": "Python urllib.request.urlopen, public HTTPS GET",
+        "http_status": 200,
+        "bytes": 13580,
+        "sha256": "faf6a9bcc84a13d88e49b7332fdb0f63236cd4486959acd7a4b21f02f9fab50c",
+        "result": "Byte hash matches retained prior review. Owner retains original content; service-use/display/distribution grant present. No authenticated event or Marketplace terms verification."
+      }
+    ],
+    "remaining_conditions": [
+      "No original-code OSS license or new distribution grant selected; user retains proprietary strategy.",
+      "Owner must approve exact external publication and organizer/Marketplace grants.",
+      "Windows/Office entitlement and font/media rights are not independently certified.",
+      "Original Zira video rights remain unconfirmed; previous final package uses ElevenLabs replacement.",
+      "No full human listening claim; prior automated media checks are separate from license evidence."
+    ]
+  },
+  "checks": [
+    {
+      "command": ".venv/Scripts/python.exe scripts/check_repository_docs.py",
+      "exit_code": 0,
+      "result": {
+        "status": "PASS",
+        "markdown_count": 12,
+        "markdown": [
+          "AGENTS.md",
+          "docs/ARCHITECTURE.md",
+          "docs/DEMO_SCENARIOS.md",
+          "docs/DEVELOPMENT.md",
+          "docs/HACKATHON.md",
+          "HACKATHON_PROGRESS.md",
+          "presentation/t08/video/REMOTION_LICENSE.md",
+          "PUBLIC_BASELINE.md",
+          "README.md",
+          "THIRD_PARTY_NOTICES.md",
+          "web/DESIGN.md",
+          "web/PRODUCT.md"
+        ],
+        "local_links_checked": 80,
+        "original_records_verified": 53
+      }
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q tests/test_release_package.py --junitxml=artifacts/t095/package-tests.xml",
+      "exit_code": 0,
+      "passed": 9,
+      "skipped": 1,
+      "skip_reason": "Windows account cannot create symbolic links; not counted as pass."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "t09_package.check_text across all tracked files plus bounded Slack/Google/JWT/home-path pattern checks",
+      "files": 151,
+      "findings": [],
+      "reviewed_false_positives": [
+        "C:/Users/private in scripts/t09_package.py and tests/test_interfaces.py is the unchanged fictional traversal-rejection fixture, not an operator path. Initial expanded scanner stopped; rerun excludes only that reviewed literal."
+      ],
+      "limits": "High-confidence pattern scan; not a universal secret certification."
+    },
+    {
+      "command": "git ls-remote --heads --tags origin",
+      "exit_code": 1,
+      "reason": "No configured remote named origin; no external change."
+    },
+    {
+      "command": "git ls-remote --heads --tags https://github.com/MiguelAngelAI/flowtrace-ai-dojo-2026.git",
+      "exit_code": 0,
+      "refs": {
+        "refs/heads/main": "8fd506fccaa617f0dd47f9db4d455c5e695f044d"
+      }
+    }
+  ],
+  "postcommit_package_verification": {
+    "status": "Run after commit; not claimed by this precommit manifest.",
+    "output": "artifacts/t09/flowtrace-t095-final.zip",
+    "media_selection": "docs/evidence/T09_4_PACKAGE_MEDIA.json",
+    "results": [
+      "artifacts/t09/flowtrace-t095-final.verification.json",
+      "artifacts/t09/flowtrace-t095-final.audit.json",
+      "artifacts/t095/package-smoke-results.json"
+    ]
+  },
+  "not_run_in_this_audit": [
+    "Fresh dependency installation",
+    "Frontend build or browser journeys",
+    "Video rendering or human listening",
+    "Private backup inspection",
+    "Publication or submission"
+  ]
+}

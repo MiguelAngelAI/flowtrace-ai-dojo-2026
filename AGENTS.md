@@ -1,8 +1,7 @@
 # Engineering instructions
 
-FlowTrace AI is the confirmed product name. Work only on the user's selected task;
-do not automatically advance into new features or a release. Inspect Git status
-first and preserve unrelated changes.
+Work only on the user's selected task. Inspect Git status first and preserve
+unrelated changes. Do not automatically start new features or a release.
 This competitive worktree is independent of the private pre-event prototype:
 do not access or change that prototype, its backups, another repository or main.
 
@@ -15,11 +14,9 @@ do not access or change that prototype, its backups, another repository or main.
 - `tests/`, `web/tests/`, `web/e2e/`: regression tests; `scripts/`: local verification.
 - `presentation/t08/`: isolated video/deck source, not application dependencies.
 
-Read [ARCHITECTURE](docs/ARCHITECTURE.md) for affected semantics and
-[DEVELOPMENT](docs/DEVELOPMENT.md) for commands. Read [HACKATHON](docs/HACKATHON.md)
-for scope, history and release work. Original planning and task records are
-losslessly archived; they are historical evidence, not permission to implement
-deferred work.
+Use [ARCHITECTURE](docs/ARCHITECTURE.md) for affected semantics,
+[DEVELOPMENT](docs/DEVELOPMENT.md) for commands and [HACKATHON](docs/HACKATHON.md)
+for release history. Archived plans do not authorize deferred implementation.
 
 ## Architecture and security
 
@@ -61,9 +58,9 @@ Keep source and generated schemas consistent. Do not add dependencies or scaffol
 application code for a documentation-only change.
 
 Record material work in `docs/HACKATHON.md` and its evidence manifest, with task,
-America/Costa_Rica time, actual commands/results, failures and limits. Keep
-`HACKATHON_PROGRESS.md` as the entry-point pointer. Preserve original evidence;
-use new output directories and do not rewrite timestamps or existing Git history.
+America/Costa_Rica time, actual commands/results, failures and limits. Preserve
+original evidence and compatibility entry points; use new output directories
+and do not rewrite timestamps or existing Git history.
 Never claim checks, publication or fixes without observed results; mark unrun
 checks NOT RUN. Local commits require completed relevant checks and authorized
 scope. Push, main integration, deployment, licensing decisions, media hosting and

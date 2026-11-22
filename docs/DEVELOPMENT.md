@@ -167,11 +167,13 @@ config only in a fresh output environment when benchmarking again.
 
 ## Presentation source and package rebuild
 
-The accepted MP4, PowerPoint/PDF, subtitles, screenshots and their exact hashes are
-identified by [T08_VERIFICATION.json](evidence/T08_VERIFICATION.json). Do not
-regenerate accepted assets merely to rebuild a submission ZIP. New narration or
-captures require a new review and hash manifest. Distribution is subject to
-[third-party and narration decisions](../THIRD_PARTY_NOTICES.md).
+The approved public MP4, PowerPoint/PDF and subtitles are recorded in
+[T09_3_MEDIA.json](evidence/T09_3_MEDIA.json); their package paths and exact hashes
+are selected by [T09_4_PACKAGE_MEDIA.json](evidence/T09_4_PACKAGE_MEDIA.json).
+[T08_VERIFICATION.json](evidence/T08_VERIFICATION.json) preserves the original
+rehearsals and captures. Do not regenerate accepted assets merely to rebuild a
+submission ZIP. New narration or captures require a new review and hash manifest.
+Distribution is subject to [third-party and narration decisions](../THIRD_PARTY_NOTICES.md).
 
 Video source is in `presentation/t08/video/`; its dependencies are isolated from
 the application. Use `npm.cmd ci` and `npm.cmd run lint` there. Preview with
@@ -189,7 +191,8 @@ accepts authorized per-scene audio/alignment responses and creates a separate
 candidate. Use `--timing-format transcript` for the actual MCP/Scribe MP3 and
 word-timing files. It cannot authenticate, generate speech or certify voice rights.
 Run it with `--help` for the required paths. Current narration uses
-`public/audio-elevenlabs`; the legacy helper rejects these scenes before writing.
+`public/audio-elevenlabs` for scenes 01–09 and `public/audio-public` for the revised
+closing scene 10; the legacy helper rejects both directories before writing.
 Original Zira files and private
 provider responses stay outside Git and the reviewer ZIP. A rerender requires
 the actual local capture/audio assets, not just the source checkout.
@@ -199,12 +202,12 @@ run from root, choosing a fresh output:
 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File presentation/t08/deck/build.ps1 -CaptureDir artifacts/t08/captures/final/run-1 -OutputDir artifacts/t08/deck/rebuild-1`.
 Use its [package verifier](../presentation/t08/deck/verify_package.py) and inspect
 all rendered slides, editable text, notes and screenshot hashes. Do not replace
-the accepted v5 PPTX/PDF without a new evidence record.
+the approved T09.3 PPTX/PDF without a new evidence record.
 
 To package a validated local commit with available accepted local assets:
 
 ```powershell
-.venv/Scripts/python.exe scripts/t09_package.py --ref HEAD --media-manifest docs/evidence/T09_2_MEDIA.json --output artifacts/t09/new-review-name
+.venv/Scripts/python.exe scripts/t09_package.py --ref HEAD --media-manifest docs/evidence/T09_4_PACKAGE_MEDIA.json --output artifacts/t09/new-review-name
 ```
 
 The packager refuses existing outputs, checks source/accepted asset hashes,

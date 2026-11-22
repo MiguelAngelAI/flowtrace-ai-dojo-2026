@@ -74,8 +74,8 @@ distribution intent and provider discovery without altering that historical revi
 |---|---|
 | FlowTrace AI original code | Proprietary strategy requested; approve any specific evaluation/distribution grant after reviewing organizer requirements. No OSS license added. |
 | Remotion eligibility | Owner reports being the sole developer; individual use fits the retained 4.0.545 license. A different distributing entity would require its own eligibility check. |
-| Zira narration | No authoritative grant for public distribution of this exact desktop voice output has been established; clear or replace it before hosting the MP4. |
-| ElevenLabs replacement | Active Starter tier verified through official OAuth MCP at generation; ten stock River takes generated under the reviewed paid-use terms. Publication approval remains separate. |
+| Legacy Zira narration | Excluded from the current reviewer package. Public redistribution rights remain unverified; establish them before reusing the original T08 voice output. |
+| ElevenLabs replacement | Active Starter tier verified through official OAuth MCP at T09.2 generation. The final video uses nine original River takes and the T09.3 replacement closing. Publication approval remains separate. |
 | Windows/Office | Confirm installed entitlements cover intended use; successful export/activation is not an entitlement audit. |
 | Marketplace | Confirm actual delivery type, organizer/seller terms and the rights needed for submission/public listing. |
 
@@ -133,25 +133,30 @@ submitting; this review accepts no agreement on the owner's behalf.
 
 ## ElevenLabs narration clearance
 
-The official [hosted MCP](https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp)
-supports scoped OAuth, including speech generation. No matching connected tool,
-configured MCP or API credential was found at initial inspection. The owner then
-completed OAuth through the installed Codex CLI; the official MCP connection
-provided account usage, stock voices, speech generation and word-timed transcription.
-No API key was copied into source, command arguments or Git.
+The release workflow used the official
+[hosted MCP](https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp) with OAuth
+for account verification, stock voices, speech generation and word-timed
+transcription. No API key was copied into source, command arguments or Git.
 
 [ElevenLabs terms](https://elevenlabs.io/terms-of-use) distinguish free
 non-commercial use from paid subscription commercial use, subject to other policies
 and voice-specific rights. On November 22, the account reported active **Starter**
-before and after generation. The selected premade voice was **River**
+before and after the T09.2 generation. The selected premade voice was **River**
 (`SAz9YHcvj6GT2YYXdXww`), using `eleven_multilingual_v2`; no voice was cloned.
-Ten takes and Scribe v1 transcription used 2,631 of 40,000 included credits,
-with no reported overage. This meets the reviewed paid-subscription commercial-use
+The T09.2 run generated ten takes and used Scribe v1 transcription, consuming
+2,631 of 40,000 included credits with no reported overage. The
+[T09.2 verification](docs/evidence/T09_2_VERIFICATION.json) retains the paid-tier
+and usage evidence. T09.3 generated one replacement closing take with the same
+voice and model, recording 154 additional credits; no separate account-tier
+check is recorded for that replacement. The final video uses nine original
+takes plus that replacement; its
+[T09.3 media record](docs/evidence/T09_3_MEDIA.json) preserves the generation and
+verification details. The observed paid tier meets the reviewed commercial-use
 condition; it is not blanket clearance for unrelated content or platform terms.
 
 The release evidence records provider/model/voice/date, usage and audio hashes.
 Private account identifiers, temporary download URLs, OAuth credentials and raw
-provider responses stay out of Git and the reviewer ZIP. The first estimate-only
-call unexpectedly created a provider draft, without generating audio or reporting
-a charge; it was left intact. Final media verification and publication boundaries
-are in [the release record](docs/HACKATHON.md#t092--release-polish).
+provider responses stay out of Git and the reviewer ZIP. The T09.2 verification
+retains the initial connection and unused provider-draft history. Current media
+verification and publication boundaries are in
+[the release record](docs/HACKATHON.md#t093--public-video-polish).
