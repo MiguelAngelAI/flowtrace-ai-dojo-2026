@@ -1,5 +1,7 @@
 # FlowTrace AI — planning preview
 
+**T07 event update, 2026-11-21:** local P0 release gates pass with 299 backend tests, 8 frontend unit tests, 25 actual Chromium tests, clean locked setup, security corrections and measured performance. See [release results and limits](docs/T07_RELEASE_READINESS.md). Main remains unchanged. Public deployment/submission and T08/T09 are not started; older notices below are historical snapshots.
+
 **T06 event update, 2026-11-21:** the bundled Orders, Payments and Inventory services now execute failing and corrected ASGI runs, import actual captures through REST, and produce a separate sandbox verification report. Real MCP and Chromium checks preserve evidence parity and imported `not_tested` semantics. See [execution, verification and limits](docs/T06_EXECUTED_DEMO.md). Main is unchanged; T07 has not started. Older notices below are historical snapshots.
 
 **T05 event update, 2026-11-21:** the standalone Next.js workspace consumes the shared REST engine with import, transaction graph, findings, exact evidence and Understand It. See [setup, real browser verification and limitations](docs/T05_WORKSPACE.md). Main remains unchanged. T06 has not started; older notices below are historical snapshots.

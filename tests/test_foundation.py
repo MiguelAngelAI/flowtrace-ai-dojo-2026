@@ -338,3 +338,27 @@ def test_openapi30_reference_siblings_follow_reference_object_semantics():
     doc=document({"type":"string"},"3.0.3")
     doc["paths"]["/payments"]["post"]["requestBody"]["content"]["application/json"]["schema"]["maxLength"]=1
     assert analyze_operation(source(observation("long")),source(doc,"contract")).outcome=="no_issues_in_supported_checks"
+
+
+@pytest.mark.parametrize("version", ["3.0.3", "3.1.0"])
+def test_default_annotation_never_executes_unsupported_regex(version):
+    result = analyze("x", {"type": "string", "pattern": "(a+)+$", "default": "a" * 100 + "!"}, version=version)
+    assert result.outcome == "insufficient_evidence"
+
+
+def test_template_matching_has_no_backtracking():
+    from flowtrace.domain.routes import route_matches
+    assert not route_matches("/" + "a" * 1000, "/{a}{b}{c}{d}{e}{f}{g}{h}Z")
+    assert route_matches("/abcdefghiZ", "/{a}{b}{c}{d}{e}{f}{g}{h}Z")
+    assert route_matches("/files/a.json", "/files/{id}.json")
+    assert not route_matches("/files/.json", "/files/{id}.json")
+
+
+def test_incomplete_private_key_is_redacted_without_suffix_rescans():
+    from flowtrace.adapters.redaction import text
+    assert text("prefix " + "-----BEGIN PRIVATE KEY-----" * 10000) == "prefix [REDACTED]"
+
+
+def test_many_complete_private_keys_are_redacted():
+    from flowtrace.adapters.redaction import text
+    assert text("-----BEGIN PRIVATE KEY-----x-----END PRIVATE KEY-----" * 10000) == "[REDACTED]" * 10000

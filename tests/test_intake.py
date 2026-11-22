@@ -141,7 +141,7 @@ def test_revision_immutability_and_real_process_restart(context):
 def test_atomic_rollback_after_snapshot_insert(context, monkeypatch):
     service, case = context
     imported(context)
-    before = service.store.path.read_bytes()
+    before = Path(service.store.path).read_bytes()
     write = service.store.write_snapshot
     def fail(*args):
         write(*args)
@@ -150,7 +150,7 @@ def test_atomic_rollback_after_snapshot_insert(context, monkeypatch):
     with pytest.raises(sqlite3.IntegrityError):
         imported(context, canonical([event(request_id="different")]), base=1)
     assert service.get_case(case)["revision"] == 1
-    assert service.store.path.read_bytes() == before
+    assert Path(service.store.path).read_bytes() == before
     assert_error("NOT_FOUND", lambda: service.get_case(case, 2))
 
 
@@ -446,7 +446,7 @@ def test_large_multipart_never_spools_raw_secret(tmp_path, monkeypatch):
     body, headers = multipart(manifest().model_dump(mode="json"), [("f","large.json",canonical([record]))])
     status, result = call(app, "POST", f"/api/v1/investigations/{case}/imports", body, headers)
     assert status == 200, result
-    assert b"SYNTHETIC_LARGE_SECRET" not in service.store.path.read_bytes()
+    assert b"SYNTHETIC_LARGE_SECRET" not in Path(service.store.path).read_bytes()
 
 
 def test_chunked_limit_without_content_length(tmp_path):
@@ -560,3 +560,12 @@ def test_t01_valid_persisted_control(context):
     imported(context,CONTRACT.read_bytes(),kind="openapi_json",base=1)
     result=analyze_operation(*service.operation_inputs(case,2,service.events(case,2)[0]["id"]))
     assert result.outcome == "no_issues_in_supported_checks"
+
+
+def test_secret_bearing_redaction_pointer_is_rejected_before_persistence(context):
+    service, case = context
+    secret = "SYNTHETIC_METADATA_SECRET"
+    with pytest.raises(IntakeError):
+        imported(context, redact_pointers=("/token=" + secret,))
+    assert service.get_case(case)["revision"] == 0
+    assert secret.encode() not in Path(service.store.path).read_bytes()

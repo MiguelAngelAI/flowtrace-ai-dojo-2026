@@ -1,6 +1,7 @@
 """Pure single-operation analysis over explicitly supplied immutable JSON bytes."""
+from flowtrace.domain.routes import route_matches
 from flowtrace.adapters.evidence import InputError, JsonDocument, identifier, pointer
-from flowtrace.adapters.openapi import prepare_contract, payload_errors, unsupported_keywords, UnsupportedDialect
+from flowtrace.adapters.openapi import prepare_contract, payload_errors, unsupported_keywords, UnsupportedDialect, ContractPreparation
 from flowtrace.domain.models import (
     EventInput, CanonicalEvent, HTTPObservation, ServiceBinding, Finding,
     Assertion, Coverage, OperationAnalysis,
@@ -8,7 +9,7 @@ from flowtrace.domain.models import (
 import re
 
 
-def analyze_operation(observation: JsonDocument, contract: JsonDocument | None) -> OperationAnalysis:
+def analyze_operation(observation: JsonDocument, contract: JsonDocument | None, *, contracts: ContractPreparation | None = None) -> OperationAnalysis:
     """No I/O, clock, model, fixture IDs, persistence or request execution."""
     try:
         observed = EventInput.model_validate_json(observation.raw)
@@ -61,7 +62,7 @@ def analyze_operation(observation: JsonDocument, contract: JsonDocument | None) 
     if (contract.service, contract.environment) != (observation.service, observation.environment):
         return result("not_evaluated", "Selected contract binding does not match observation")
     try:
-        prepared = prepare_contract(contract)
+        prepared = contracts.get(contract) if contracts is not None else prepare_contract(contract)
     except UnsupportedDialect:
         add(contract.evidence())
         return result("unsupported", "Selected contract declares an unsupported custom dialect")
@@ -84,9 +85,7 @@ def analyze_operation(observation: JsonDocument, contract: JsonDocument | None) 
         for template in paths:
             if template.startswith("x-"):
                 continue
-            parts = re.split(r"(\{[^{}]+\})", template)
-            pattern = "".join("[^/]+" if x.startswith("{") and x.endswith("}") else re.escape(x) for x in parts)
-            if re.fullmatch(pattern, http.path):
+            if route_matches(http.path, template):
                 matches.append(template)
     if len(matches) != 1:
         return result("not_evaluated", "No unique applicable operation")

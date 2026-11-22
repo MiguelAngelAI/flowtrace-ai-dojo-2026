@@ -6,7 +6,17 @@ from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHand
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from mcp.server import MCPServer
+from mcp.types import CallToolResult, TextContent
 from flowtrace.domain.transport import Envelope, LoadRequest, InvestigateRequest, EvidenceRequest
+
+class SafeMCPServer(MCPServer):
+    async def call_tool(self, name, arguments, context=None):
+        try:
+            return await super().call_tool(name, arguments, context)
+        except Exception:
+            # SDK validation errors can contain rejected input. Never echo it.
+            return CallToolResult(content=[TextContent(type="text", text="INVALID_INPUT_OR_TOOL_FAILURE")], is_error=True)
+
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
@@ -33,7 +43,7 @@ class Backend:
             return Envelope(request_id=uuid.uuid4().hex,error="BACKEND_UNAVAILABLE")
 
 def create_server(backend):
-    server=MCPServer("FlowTrace local investigation")
+    server=SafeMCPServer("FlowTrace local investigation")
     @server.tool()
     def load_investigation(request:LoadRequest)->Envelope:
         """Load an allowlisted synthetic bundle or inspect an existing case/revision/catalog."""

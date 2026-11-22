@@ -1,0 +1,912 @@
+{
+  "task": "T07",
+  "status": "PASS",
+  "recorded_at": "2026-11-21T19:11:23.542153-06:00",
+  "timezone": "America/Costa_Rica",
+  "base_commit": "5c65b9ee77d9c9cb330a4ed28672e46721e171e5",
+  "candidate_identity": "Commit containing this record; accompanying final commit report and local RELEASE_CANDIDATE.json bind its exact SHA. Tested source hashes below avoid a self-referential commit hash.",
+  "branch": "codex/event-20261120",
+  "main_unchanged": "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+  "environment": {
+    "os": "Windows 11 10.0.26200 x64",
+    "cpu": "AMD Ryzen 5 3600, 6 cores / 12 logical processors",
+    "physical_memory_bytes": 34267357184,
+    "python": "3.12.6",
+    "node": "22.20.0",
+    "npm": "10.9.3",
+    "git": "2.51.0.windows.2",
+    "mcp": "2.3.0",
+    "chromium": "159.0.8154.6"
+  },
+  "commands": [
+    {
+      "command": [
+        "./.venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "--disable-pip-version-check",
+        "install",
+        "--no-deps",
+        "--no-build-isolation",
+        "."
+      ],
+      "started_at": "2026-11-21T19:07:21.115625-06:00",
+      "seconds": 5.234,
+      "exit_code": 0,
+      "log_sha256": "6894805557bd60b115696a5ce258614e496c4a65a50e3e20af91e1724aef764c"
+    },
+    {
+      "command": [
+        "./.venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "started_at": "2026-11-21T19:07:26.342519-06:00",
+      "seconds": 1.063,
+      "exit_code": 0,
+      "log_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "command": [
+        "./.venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=artifacts/t07-pytest.xml"
+      ],
+      "started_at": "2026-11-21T19:07:27.407986-06:00",
+      "seconds": 53.046,
+      "exit_code": 0,
+      "log_sha256": "5c619a3fe218863ccf1652eebce6064f6c1757223b8ebc3242920de5a71a91ab"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "schemas:check"
+      ],
+      "started_at": "2026-11-21T19:08:20.447648-06:00",
+      "seconds": 1.797,
+      "exit_code": 0,
+      "log_sha256": "4bb4c34a7b0db71814052941dd2c1ddcf407f0fa73b7d31fc508e299d1f6c0d7"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "typecheck"
+      ],
+      "started_at": "2026-11-21T19:08:22.254523-06:00",
+      "seconds": 4.797,
+      "exit_code": 0,
+      "log_sha256": "28b8fd2f42f8540c0e672f17737f3b71468613f29b5c6b5e84335676024b247a"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "test:unit"
+      ],
+      "started_at": "2026-11-21T19:08:27.057220-06:00",
+      "seconds": 1.422,
+      "exit_code": 0,
+      "log_sha256": "25c69f5dbaedc1638079fd71101a6e59e4db4a464d6b7f3edbe5b55222414afb"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "build"
+      ],
+      "started_at": "2026-11-21T19:08:28.483238-06:00",
+      "seconds": 21.922,
+      "exit_code": 0,
+      "log_sha256": "58b6849e6b7f0348ea1252c030a5648603692a36d3cec6851cec6f584618921b"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "test:e2e"
+      ],
+      "started_at": "2026-11-21T19:08:50.411748-06:00",
+      "seconds": 52.375,
+      "exit_code": 0,
+      "log_sha256": "7bff3daf5b8acda08dbc5b1198c90fe3ace3c63717c867716a988d52e113f430"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "test:e2e",
+        "--",
+        "--config=playwright.t06.config.ts"
+      ],
+      "started_at": "2026-11-21T19:09:42.791263-06:00",
+      "seconds": 12.485,
+      "exit_code": 0,
+      "log_sha256": "afcd4c46e2052d7ea2c3afa936ab340981546a8c06f8cd3451677eff4121f730"
+    },
+    {
+      "command": [
+        "./.venv/Scripts/python.exe",
+        "-m",
+        "flowtrace.demo.run",
+        "--run-id",
+        "t07-release"
+      ],
+      "started_at": "2026-11-21T19:09:55.285140-06:00",
+      "seconds": 2.312,
+      "exit_code": 0,
+      "log_sha256": "64f38c0d6d8fe3dde32ba65effde8939b252563b098d0e2e69321d393d929f6d"
+    },
+    {
+      "command": [
+        "./.venv/Scripts/python.exe",
+        "scripts/t07_performance.py"
+      ],
+      "started_at": "2026-11-21T19:09:57.602507-06:00",
+      "seconds": 20.297,
+      "exit_code": 0,
+      "log_sha256": "a220e675f57185f4b788ff6ef640699ba3ba984f7994d8f493296f0b242cc226"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "run",
+        "test:e2e",
+        "--",
+        "--config=playwright.t07.config.ts"
+      ],
+      "started_at": "2026-11-21T19:10:17.891846-06:00",
+      "seconds": 9.984,
+      "exit_code": 0,
+      "log_sha256": "39a322965403c2ef6cb78d9f798023e261e661dea30e7844abdb98c926f45984"
+    },
+    {
+      "command": [
+        "./.venv/Scripts/python.exe",
+        "scripts/t07_performance.py"
+      ],
+      "started_at": "2026-11-21T19:13:34.849858-06:00",
+      "seconds": 17.953,
+      "exit_code": 0,
+      "log_sha256": "1c6a9881466ca6417612c00f409c0082aa7398e11c182ea32166e35a8e270d76",
+      "note": "Final benchmark adds nonzero exit on failed timing gate; earlier successful run is retained above."
+    }
+  ],
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "299",
+    "time": "51.356",
+    "timestamp": "2026-11-21T19:07:28.375658-06:00"
+  },
+  "frontend_units": {
+    "passed": 8,
+    "skipped": 0
+  },
+  "browser_suites": {
+    "regression": {
+      "startTime": "2026-11-22T01:08:52.143Z",
+      "duration": 50495.387,
+      "expected": 22,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "executed_demo": {
+      "startTime": "2026-11-22T01:09:44.650Z",
+      "duration": 10540.037,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "performance": {
+      "startTime": "2026-11-22T01:10:19.662Z",
+      "duration": 8158.677,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "performance": {
+    "environment": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "events": 5000,
+    "transactions": 250,
+    "events_per_transaction": 20,
+    "upload_bytes": 1883748,
+    "runs": [
+      {
+        "iteration": 1,
+        "import_seconds": 2.0363649999999325,
+        "analysis_seconds": 3.0265420000014274,
+        "total_seconds": 5.06290700000136,
+        "cpu_seconds": 4.84375,
+        "nodes": 20,
+        "under_10_seconds": true
+      },
+      {
+        "iteration": 2,
+        "import_seconds": 2.2548021000002336,
+        "analysis_seconds": 3.140259399999195,
+        "total_seconds": 5.395061499999429,
+        "cpu_seconds": 5.140625,
+        "nodes": 20,
+        "under_10_seconds": true
+      },
+      {
+        "iteration": 3,
+        "import_seconds": 2.393739099999948,
+        "analysis_seconds": 3.1106994999991002,
+        "total_seconds": 5.504438599999048,
+        "cpu_seconds": 5.234375,
+        "nodes": 20,
+        "under_10_seconds": true
+      }
+    ],
+    "database_bytes_after_four_cases": 15204352,
+    "limitations": [
+      "Single warmed process; no concurrency/load test",
+      "No per-process memory sampling; CPU time and resulting database bytes recorded"
+    ]
+  },
+  "render": {
+    "nodes": 200,
+    "browser": "159.0.8154.6",
+    "response_ms": 419.71490000000017,
+    "render_after_response_ms": 516.3292999999999,
+    "click_to_render_ms": 936.0442,
+    "keyboard_evidence": true,
+    "under_2_seconds": true
+  },
+  "dependency_audit": {
+    "python": [
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "click",
+        "version": "8.5.1",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "colorama",
+        "version": "0.4.6",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "cryptography",
+        "version": "50.0.2",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "httpcore2",
+        "version": "2.16.2",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "httpx2",
+        "version": "2.16.2",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "idna",
+        "version": "3.20",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "jsonschema-path",
+        "version": "0.5.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "lazy-object-proxy",
+        "version": "1.13.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "mcp",
+        "version": "2.3.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "mcp-types",
+        "version": "2.3.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "openapi-schema-validator",
+        "version": "0.9.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "openapi-spec-validator",
+        "version": "0.9.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.45.2",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "packaging",
+        "version": "26.3",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "pathable",
+        "version": "0.6.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "pydantic-settings",
+        "version": "2.16.3",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "PyJWT",
+        "version": "2.15.1",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "python-dotenv",
+        "version": "1.2.4",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.34",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "pywin32",
+        "version": "312",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "PyYAML",
+        "version": "6.0.4",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "rfc3339-validator",
+        "version": "0.1.4",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.9.1",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "setuptools",
+        "version": "84.2.1",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "six",
+        "version": "1.17.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "sse-starlette",
+        "version": "3.7.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "truststore",
+        "version": "0.10.5",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.54.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      },
+      {
+        "name": "fastapi",
+        "version": "0.165.0",
+        "locked_hash_matches_registry": true,
+        "vulnerabilities": []
+      }
+    ],
+    "httpx2": {
+      "name": "httpx2",
+      "version": "2.16.2",
+      "project_urls": [
+        "Changelog, https://github.com/pydantic/httpx2/blob/main/src/httpx2/CHANGELOG.md",
+        "Homepage, https://github.com/pydantic/httpx2",
+        "Source, https://github.com/pydantic/httpx2"
+      ],
+      "requires": [
+        "anyio>=4.10; sys_platform != 'emscripten'",
+        "httpcore2==2.16.2; sys_platform != 'emscripten'",
+        "httpx2-jsfetch; sys_platform == 'emscripten' and python_version >= '3.12'",
+        "idna>=3.18",
+        "truststore>=0.10; sys_platform != 'emscripten'",
+        "typing-extensions>=4.5.0; python_version < '3.13'",
+        "brotli>=1.2.0; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+        "brotlicffi>=1.2.0.2; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+        "click>=8.4.2; extra == 'cli'",
+        "pygments==2.*; extra == 'cli'",
+        "rich<16,>=10; extra == 'cli'",
+        "h2<5,>=3; extra == 'http2'",
+        "socksio==1.*; extra == 'socks'",
+        "wsproto>=1.2; extra == 'ws'",
+        "backports-zstd>=1.0.0; (python_version <= '3.13') and extra == 'zstd'"
+      ],
+      "direct_url": null,
+      "wheel_sha256": "f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5",
+      "installed_files_equal_locked_wheel": 32,
+      "registry_url": "https://pypi.org/pypi/httpx2/2.16.2/json"
+    },
+    "npm": {
+      "auditReportVersion": 2,
+      "vulnerabilities": {},
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependencies": {
+          "prod": 49,
+          "dev": 66,
+          "optional": 67,
+          "peer": 0,
+          "peerOptional": 0,
+          "total": 152
+        }
+      }
+    },
+    "fresh_downloaded_wheels_match_tested_wheels": 48,
+    "lock_changed": false
+  },
+  "security_scan": {
+    "files_scanned": 136,
+    "rules": {
+      "private_key": "-----BEGIN (?:[A-Z ]+)?PRIVATE KEY-----",
+      "github_token": "\\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\\b",
+      "aws_key": "\\b(?:AKIA|ASIA)[0-9A-Z]{16}\\b",
+      "openai_key": "\\bsk-(?:proj-)?[A-Za-z0-9_-]{24,}\\b",
+      "local_user_path": "(?i)[A-Z]:[\\\\/]+Users[\\\\/]+[^\\s`\"<>]+",
+      "credential_literal": "(?i)(?:password|api_key|access_token|client_secret)\\s*[:=]\\s*[\"'][^\"'\\r\\n]{12,}[\"']"
+    },
+    "hits": [
+      {
+        "file": "tests/test_foundation.py",
+        "line": 359,
+        "rule": "private_key"
+      },
+      {
+        "file": "tests/test_foundation.py",
+        "line": 364,
+        "rule": "private_key"
+      },
+      {
+        "file": "tests/test_interfaces.py",
+        "line": 32,
+        "rule": "local_user_path"
+      }
+    ],
+    "sensitive_artifacts": [],
+    "review": "Three hits manually reviewed: two deliberately synthetic PEM marker tests and one hostile fictional path test. No production credentials or customer data found in reviewed candidate. Pattern scan is not universal detection."
+  },
+  "installed_python_sources_equal_candidate": 28,
+  "tested_source_sha256": {
+    "backend/flowtrace/__init__.py": "b1cf19f02ba3ddb11aaeb33ff50da6e5aa2c9a0e639a3600b8bc812a6b7ad949",
+    "backend/flowtrace/adapters/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/flowtrace/adapters/evidence.py": "dc9b7066fba0ce737b1c6a3f1218a24d9528b18e64abc4fb7b28216e42e14c51",
+    "backend/flowtrace/adapters/intake.py": "c349bade7a814c53d9be7b76461e161ca6994aa476c7e1eaeebe58a364ae7aeb",
+    "backend/flowtrace/adapters/openapi.py": "721d68e853cf0f57152d0a323f668ae97f7cf336f0f63c8e31b7097a046ebc0a",
+    "backend/flowtrace/adapters/redaction.py": "452b2a8d70dc2362d4f2a1e0a60b715b858bf445a0f6126fcc99ccefc2e514e2",
+    "backend/flowtrace/adapters/sqlite.py": "dc1a80b7654302d4d80199b95e021ef8cf087d35d4b13719b9fa734651718c01",
+    "backend/flowtrace/api/__init__.py": "0f53ac96d01d10d78aa696441c29bb3ea85c6fdd71bb903ae908421736eb6c0d",
+    "backend/flowtrace/api/app.py": "9753c4bc5f6e03bea4f33f3ba1f10fd7379bc3c33f29ca0a071794795c2336d6",
+    "backend/flowtrace/application/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/flowtrace/application/analyze.py": "ca3fa438f909a6a9f855a77777b8be7d9cb1b54b19cfdb280f63abbfd4bcc729",
+    "backend/flowtrace/application/bundles.py": "bbccdb87449484aecdf49a5c884da1c5588484917564c187856967d37fcb38c0",
+    "backend/flowtrace/application/intake.py": "08a155e54a02d0f32c3633439df90c408a22ff5b59d308d261af78a1f77b7c6d",
+    "backend/flowtrace/application/transactions.py": "123592bd8705bd05ccbca2637adba7575b8be19d349499c08a436eab6519cf48",
+    "backend/flowtrace/demo/__init__.py": "095bd85b4ea97288b0741d9ad46b7e2dd6a5f9f9d6f5bb4221d2b82c8298ac77",
+    "backend/flowtrace/demo/contracts.py": "beb97077e58f8b213d0fdc669540c0972e6a5b1b870c592fb8ad0573f698b826",
+    "backend/flowtrace/demo/intake.py": "c4b993a3cbcec244674f298e5206e6d89d1bcc02b19788e0cfd4468eb4ea2f86",
+    "backend/flowtrace/demo/run.py": "0e57447059d4c56c5c98bbd0745e02158b1ea59f41c6f059a00925ca81dcbc41",
+    "backend/flowtrace/demo/sandbox.py": "813283856e178a8243737568d2913596d704584562d411c598a8428e5e8ec8a8",
+    "backend/flowtrace/domain/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/flowtrace/domain/correlation.py": "46acbd5a7a129a912c626bde523f5cad9c53252b0c797b3df526a58cf30cb8bb",
+    "backend/flowtrace/domain/intake.py": "7031df31bfe08b6b69c41b714dadbe115749079392d17638259eaa2e02cafc0c",
+    "backend/flowtrace/domain/models.py": "fea231791cce8f8fdcdb7c433dd2b5b07591724025edf54b963e8ef5f0709699",
+    "backend/flowtrace/domain/routes.py": "ff9bf0002ecf2ffe3ccf4a45bb3bd281956c41277fca79ea4f858381024ff630",
+    "backend/flowtrace/domain/transactions.py": "592fc9f435c54b8cf76b782e15eebcb366e129af869e88cc34ae2a875ed01016",
+    "backend/flowtrace/domain/transport.py": "c7fa5cc45de986b3888c5ec300a8a9af91715789f6e15e48386241444865276c",
+    "backend/flowtrace/mcp/__init__.py": "bcade1b5b829ac49a4092a618ce8bb6ad9498369df2d9191abe47278d39b8617",
+    "backend/flowtrace/mcp/server.py": "5fda8ca7a63932f2fc70f57ac6566667d062c242476d9a926be3b19382c1c15c",
+    "pyproject.toml": "04ef5a5bf07e529161254b9c325fa8ee61a21bb15cd3be36bcb0f20ffd5ec32a",
+    "requirements-win-py312.lock": "8fc84ec44b11702a57c61940217f4d8cc27c162cab818b668ab56189afb98873",
+    "scripts/export_web_schemas.py": "ddc018e89a0a54aba314c86da24d2e503eaa0b7ed6ff7cbca40f29695d0daafe",
+    "scripts/mcp_smoke.py": "3f8f30e7d9dcf4fd241a65088ae5e682e512c8eb8381b347ce78f86e645aa7e7",
+    "scripts/mcp_smoke_server.py": "1a277d6167eb86d0f9f41fe3d18b94ffcdda2b4dc839215e6324f5fe1ebab175",
+    "scripts/t01_demo.py": "e742c385301ab64b92ea750ecc06e2e4117c7af8e9f9ef11c70dfd493d9a150c",
+    "scripts/t05_browser_backend.py": "927e0b2f7162c7d273620bd3271b8e04f8d17a5285167f45d50868f32abcb806",
+    "scripts/t05_browser_fixtures.py": "3b151df30677598cc0138a89ceee3a4cfe1d01d04ad7a9798c1a2a9d48e34c69",
+    "scripts/t06_browser_backend.py": "9cdd2d9a900cc7b7b209b301915209ec570afb0379c6ea016899e55d96b9bce9",
+    "scripts/t07_performance.py": "6ce2c9a1483f7ada9101c03a809650ce2a317d308c4c97ee0d670c00873b2027",
+    "tests/conftest.py": "c224e57b1a0a60f81f49a045daf4aa7197fd70492ea080eb70b92fb37cc9520a",
+    "tests/fixtures/contracts/payments.openapi.json": "a1361e95754d57c42185ac1603a92adfaffc3749856c345e7f97c1087932f3d3",
+    "tests/fixtures/requests/invalid.json": "21a98e29c8976ead50a2d973b97877de6fdb599077a7643eb941fc414653d81d",
+    "tests/fixtures/requests/unknown.json": "b4fa280a20e2b389e51f79343e10e83b1d795414b205a0e1ff96043de38fc99d",
+    "tests/fixtures/requests/valid.json": "e047414201982dfd9c5c66a05461878d020eaeb55d425f59942b70188c5616a7",
+    "tests/test_demo.py": "f2bc67ae5de71f75a74fac8c7484a0dcbd3e03dfaec93a2921e1b70dbd134a14",
+    "tests/test_demo_interfaces.py": "9d69656823b43a87ee795f4fa5f204f4f37e07b9c1c4614440f936e0aa1dbcbc",
+    "tests/test_foundation.py": "baa78a81fb26828b6b5b4b15720fc72c733b0be6a0a1065a17145dbd8b47e33d",
+    "tests/test_intake.py": "f902e1c720e067bb3165fde42faae87b1aaeb190a56e126cd5f51e2d45c84d87",
+    "tests/test_interfaces.py": "387d790b5d008b1a45648e225d6da1b8a0e676f23d094b6b8cade143ba0f57c2",
+    "tests/test_mcp.py": "83ccda79a1d06b90de52550064b8530ba57d2b6c38158ae1c47d0fdcdbbf5667",
+    "tests/test_transactions.py": "e2a54f49c7d7f33844ed479d95e5d39116221584bf39356dfe69f47bc50633e5",
+    "tests/test_web_boundary.py": "7ac94a054ab42ff97be9a062009804f39f16c3542503d12074a2bc1a4e2adbe8",
+    "web/DESIGN.md": "0285ee2c433c004955d7cea3daa19b7a1902298e87cc26c9b8b1728e84a5eaf1",
+    "web/PRODUCT.md": "3d6ffb8d97e281dde778e05a14306591c6444955eaf50ae1cfef4867ccd790ae",
+    "web/app/globals.css": "a8ad314b4ade5ddba6a412fd2b8df6af646c26904e345813b3326c6e40198c2a",
+    "web/app/layout.tsx": "8313e3b520de2cfdfa3ca21f8ba660ec10557d00f91cdf93c9e58152f440c34d",
+    "web/app/page.tsx": "4e9aef9ee91fba742506e76593a7765169c50393748fec7d2ab4d07cba589ea9",
+    "web/components/evidence-inspector.tsx": "cb8a9c3f3d216f0fa9f785d5d5e133ccf6d8dcce6e8dcaf3302500f954eb03ab",
+    "web/components/flow-graph.tsx": "996c12c9c071acf33e345247a1d7e16a73fd7a773060be4d9fa55dda2b2e2706",
+    "web/components/icon.tsx": "456d04b7ea70c80c9b0c80c31eb012ada7cfa4c067f9fd929ec0c4ed9fbdb75a",
+    "web/components/intake.tsx": "787054296849973e9aeff9a10475537a935ae673fdd1a804025e5d5a2a66b2f9",
+    "web/components/investigation.tsx": "ed0e48730ec0120304308224bbdd365a9f4920bb225392f105f7fd0f77de6bd2",
+    "web/components/workspace.tsx": "0a49ec7f1b8f7c037ca762abb90494e8d3cd85f93a1faa4fc2f0a47de0063866",
+    "web/e2e/t06.spec.ts": "01f4293b32523a3ed22c8064316f8dae879a48a36f5f6885ae09296d5af53a5b",
+    "web/e2e/t07-performance.spec.ts": "234865284d6e1a9ca658e6ae7017d2d794a1be72cfc6f0be7bec3caffcc88d4a",
+    "web/e2e/workspace.spec.ts": "73a5e312c3d926e8bfe4a3e4f2c547431dff22e2da44511b7afec6ce72b8c550",
+    "web/lib/api.ts": "deaaeb557cb8f2c1363bf9d001b8a0ffb23fcf6f9976c17fbf0b4d19d7bd8957",
+    "web/lib/evidence-format.ts": "b96a3b66252255314591a48e95e931ff2a61e594818f33ad82673467e42df3f8",
+    "web/lib/generated.ts": "44c6778197f3ecb95af740ace3cb289f00286c4475b22507960052b910a885b4",
+    "web/lib/request-gate.ts": "eee53e2ea975b85f8231f1c4b25606168e31a87deee2e066c41d5e95ce4dc250",
+    "web/lib/response-validation.ts": "b47a138252150d6ab9622d6ebe969eb3cedc091e7c528ebc44e85db8e4f3f73f",
+    "web/lib/schema.json": "1673c8581a0858663dbe6cbe8c2a70b028b4b877b6cd7da6e32dc5911a180b9e",
+    "web/lib/transport.ts": "a10a6914b3039f6e41a88bc30f8a38691d2623856c00aa1d36972c6e42fdf7fc",
+    "web/lib/use-workspace.ts": "92e6b098580f1454bec23084eefd34c29e2ee0e3de3276b8ccaf631744137dd9",
+    "web/next-env.d.ts": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b",
+    "web/next.config.ts": "1ad0c23eb70c2c7f97555bf2d608a536e7306ba2883be148111f667de492357e",
+    "web/package-lock.json": "c7a27e2fa69e316d6a2efe610cf80bf16ac64bf698c314a8bc769b6cbcfa2511",
+    "web/package.json": "4fd9a3918f9cdcb66c8f6e6cacb1c8fbc0271aa71f85ea6049368849ab4ce9f1",
+    "web/playwright.config.ts": "89216a4f874d649c210dd627861c770c82d210c427c0f738403137f93f94281d",
+    "web/playwright.t06.config.ts": "25711639f961feb6e684285aa79a5d0b77f245ce7a70fa466a2641e4b532e6a2",
+    "web/playwright.t07.config.ts": "da9de510c3460e954031fc90a1141d7f599596821cef40c08c78425b3ad82da1",
+    "web/postcss.config.mjs": "a1a188221f064d964dd9958c3d48b0c23252fabbeb6099d95ee8e15c764718b0",
+    "web/scripts/generate-types.mjs": "2d4ab786273923118b2eaa6b49023a42c662f457e8fffa621bffe8f619493aa5",
+    "web/tests/api.test.ts": "96fc7c17b8c6604ed729a0840031e51d8dfd67a5ff8d6dd3c1383ae4eabd44e4",
+    "web/tests/evidence-format.test.ts": "7f652106634fcd36d4fa33a14453daca0c0ff81199b5af810d81798ca3767646",
+    "web/tests/request-gate.test.ts": "f5c0a3b500b2fde42858397365432ffed9be2f4a4ef0c6e731ff4ab47c8f161e",
+    "web/tsconfig.json": "7936710e0941d67b7ad94d3387b5ebcd3a5c526a40f1c8f5a8c1f4601ca43624"
+  },
+  "mcp": {
+    "status": "PASS",
+    "protocol": "2026-07-28",
+    "tools": [
+      "get_evidence",
+      "investigate_failure",
+      "load_investigation"
+    ],
+    "parity": true,
+    "evidence_count": 6,
+    "authentication": true,
+    "isolation": true,
+    "backend_down": true
+  },
+  "executed_demo_mcp": {
+    "executed_at": "2026-11-21T19:07:37.022568-06:00",
+    "status": "PASS",
+    "sdk": "2.3.0",
+    "protocol": "2026-07-28",
+    "tools": [
+      "get_evidence",
+      "investigate_failure",
+      "load_investigation"
+    ],
+    "cases": [
+      {
+        "scenario": "D01",
+        "investigation_id": "98e7d6b545694fd5aa1a9406850920dc",
+        "revision": 1,
+        "analysis_id": "6b82952bf34dc52df63537975189654c",
+        "evidence_count": 21,
+        "parity": true
+      },
+      {
+        "scenario": "D02",
+        "investigation_id": "c6f24cf9fc41437ea65d17c68ac9608b",
+        "revision": 1,
+        "analysis_id": "33a7a681ffd8eec54abfaeffd1198c25",
+        "evidence_count": 28,
+        "parity": true
+      }
+    ],
+    "execution_directory": "browser-cec4eddb7b524128b04ffb335f366b04",
+    "execution_report_sha256": "4968d33c9bd007118ee71694b06a6c0e9b377cb3f6bd307ea06cbcfedc2596b0"
+  },
+  "computed_edges": {
+    "D01": {
+      "scenario": "D01",
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "D02": {
+      "scenario": "D02",
+      "true_positive": 5,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "artifacts": {
+    "artifacts/t07/fresh/artifacts/t07-pytest.xml": "6a9b0da6e55d08fc71190bf26fe4e8095cdcffcba2f97cc973ebd30dc68a6414",
+    "artifacts/t07/fresh/artifacts/t07/performance.json": "5843ebd6b4fd18fbc45c1633e0c75aae7c5ebb850abc30d7263930a91668a16d",
+    "artifacts/t07/fresh/artifacts/t07/render.json": "de62ea2366ba3108163354656320fca1912744295aac363f96b6226f3c9c6836",
+    "artifacts/t07/fresh/artifacts/t07/graph-200.png": "02a8e4ee2bd045d74c9b520d2a249f9a81200537f3bbd76c361c5a2faaf6e112",
+    "artifacts/t07/fresh/artifacts/t06/t07-release/evidence/run-report.json": "46591e57b9396dce9cd9c7cbae9e81e4e42ea8263efcddce7bd96e7a6b638718"
+  },
+  "failed_attempts": [
+    "Initial relative Windows subprocess executable resolved to parent venv; initial clean claim rejected and parent editable install restored; fresh absolute interpreter used for every accepted run.",
+    "Initial JSON-array workload exceeded the 50000-node document cap; workload uses allowed JSONL without raising limits.",
+    "Unoptimized 5000-event totals: 77.557, 87.703, 87.718 seconds (failed).",
+    "Intermediate rendering-only gate passed at 518.707ms but full selection-to-render was 2452.786ms (R11 failed). Gate strengthened; repeated contract preparation profiled and removed within each request.",
+    "New performance spec had a Windows BOM encoding error in TypeScript; normalized UTF-8, then repeated typecheck/build/browser checks."
+  ],
+  "clean_setup_commands": [
+    {
+      "command": [
+        "./.venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "--disable-pip-version-check",
+        "install",
+        "--no-index",
+        "--find-links",
+        "${WORKTREE}/artifacts/t02/wheels",
+        "--require-hashes",
+        "--only-binary=:all:",
+        "-r",
+        "requirements-win-py312.lock"
+      ],
+      "started_at": "2026-11-21T18:54:22.353983-06:00",
+      "seconds": 45.703,
+      "exit_code": 0,
+      "log_sha256": "af59303168cbea8084dba6638f238f773ca24d831d33bbabb9857e04f6cbac40"
+    },
+    {
+      "command": [
+        "./.venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "--disable-pip-version-check",
+        "install",
+        "--no-deps",
+        "--no-build-isolation",
+        "."
+      ],
+      "started_at": "2026-11-21T18:55:08.066100-06:00",
+      "seconds": 5.328,
+      "exit_code": 0,
+      "log_sha256": "3036e65ab90dd6a521d647a698465450b7ce8bed62286afe34fff6ccb71c7248"
+    },
+    {
+      "command": [
+        "./.venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "started_at": "2026-11-21T18:55:13.400779-06:00",
+      "seconds": 1.875,
+      "exit_code": 0,
+      "log_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "ci",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "started_at": "2026-11-21T18:56:15.967778-06:00",
+      "seconds": 51.094,
+      "exit_code": 0,
+      "log_sha256": "87b8c24ac1d3f80c98b9d426f4da818b4297f4c1914aa82c2b5043f84769c5f4"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "web",
+        "audit",
+        "--json"
+      ],
+      "started_at": "2026-11-21T18:57:07.069549-06:00",
+      "seconds": 2.39,
+      "exit_code": 0,
+      "log_sha256": "40422363f71a5af3abff2c21a5a9e081696ac6ec7c5a1199bcc988e9723e1955"
+    }
+  ],
+  "dependency_download": {
+    "command": ".venv/Scripts/python.exe -m pip --disable-pip-version-check download --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r requirements-win-py312.lock --dest artifacts/t07/downloaded-wheels",
+    "exit_code": 0,
+    "log_sha256": "58bb0508bfb296d22b254e3333bd927e7d64600c609014d08e3fbf45e5e10bae",
+    "wheels": 48
+  },
+  "markdown_links": {
+    "checked_targets": 222,
+    "missing": 0
+  }
+}

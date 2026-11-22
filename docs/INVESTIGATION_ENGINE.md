@@ -1,5 +1,15 @@
 # Investigation Engine Specification
 
+**T07 release correction:** OpenAPI `default` is retained as a non-executed
+annotation. Contract intake validates document structure but does not execute
+payload assertions against default values; unsupported assertions such as
+`pattern` remain explicit insufficient coverage. Defaults never fill missing
+observations or establish a successful check. Path templates use non-backtracking
+segment matching with nonempty placeholders. Request-scoped contract preparation
+may be reused for identical case/revision/source/binding/bytes; every event's
+payload checks, findings and provenance still execute. No analysis result is
+cached across requests. See [release verification](T07_RELEASE_READINESS.md).
+
 **T03 event update:** [actual reconstruction semantics](T03_TRANSACTIONS.md) implement transaction selection, conservative identifier relationships, explicit candidate configuration, conditional workflow states and typed evidence-backed results. Unknown bindings, conflicting witnesses and missing observations remain explicit; request/header/query parameter validation stays outside the inherited T01 body profile. `domain/transactions.py` owns the implemented result DTOs.
 
 **T02 event update:** [implemented intake mapping](T02_INTAKE.md) adds strict manifests, normalized stored events, redaction, source/record locators, revisioned selection and persisted evidence. The one-profile supported fields and deferred mapping fields are explicit there. Single-operation T01 projections retain persisted provenance; transaction correlation remains T03.

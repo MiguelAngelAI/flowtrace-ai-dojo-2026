@@ -1,5 +1,7 @@
 # MVP Scope and Delivery Gates
 
+**T07 event update, 2026-11-21:** local P0 release gates pass with 299 backend tests, 8 frontend unit tests, 25 actual Chromium tests, clean locked setup, security corrections and measured performance. See [release results and limits](T07_RELEASE_READINESS.md). Main remains unchanged. Public deployment/submission and T08/T09 are not started; older notices below are historical snapshots.
+
 Status: the public main branch has no implementation. Pre-event T01 work is preserved separately; T02–T13 remain planned. Target: one builder, three event days, approximately 27 hours of required work plus a 2-hour optional-or-repair slot. This is an aggressive estimate, not a delivery promise. The 62h59m event window is not 63 working hours. The public event branch must satisfy T01 before starting T02; earlier private results do not satisfy that branch's gate.
 
 ## P0 — Mandatory working product

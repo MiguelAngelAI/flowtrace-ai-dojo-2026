@@ -460,3 +460,22 @@ def test_pairing_supported_identity_bases(setup,basis):
     rev=load(setup,rows,flow=False);result=setup[1].analyze(setup[2],rev,selector())
     assert len(result.graph.edges)==int(basis in ("request","span"))
     assert_provenance(setup,result)
+
+
+def test_contract_preparation_is_reused_only_within_one_analysis(setup, monkeypatch):
+    from flowtrace.adapters import openapi
+    intake, service, case = setup
+    revision = load(setup, scenario(True))
+    original = openapi.prepare_contract
+    calls = []
+    def counted(source):
+        calls.append((source.investigation_id, source.revision, source.source_id))
+        return original(source)
+    monkeypatch.setattr(openapi, "prepare_contract", counted)
+    first = service.analyze(case, revision, selector())
+    assert len(calls) == 3  # Three contracts, six actual events.
+    assert len(set(calls)) == 3
+    second = service.analyze(case, revision, selector())
+    assert len(calls) == 6  # No process-wide preparation or result cache.
+    assert first == second
+    assert_provenance(setup, second)

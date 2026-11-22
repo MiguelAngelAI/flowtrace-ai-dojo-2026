@@ -2,6 +2,7 @@
 import re
 from flowtrace.adapters.evidence import canonical
 from flowtrace.application.analyze import analyze_operation
+from flowtrace.adapters.openapi import ContractPreparation
 from flowtrace.application.intake import reference, binding, PersistedDocument
 from flowtrace.domain.intake import StoredEvent, IntakeError, Workflow
 from flowtrace.domain.models import Coverage
@@ -11,9 +12,7 @@ from flowtrace.domain.transactions import (
 )
 
 
-def route_matches(path, template):
-    parts=re.split(r"(\{[^{}]+\})",template)
-    return bool(re.fullmatch("".join("[^/]+" if p.startswith("{") and p.endswith("}") else re.escape(p) for p in parts),path))
+from flowtrace.domain.routes import route_matches
 
 
 class TransactionService:
@@ -60,6 +59,7 @@ class TransactionService:
         witness_ids={eid for u in relevant for eid in u.event_ids}
         refs.update({r.evidence_id:r for e in scoped if e.id in witness_ids for r in e.source_evidence})
         findings=[];coverage=[]
+        contracts=ContractPreparation()
         def finding(category,rule,description,affected,observed,expected=(),epistemic="unknown",detail=None):
             findings.append(ReasoningFinding(id=identity("0.3.0",rule,tuple(sorted(affected)),tuple(sorted(observed)),tuple(sorted(expected))),
                 category=category,rule_id=rule,description=description,affected_event_ids=tuple(sorted(affected)),
@@ -85,7 +85,7 @@ class TransactionService:
                     r=reference(case_id,revision,s,"");refs[r.evidence_id]=r;expected.append(r.evidence_id)
                 finding("expectation_conflict","CONTRACT_CONFLICT","Multiple applicable contracts have no explicit selection.",node.event_ids,node.evidence_ids,expected)
             if e.event_type in ("request","response"):
-                result=analyze_operation(observation,contract)
+                result=analyze_operation(observation,contract,contracts=contracts)
                 for r in result.evidence:refs[r.evidence_id]=r
                 coverage.append(EventCoverage(event_id=e.id,checks=result.coverage))
                 for f in result.findings:

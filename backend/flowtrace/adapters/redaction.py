@@ -22,7 +22,19 @@ def sensitive(key):
 
 def text(value):
     value = re.sub(r"([?&])([^=&?#]+)=([^&#]*)", lambda m: m[1] + m[2] + "=" + ("[REDACTED]" if sensitive(unquote(m[2])) else m[3]), value)
-    value = re.sub(r"(?is)-----BEGIN [^-]*PRIVATE KEY-----.*?-----END [^-]*PRIVATE KEY-----", "[REDACTED]", value)
+    # Consume each key span once; an incomplete key is unavailable too.
+    pieces, cursor = [], 0
+    begin_pattern = re.compile(r"-----BEGIN [^-]*PRIVATE KEY-----", re.I)
+    end_pattern = re.compile(r"-----END [^-]*PRIVATE KEY-----", re.I)
+    while (start := begin_pattern.search(value, cursor)):
+        begin = start.start()
+        end = end_pattern.search(value, start.end())
+        pieces.extend((value[cursor:begin], "[REDACTED]"))
+        if end is None:
+            cursor = len(value)
+            break
+        cursor = end.end()
+    value = "".join(pieces) + value[cursor:]
     value = re.sub(r"(?i)\b(?:Bearer|Basic)\s+[a-z0-9+/=_\-.]+", "[REDACTED]", value)
     value = re.sub(r"(?i)\b(?:password|passwd|token|api[_-]?key|secret|card[_-]?number|cvv)\s*[:=]\s*[^\s&,;]+", "[REDACTED]", value)
     # URLs are never fetched. Remove embedded credentials and sensitive query values.
@@ -39,7 +51,7 @@ def text(value):
 
 def redact(document, configured=(), *, contract=False):
     for loc in configured:
-        if (loc and not loc.startswith("/")) or re.search(r"~(?![01])", loc) or len(loc) > 1000:
+        if text(loc) != loc or (loc and not loc.startswith("/")) or re.search(r"~(?![01])", loc) or len(loc) > 1000:
             raise InputError("Invalid redaction pointer")
     paths = []
     def walk(node, parts=(), literal=not contract):

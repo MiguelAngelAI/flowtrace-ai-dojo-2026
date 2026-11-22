@@ -111,6 +111,8 @@ def test_actual_sdk_tools_rest_parity_and_protocol(tmp_path):
                     assert (await invoke('load_investigation',{'investigation_id':'0'*32}))['error']=='NOT_FOUND'
                     assert (await invoke('load_investigation',{'investigation_id':cid,'revision':rev,'catalog':'transactions','cursor':'invalid'}))['error']=='INVALID_INPUT'
                     bad=await client.call_tool('load_investigation',{'request':{'bundle_id':'../secret'}});assert bad.is_error
+                    secret_bad=await client.call_tool('load_investigation',{'request':{'bundle_id':'token=SYNTHETIC_MCP_SECRET'}})
+                    assert secret_bad.is_error and 'SYNTHETIC_MCP_SECRET' not in str(secret_bad)
                     backend.terminate();backend.wait(timeout=10)
                     assert (await invoke('load_investigation',{'investigation_id':cid}))['error']=='BACKEND_UNAVAILABLE'
                     out=Path('artifacts/t04');out.mkdir(parents=True,exist_ok=True)

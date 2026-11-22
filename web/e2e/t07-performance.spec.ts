@@ -1,0 +1,21 @@
+import {test,expect} from '@playwright/test';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+test('200 observed events render and remain interactive',async({page,request,browser})=>{
+ await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
+ const fixture=JSON.parse(await readFile(resolve('../artifacts/t07/graph-fixture.json'),'utf8'));
+ const headers={Authorization:`Bearer ${process.env.FLOWTRACE_E2E_TOKEN}`};
+ const base='http://127.0.0.1:8000/api/v1/investigations';
+ const created=await request.post(base,{headers,data:{name:'200 event rendering workload'}});expect(created.ok()).toBeTruthy();
+ const cid=(await created.json()).investigation_id;
+ const imported=await request.post(`${base}/${cid}/imports`,{headers,multipart:{manifest:JSON.stringify(fixture.manifest),events:{name:'events.jsonl',mimeType:'application/json',buffer:Buffer.from(fixture.events.map((v:unknown)=>JSON.stringify(v)).join('\n'))},contract:{name:'payments.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture.contract))}}});expect(imported.ok(),await imported.text()).toBeTruthy();
+ await page.goto('/');await page.getByLabel('Local session token',{exact:true}).fill(process.env.FLOWTRACE_E2E_TOKEN!);await page.getByRole('button',{name:'Use token',exact:true}).click();
+ await page.locator('.case-toolbar details>summary').click();await page.getByLabel('Case ID',{exact:true}).fill(cid);await page.getByRole('button',{name:'Open case',exact:true}).click();
+ const reply=page.waitForResponse(r=>r.url().endsWith('/analyses'));const started=performance.now();await page.locator('.transaction-list button').filter({hasText:'trace_id'}).click();const response=await reply;await response.finished();const received=performance.now();expect(response.ok()).toBeTruthy();
+ await expect(page.locator('.react-flow__node')).toHaveCount(200);await expect(page.locator('.react-flow__controls-fitview')).toBeVisible();
+ await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));const rendered=performance.now();
+ const viewport=page.locator('.react-flow__viewport');const transform=await viewport.getAttribute('style');await page.locator('.react-flow__controls-zoomin').click();await expect(viewport).not.toHaveAttribute('style',transform!);
+ await page.locator('.event-list>summary').focus();await page.keyboard.press('Enter');await page.locator('.event-list button').first().focus();await page.keyboard.press('Enter');await expect(page.getByRole('region',{name:'Evidence inspector'})).toBeVisible();
+ await mkdir(resolve('../artifacts/t07'),{recursive:true});await page.screenshot({path:resolve('../artifacts/t07/graph-200.png'),fullPage:false});await writeFile(resolve('../artifacts/t07/render.json'),JSON.stringify({nodes:200,browser:browser.version(),response_ms:received-started,render_after_response_ms:rendered-received,click_to_render_ms:rendered-started,keyboard_evidence:true,under_2_seconds:rendered-started<2000},null,2));
+ expect(rendered-started).toBeLessThan(2000);
+});

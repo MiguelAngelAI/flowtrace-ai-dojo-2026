@@ -10,6 +10,23 @@ from referencing import Registry
 from flowtrace.adapters.evidence import InputError, JsonDocument, pointer, resolve
 
 
+class AnnotationDefault:
+    """Defaults are annotations, never untrusted instances to execute assertions on."""
+    def __init__(self, registry):
+        pass
+
+    def __call__(self, *args, **kwargs):
+        return iter(())
+
+
+class SafeV30SpecValidator(OpenAPIV30SpecValidator):
+    keyword_validators = OpenAPIV30SpecValidator.keyword_validators | {"default": AnnotationDefault}
+
+
+class SafeV31SpecValidator(OpenAPIV31SpecValidator):
+    keyword_validators = OpenAPIV31SpecValidator.keyword_validators | {"default": AnnotationDefault}
+
+
 class ContractError(InputError):
     pass
 
@@ -57,6 +74,20 @@ class PreparedContract:
 
     def origin(self, path):
         return self.origins[tuple(path)]
+
+
+
+class ContractPreparation:
+    """Reuse validated contracts within one analysis, never results across requests."""
+    def __init__(self):
+        self._prepared: dict[tuple, PreparedContract] = {}
+
+    def get(self, source) -> PreparedContract:
+        key = (source.investigation_id, source.revision, source.source_id,
+               source.service, source.environment, source.sha256, source.raw)
+        if key not in self._prepared:
+            self._prepared[key] = prepare_contract(source)
+        return self._prepared[key]
 
 
 def prepare_contract(source):
@@ -119,7 +150,7 @@ def prepare_contract(source):
     preflight(original)
     expanded = expand(original, (), ())
     try:
-        cls = OpenAPIV30SpecValidator if dialect == "3.0" else OpenAPIV31SpecValidator
+        cls = SafeV30SpecValidator if dialect == "3.0" else SafeV31SpecValidator
         # No file or HTTP handlers; all accepted references were expanded above.
         cls(SchemaPath.from_dict(expanded, handlers={})).validate()
     except Exception as exc:

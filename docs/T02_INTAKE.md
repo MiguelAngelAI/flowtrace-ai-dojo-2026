@@ -1,5 +1,11 @@
 # T02 persisted intake: implemented profile
 
+**T07 security correction:** configured redaction pointers that themselves contain
+recognized secret text are rejected atomically before persistence; pointers are
+never silently renamed. Complete and incomplete private-key blocks are redacted
+with bounded scans. This does not retroactively sanitize older databases and is
+not universal PII detection. See [release audit](T07_RELEASE_READINESS.md).
+
 Implemented on the competitive branch from accepted T01 `9d96f933b653564de7c082d5958b0c5c5c5cbb13`. This is an intake slice, not transaction analysis. See [verification](T02_VERIFICATION.md), [architecture](ARCHITECTURE.md) and [canonical task](prompts/T02_FOUNDATION.md).
 
 ## Run locally

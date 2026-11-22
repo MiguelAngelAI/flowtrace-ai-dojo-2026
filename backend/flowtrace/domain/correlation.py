@@ -105,11 +105,21 @@ def reconstruct(events, config=CorrelationConfig()):
     reused={ids(g) for gs in span_groups.values() if len(gs)>1 for g in gs}
     for gs in span_groups.values():
         if len(gs)>1:issue("reused_span_identity",gs)
+    response_requests=defaultdict(list)
+    response_spans=defaultdict(list)
+    request_ids=defaultdict(list)
+    for g in requests:
+        if g[0].request_id:request_ids[g[0].request_id].append(g)
+    for g in responses:
+        b=g[0]
+        if b.request_id:response_requests[(partition(b),b.service,b.request_id)].append(g)
+        if b.trace_id and b.span_id:response_spans[(partition(b),b.service,b.trace_id,b.span_id)].append(g)
     pairs=[]
     for req in requests:
         a=req[0]
         if ids(req) in reused:continue
-        for resp in responses:
+        candidates={ids(g):g for g in response_requests.get((partition(a),a.service,a.request_id),[]) + response_spans.get((partition(a),a.service,a.trace_id,a.span_id),[])}
+        for _,resp in sorted(candidates.items()):
             b=resp[0]
             if partition(a)!=partition(b) or not a.service or a.service!=b.service:
                 continue
@@ -122,8 +132,11 @@ def reconstruct(events, config=CorrelationConfig()):
             if a.attempt!=b.attempt or not same_operation(a,b):
                 continue
             pairs.append((req,resp))
+    request_counts=defaultdict(int);response_counts=defaultdict(int)
     for req,resp in pairs:
-        if sum(a==req for a,b in pairs)==1 and sum(b==resp for a,b in pairs)==1:
+        request_counts[ids(req)]+=1;response_counts[ids(resp)]+=1
+    for req,resp in pairs:
+        if request_counts[ids(req)]==1 and response_counts[ids(resp)]==1:
             edge(req,resp,"request_response","unique_scoped_identifier_pair")
         else:
             issue("ambiguous_request_response",(req,resp))
@@ -139,9 +152,9 @@ def reconstruct(events, config=CorrelationConfig()):
         c=child[0]; options=[]
         if ids(child) in reused:continue
         if c.parent_span_id:
-            options.append([g for g in requests if g!=child and compatible(g[0],c) and c.trace_id and g[0].trace_id==c.trace_id and g[0].span_id==c.parent_span_id])
+            options.append([g for g in span_groups.get((partition(c),c.trace_id,c.parent_span_id),[]) if g!=child and compatible(g[0],c) and c.trace_id])
         if c.parent_request_id and config.propagated_parent_requests:
-            options.append([g for g in requests if g!=child and compatible(g[0],c) and g[0].request_id==c.parent_request_id])
+            options.append([g for g in request_ids.get(c.parent_request_id,[]) if g!=child and compatible(g[0],c)])
         if not options:
             continue
         if all(len(o)==1 for o in options) and all(o[0]==options[0][0] for o in options):
@@ -189,25 +202,26 @@ def reconstruct(events, config=CorrelationConfig()):
             issue("conflicting_trace_component",members)
             contested|={e.id for e in edges if e.source in component and e.relation=="parent_call"}
     edges=[e for e in edges if e.id not in contested]
-    for child in requests:
-        c=child[0]
-        if ids(child) in reused or c.parent_span_id or c.parent_request_id or not c.timestamp:
-            continue
-        candidates=[]
-        for parent in requests:
-            a=parent[0]
-            if ids(parent) in reused:continue
-            if parent==child or not compatible(a,c) or not a.timestamp or not a.http or not c.http:continue
-            av,bv=business_value(a,config),business_value(c,config)
-            if not av or av!=bv:continue
-            if abs((instant(c.timestamp)-instant(a.timestamp)).total_seconds())>config.candidate_window_seconds:continue
-            if any((a.service,a.http.method,a.http.path,c.service,c.http.method,c.http.path)==
-                (r.source_service,r.source_method,r.source_path,r.target_service,r.target_method,r.target_path) for r in config.candidate_rules):
-                candidates.append(parent)
-        if len(candidates)==1:
-            edge(candidates[0],child,"inferred_association","unique_configured_business_candidate","inferred")
-        elif candidates:
-            issue("multiple_business_candidates",[child]+candidates)
+    if config.business_pointer and config.candidate_rules:
+        for child in requests:
+            c=child[0]
+            if ids(child) in reused or c.parent_span_id or c.parent_request_id or not c.timestamp:
+                continue
+            candidates=[]
+            for parent in requests:
+                a=parent[0]
+                if ids(parent) in reused:continue
+                if parent==child or not compatible(a,c) or not a.timestamp or not a.http or not c.http:continue
+                av,bv=business_value(a,config),business_value(c,config)
+                if not av or av!=bv:continue
+                if abs((instant(c.timestamp)-instant(a.timestamp)).total_seconds())>config.candidate_window_seconds:continue
+                if any((a.service,a.http.method,a.http.path,c.service,c.http.method,c.http.path)==
+                    (r.source_service,r.source_method,r.source_path,r.target_service,r.target_method,r.target_path) for r in config.candidate_rules):
+                    candidates.append(parent)
+            if len(candidates)==1:
+                edge(candidates[0],child,"inferred_association","unique_configured_business_candidate","inferred")
+            elif candidates:
+                issue("multiple_business_candidates",[child]+candidates)
     # Membership collisions are visible even when individual within-root links are sound.
     trace_groups=defaultdict(list)
     for g in requests:
