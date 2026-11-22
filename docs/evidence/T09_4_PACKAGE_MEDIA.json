@@ -1,0 +1,58 @@
+{
+  "task": "T09.4",
+  "status": "approved_T09_3_media_selected",
+  "prepared_at": "2026-11-22T02:42:16.826869-06:00",
+  "timezone": "America/Costa_Rica",
+  "starting_commit": "d364d198878cc521842da5240b4a54a20a0aac1d",
+  "approved_media_record": "docs/evidence/T09_3_MEDIA.json",
+  "approved_media_record_sha256": "69d97102a4629e28211ac411a18215de350a5babd0b3e5c6869af02f91068f53",
+  "recorded_application_revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+  "package_assets": {
+    "media/flowtrace-demo.mp4": {
+      "path": "artifacts/t093/video/flowtrace-ai-public-1080p.mp4",
+      "bytes": 22579072,
+      "sha256": "4c4d869fc98a9a0e43383123e692dad81b6784d9fbc1904a383e7d80d4c6a536"
+    },
+    "media/FlowTrace-AI-Pitch.pptx": {
+      "path": "artifacts/t093/deck/FlowTrace-T08-Pitch.pptx",
+      "bytes": 623631,
+      "sha256": "7a684714e738c5ce37a924af543871b6db7ad259032e0959f82d9d1b41599f94"
+    },
+    "media/FlowTrace-AI-Pitch.pdf": {
+      "path": "artifacts/t093/deck/FlowTrace-T08-Pitch.pdf",
+      "bytes": 498704,
+      "sha256": "a359f90fc8a7cdb484a2ee581b329b1e09258975df22df7beb72ac26962177d1"
+    },
+    "media/subtitles.srt": {
+      "path": "artifacts/t093/video/flowtrace-ai-public-1080p.srt",
+      "bytes": 4528,
+      "sha256": "88af9d9d6c77a6c7ce4cdcab65950826445e1a293700ecb37f6e094ec811448c"
+    }
+  },
+  "narration_status": {
+    "provider": "ElevenLabs",
+    "voice": "River",
+    "voice_id": "SAz9YHcvj6GT2YYXdXww",
+    "model_id": "eleven_multilingual_v2",
+    "transcription_model": "eleven_scribe_v1",
+    "duration_seconds": 175.019,
+    "version": "T09.3 public closing; scene01-09 unchanged",
+    "caption_word_intervals": 372,
+    "rights_record": "THIRD_PARTY_NOTICES.md and docs/evidence/T09_2_VERIFICATION.json",
+    "human_listening": "NOT RUN; recorded automated decode, timing and browser playback checks retained"
+  },
+  "selection_checks": {
+    "hashes_match_approved_files": true,
+    "badge_absence_recorded_frames": 5250,
+    "approved_pptx_pdf_closing_verified": true,
+    "video_regenerated": false
+  },
+  "package_intent": {
+    "output": "artifacts/t09/flowtrace-t094-final.zip",
+    "source": "Exact local commit containing this manifest and the packaging-only compatibility fix",
+    "previous_packages": "Preserved; no overwrite",
+    "excluded": "Original/intermediate videos, private provider responses, temporary audio, credentials, local databases, backups and installed dependencies",
+    "verification": "Adjacent verification/audit sidecars record final source commit, ZIP checksum, inventory and extracted-package smoke results"
+  },
+  "publication": "Not performed or authorized by packaging"
+}

@@ -59,15 +59,16 @@ def check_text(name: str, data: bytes) -> None:
 
 
 def reviewed_media(root: Path, assets: dict) -> dict[str, bytes]:
-    """Read only hash-reviewed media below the new, local T09.2 artifact root."""
+    """Read hash-reviewed media only from approved local release directories."""
     entries = {}
-    allowed = (root / "artifacts/t092/media").resolve()
+    allowed = tuple((root / name).resolve() for name in (
+        "artifacts/t092/media", "artifacts/t093/video", "artifacts/t093/deck"))
     for destination, item in assets.items():
         if destination not in REVIEWED_MEDIA:
             raise ValueError("Unapproved media destination")
         safe_name(item["path"])
         path = root / item["path"]
-        if not path.resolve().is_relative_to(allowed):
+        if not any(path.resolve().is_relative_to(directory) for directory in allowed):
             raise ValueError("Media source outside approved artifact directory")
         for part in (path, *path.parents):
             if part == root:
@@ -271,6 +272,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", default="HEAD")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--media-manifest", help="Tracked JSON with reviewed T09.2 media hashes")
+    parser.add_argument("--media-manifest", help="Tracked JSON with reviewed release media hashes")
     args = parser.parse_args()
     print(json.dumps(build(args.ref, args.output, args.media_manifest), indent=2))
