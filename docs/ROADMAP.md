@@ -1,5 +1,7 @@
 # Three-Day Implementation Roadmap
 
+**T09 event update, 2026-11-21:** local packaging and clean installation pass; overall submission readiness is PARTIAL pending active form/registration checks, licensing/media clearance, hosted links and explicit publication/submission approvals. See [T09 evidence and checklist](T09_SUBMISSION_READINESS.md). No application change, push, merge, deployment or submission. Older notices below are historical snapshots.
+
 **T08 event update, 2026-11-21:** two reset browser/SDK rehearsals pass against the unchanged T07 release. Local deliverables include 18 authentic screenshots, two raw recordings, a narrated 1080p product video and an editable eight-slide pitch. See [demo evidence, assets and limitations](T08_DEMO_READINESS.md). Human spoken rehearsal remains NOT RUN; T09 and publication have not started. Older notices below are historical snapshots.
 
 **T07 event update, 2026-11-21:** local P0 release gates pass with 299 backend tests, 8 frontend unit tests, 25 actual Chromium tests, clean locked setup, security corrections and measured performance. See [release results and limits](T07_RELEASE_READINESS.md). Main remains unchanged. Public deployment/submission and T08/T09 are not started; older notices below are historical snapshots.

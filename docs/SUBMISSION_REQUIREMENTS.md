@@ -1,5 +1,39 @@
 # Submission Requirements and Evidence Checklist
 
+## T09 verification update — November 21, 2026
+
+The actual [Dojo AI Hackathon page](https://www.trydojo.io/hackathons/dojo-ai-hack),
+identified in the official [sitemap](https://www.trydojo.io/sitemap-hackathons.xml),
+now provides public HTML and Event JSON-LD corroborating the exact user deadline:
+**November 22, 2026 at 23:59 America/Costa_Rica**, or `2026-11-23T05:59:00Z`.
+Start is November 20 at 09:00 Costa Rica. The earlier November 23 card display
+is explained by the UTC end date; no backdating or deadline extension is implied.
+The public page also lists registration closing November 20 at 23:59 CST,
+teams of 1–4 and automatic Marketplace publication on project delivery.
+
+Public frontend code and localization were inspected through read-only GETs.
+They expose a 500-character description field, repository/video/deck/live-app
+fields, conditional Marketplace category/tagline, and event-customizable
+questions. Default save validation requires name, description, logo and banner
+when the relevant built-ins are enabled; track selection is conditional on the
+event configuration. **The authenticated event-specific form was not observed**:
+browser access was unavailable and the native fallback stopped on a URL-policy
+confidence error. No registration, save, upload, publication or submission was
+performed. The owner must confirm existing registration/captain access, actual
+track and required custom fields. A public code schema is not proof of the
+active form's complete requirements.
+
+See [T09 submission draft](T09_SUBMISSION_DRAFT.md) for exact observed built-in
+labels and their confidence limits, proposed English values, media hosting plan,
+remaining approvals and risk-ordered checklist. The final video is 2:44; it fits
+the deployed default form's 2–3 minute video help text. That text does not verify
+the active event's requiredness, eligibility or detailed judging rules.
+No software license is selected, no hosted video/deck URL exists, and public
+application publication remains unapproved. Final licensing/media findings are
+owned by the T09 license review.
+
+## Historical T00.5 ledger — November 16, 2026
+
 Reviewed 2026-11-16. This is a requirements ledger, not confirmation of registration, eligibility, publication or submission. Owner for unresolved items: project owner, using the organizer's actual event page/rules or written response before the event.
 
 ## Source confidence

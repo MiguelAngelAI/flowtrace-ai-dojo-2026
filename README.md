@@ -1,51 +1,134 @@
-# FlowTrace AI — planning preview
-
-**T08 event update, 2026-11-21:** two reset browser/SDK rehearsals pass against the unchanged T07 release. Local deliverables include 18 authentic screenshots, two raw recordings, a narrated 1080p product video and an editable eight-slide pitch. See [demo evidence, assets and limitations](docs/T08_DEMO_READINESS.md). Human spoken rehearsal remains NOT RUN; T09 and publication have not started. Older notices below are historical snapshots.
-
-**T07 event update, 2026-11-21:** local P0 release gates pass with 299 backend tests, 8 frontend unit tests, 25 actual Chromium tests, clean locked setup, security corrections and measured performance. See [release results and limits](docs/T07_RELEASE_READINESS.md). Main remains unchanged. Public deployment/submission and T08/T09 are not started; older notices below are historical snapshots.
-
-**T06 event update, 2026-11-21:** the bundled Orders, Payments and Inventory services now execute failing and corrected ASGI runs, import actual captures through REST, and produce a separate sandbox verification report. Real MCP and Chromium checks preserve evidence parity and imported `not_tested` semantics. See [execution, verification and limits](docs/T06_EXECUTED_DEMO.md). Main is unchanged; T07 has not started. Older notices below are historical snapshots.
-
-**T05 event update, 2026-11-21:** the standalone Next.js workspace consumes the shared REST engine with import, transaction graph, findings, exact evidence and Understand It. See [setup, real browser verification and limitations](docs/T05_WORKSPACE.md). Main remains unchanged. T06 has not started; older notices below are historical snapshots.
-
-**T04 event update:** shared REST and exactly three official-SDK stdio tools are implemented and tested against a fixed authenticated local backend. See [configuration, verification and limitations](docs/T04_INTERFACES.md). T05 has not started; main remains unchanged. Earlier notices below are dated snapshots.
-
-**T03 event branch:** deterministic transaction catalog/reconstruction, explicit and inferred relationships, conditional workflows, evidence-backed graph, safe Mermaid and Technical explanations are implemented in the shared Python service. See [semantics](docs/T03_TRANSACTIONS.md) and [actual verification](docs/T03_VERIFICATION.md). No T04 transport/UI work or publication is included.
-
-**T02 event branch:** JSON/JSONL intake, redaction, immutable SQLite revisions and guarded local REST retrieval are implemented and tested. See [setup and mapping](docs/T02_INTAKE.md) and [executed checks](docs/T02_VERIFICATION.md). Main is unchanged; no transaction graph, product MCP tools or UI are claimed.
-
-**Competitive branch update, 2026-11-20:** T01 now provides a tested deterministic OpenAPI body-validation foundation. See [setup, acceptance evidence and limits](docs/T01_FOUNDATION_RECORD.md). Main remains the published documentation baseline; the historical planning status below does not describe this event branch. No complete application or executed integration fix is claimed.
-
-**T00.6 publication candidate:** this is an independent snapshot of the approved T00.5 documents, with one clean initial commit and no original Git history. Prior T01 work remains disclosed. Read [PUBLIC_BASELINE.md](PUBLIC_BASELINE.md) for provenance, the exact publication inventory and the current publication/event-development procedure. Nothing has been published.
+# FlowTrace AI
 
 **Trace it. Understand it. Fix it.**
 
-FlowTrace AI is a temporary name for a planned API and integration investigation platform. It aims to help technical support analysts, integration engineers, developers and QA connect exported logs, API contracts and transaction evidence into an understandable investigation.
+FlowTrace is a local investigation workspace for developers and IT analysts.
+Import JSON/JSONL observations and supported OpenAPI JSON contracts, select a
+transaction, follow its observed graph, and inspect the exact evidence behind a
+finding. Understand It separates what happened, what was expected and what the
+available evidence can establish.
 
-**Current maturity: documentation only on `main`.** There is no installable application, running MCP server, web workspace or demo in this branch or its history. This repository describes intended behavior; it is not a finished product.
+This checkout contains the competitive P0 implementation. Public GitHub main
+was still the planning baseline at the T09 read-only check; this local package
+does not establish that implementation has been published or submitted.
+The working name is temporary. No public software license has been selected.
 
-## Intended experience
+## Run the local demonstration
 
-- **Trace it:** identify API operations and reconstruct supported transaction relationships without inventing missing hops.
-- **Understand it:** compare observed behavior with explicit expectations, explain why a discrepancy matters, and distinguish facts, hypotheses and unknowns. Accessible explanations with inspectable evidence are central to the design.
-- **Fix it:** recommend the next diagnostic step and help reproduce a problem safely. A correction is verified only within the scope of an actually executed test.
+Tested on Windows 11 x64, Python 3.12.6 and Node 22.20.0 / npm 10.9.3.
+Use a fresh extracted source directory. Dependencies are pinned. Installation
+needs network access; the engine and workspace need no external AI account.
 
-The planned architecture shares one Python Investigation Engine and SQLite store behind FastAPI. A standalone Next.js workspace and an MCP adapter consume the same results. P0 targets JSON/JSONL evidence, a bounded OpenAPI validation profile, transaction graphs and cited findings. Repository discovery, richer explanation levels and request generation are optional later work. Production execution and automatic changes are outside the MVP.
+```powershell
+py -3.12 -m venv .venv
+.venv/Scripts/python.exe -m pip download --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r requirements-win-py312.lock --dest artifacts/wheels
+.venv/Scripts/python.exe -m pip install --no-index --find-links artifacts/wheels --require-hashes --only-binary=:all: -r requirements-win-py312.lock
+.venv/Scripts/python.exe -m pip install --no-deps --no-build-isolation .
+.venv/Scripts/python.exe -m pip check
+npm.cmd --prefix web ci --no-audit --no-fund
+npm.cmd --prefix web run build
+```
 
-## Hackathon and prior work
+In the first terminal, create a private token and start the bundled failing and
+corrected demo. This copies the token without printing it:
 
-Planning assumes November 20, 2026 at 09:00 through November 22 at 23:59, **America/Costa_Rica (UTC−06:00)**. Exact organizer rules and submission requirements remain subject to confirmation; see the [submission checklist](docs/SUBMISSION_REQUIREMENTS.md).
+```powershell
+$env:FLOWTRACE_LOCAL_TOKEN = (.venv/Scripts/python.exe -c 'import secrets; print(secrets.token_urlsafe(32))')
+Set-Clipboard -Value $env:FLOWTRACE_LOCAL_TOKEN
+.venv/Scripts/python.exe -m flowtrace.demo.run --serve
+```
 
-T00 planning and release preparation occurred before the event. A T01 prototype was also developed locally on November 16 and remains preserved separately, including pending corrections. It is absent from `main`, but that does not erase its existence or make earlier work eligible as new event work. See the [progress/disclosure record](HACKATHON_PROGRESS.md). No final competitive baseline has been recorded yet.
+In a second terminal in the same directory:
 
-| Planned day | Dependency-ordered objective |
-|---|---|
-| Friday 20 | Capture the baseline, establish and validate T01 in the event branch, then T02 persisted intake and T03 correlation |
-| Saturday 21 | T04 REST/MCP, T05 visual workspace and T06 executed synthetic demo |
-| Sunday 22 | T07 release gates, optional improvements only if ready, T08 rehearsal and T09 packaging |
+```powershell
+npm.cmd --prefix web run start
+```
 
-## Follow the work
+Open `http://127.0.0.1:3000`, paste the token, select **Use token**, and clear the
+clipboard. Open a printed case ID at revision 1 and select its transaction.
+Keep ports 8000 and 3000 free before startup; stop servers with Ctrl+C.
 
-Start with the [PRD](docs/PRD.md), [MVP scope](docs/MVP_SCOPE.md), [architecture](docs/ARCHITECTURE.md) and [engine specification](docs/INVESTIGATION_ENGINE.md). The [roadmap](docs/ROADMAP.md) defines task contracts; the [runbook](docs/HACKATHON_RUNBOOK.md), [task queue](docs/CODEX_TASK_QUEUE.md) and [baseline procedure](docs/HACKATHON_BASELINE_PROCEDURE.md) guide execution. Review [demo scenarios](docs/DEMO_SCENARIOS.md), [commercial hypotheses](docs/PRODUCT_POSITIONING.md) and [repository instructions](AGENTS.md) for boundaries.
+- **D01:** Payments receives a request without `currency`. Select the required-field
+  finding; open **Inspect observation** and **Inspect expectation**. Inventory is
+  conditional on successful payment and is **not applicable**.
+- **D02:** corrected bundled code actually executes. Six observed events and five
+  supported relationships reconstruct the successful sandbox flow.
+- The separate harness report supports `passed / integration_flow` only for that
+  sandbox. Imported UI/MCP results remain `not_tested / schema_only`.
 
-Future progress will be recorded with actual commits, tests and limitations. Once publication is approved, follow this repository's commits and progress log. No public release, Marketplace listing or submission is claimed. **No license has been selected or granted by this preparation; public visibility must not be presented as an open-source license.**
+For persistent user-created cases, start
+`.venv/Scripts/python.exe -m flowtrace.api.app` with the same token configuration
+instead of the temporary demo server. Create a case in the UI and follow the
+[documented input mapping and limits](docs/T02_INTAKE.md).
+
+## What is implemented
+
+- Bounded JSON/JSONL and supported OpenAPI 3.0/3.1 JSON intake, redaction before
+  SQLite persistence, immutable revisions and source hashes.
+- Operation and transaction catalogs; conservative correlation, request/response
+  pairing and explicit uncertainty when identifiers or expectations conflict.
+- Interactive React Flow graph, keyboard event list, findings and exact source /
+  contract evidence inspector.
+- Deterministic Technical-level Understand It; no LLM correctness dependency.
+- Shared REST API and exactly three MCP stdio tools:
+  `load_investigation`, `investigate_failure`, `get_evidence`.
+- Bundled Orders/Payments/Inventory execution harness with failing/corrected
+  synthetic runs and separate verification assertions.
+
+There is no hosted multi-user service, production connector, arbitrary URL import,
+automatic patch, user-facing HTTP executor or repository scanner. Unsupported
+constraints and missing evidence remain visible; absence of findings is not a
+universal system-health verdict.
+
+## MCP installation and use
+
+The Python installation above includes the pinned official SDK. A compatible
+stdio client launches `.venv/Scripts/python.exe -m flowtrace.mcp.server` with
+`FLOWTRACE_BACKEND_URL=http://127.0.0.1:8000` and the same private
+`FLOWTRACE_LOCAL_TOKEN` as the running backend. Use an absolute interpreter path
+when configuring a client, and keep the token outside shared configuration.
+
+The adapter forwards to the fixed local REST backend; it is not a remote MCP
+endpoint or a separate database. See [tool schemas, examples and configuration](docs/T04_INTERFACES.md).
+Real Python SDK calls are tested; universal desktop-client compatibility is not claimed.
+
+## Verification and reviewer guide
+
+- [T09 installation results and troubleshooting](docs/T09_REPRODUCTION.md)
+- [T07 release/security/performance evidence](docs/T07_RELEASE_READINESS.md)
+- [T08 recording, exact revision, script and pitch](docs/T08_DEMO_READINESS.md)
+- [T09 package, inventory and remaining actions](docs/T09_SUBMISSION_READINESS.md)
+- [Submission text and actual form-field evidence](docs/T09_SUBMISSION_DRAFT.md)
+- [License and third-party review](docs/T09_LICENSE_REVIEW.md)
+
+Run backend tests with `.venv/Scripts/python.exe -m pytest -q`. Frontend checks
+are `npm.cmd --prefix web run schemas:check`, `typecheck`, `test:unit`, `build`
+and `test:e2e`. The separate executed-flow browser suite uses
+`npm.cmd --prefix web run test:e2e -- --config=playwright.t06.config.ts`.
+Install Chromium with `npx.cmd --no-install playwright install chromium` from
+`web/` if absent. Tests use synthetic data and disposable storage.
+Exact commands/counts are recorded in the reports; these instructions alone
+are not a passing-test claim.
+
+## Safety, scope and disclosure
+
+This is a single-operator loopback application. Tokens remain in UI memory.
+Host/Origin guards and upload limits protect the tested local workflow; they do
+not establish Internet-facing authentication, tenancy or production security.
+Do not expose it with a public tunnel. See the
+[deployment and publication assessment](docs/T09_PUBLICATION_PLAN.md).
+
+Planning and a separate private prototype were developed before the event.
+They remain disclosed; private prototype code/history were not imported into
+this implementation. The actual event baseline was captured late on November 20,
+2026, and is marked **LATE_CAPTURE**, without backdating. See
+[PUBLIC_BASELINE.md](PUBLIC_BASELINE.md), the
+[event baseline](docs/EVENT_BASELINE_20261120.md) and
+[HACKATHON_PROGRESS.md](HACKATHON_PROGRESS.md) for the dated record.
+Codex assisted planning, implementation, review, tests and presentation
+preparation; executed assertions support the claims, not generated prose alone.
+
+Original project code currently has no chosen public license. Third-party terms
+remain applicable; [notices](THIRD_PARTY_NOTICES.md) do not grant a license to
+FlowTrace. Source publication, media hosting, deployment and submission require
+separate explicit approval.
