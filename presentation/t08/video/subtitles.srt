@@ -1,0 +1,231 @@
+1
+00:00:00,085 --> 00:00:02,955
+An order failed The error is visible
+
+2
+00:00:02,955 --> 00:00:05,975
+but the explanation is scattered FlowTrace brings
+
+3
+00:00:05,975 --> 00:00:08,340
+the transaction its contract and the supporting
+
+4
+00:00:08,340 --> 00:00:11,425
+evidence into one local investigation workspace
+
+5
+00:00:12,085 --> 00:00:13,730
+This is a recorded investigation of a
+
+6
+00:00:13,730 --> 00:00:18,375
+real synthetic sandbox run Orders calls Payments
+
+7
+00:00:18,375 --> 00:00:20,915
+Payments rejects the request and Orders returns
+
+8
+00:00:20,915 --> 00:00:23,420
+an error Every observed node links back
+
+9
+00:00:23,420 --> 00:00:26,115
+to captured source evidence The graph does
+
+10
+00:00:26,115 --> 00:00:28,000
+not invent a missing hop
+
+11
+00:00:29,085 --> 00:00:31,795
+The selected finding identifies a required field
+
+12
+00:00:31,795 --> 00:00:34,620
+currency Open the observation to inspect the
+
+13
+00:00:34,620 --> 00:00:37,575
+actual Payments request It contains an order
+
+14
+00:00:37,575 --> 00:00:40,785
+identifier and an amount but no currency
+
+15
+00:00:40,785 --> 00:00:42,675
+The source locator and hashes preserve where
+
+16
+00:00:42,675 --> 00:00:44,735
+this observation came from
+
+17
+00:00:47,085 --> 00:00:50,450
+Now open the expectation The selected OpenAPI
+
+18
+00:00:50,450 --> 00:00:53,450
+contract requires currency This is a traceable
+
+19
+00:00:53,450 --> 00:00:55,450
+discrepancy between a captured request and a
+
+20
+00:00:55,450 --> 00:00:57,945
+declared contract It is not a guess
+
+21
+00:00:57,945 --> 00:00:59,675
+from an error message and it does
+
+22
+00:00:59,675 --> 00:01:01,990
+not prove a universal root cause
+
+23
+00:01:03,085 --> 00:01:05,260
+Understand It connects what happened what was
+
+24
+00:01:05,260 --> 00:01:08,205
+expected and what differs It keeps the
+
+25
+00:01:08,205 --> 00:01:12,070
+evidence uncertainty and next investigation step together
+
+26
+00:01:12,070 --> 00:01:14,565
+These technical explanations come from the deterministic
+
+27
+00:01:14,565 --> 00:01:17,330
+engine No external AI account is needed
+
+28
+00:01:17,330 --> 00:01:19,180
+to investigate this case in the standalone
+
+29
+00:01:19,180 --> 00:01:20,490
+workspace
+
+30
+00:01:23,085 --> 00:01:25,150
+Inventory is configured to run only after
+
+31
+00:01:25,150 --> 00:01:28,955
+successful payment Here payment failed so Inventory
+
+32
+00:01:28,955 --> 00:01:31,935
+is not applicable FlowTrace does not report
+
+33
+00:01:31,935 --> 00:01:33,425
+it as an independent missing or failed
+
+34
+00:01:33,425 --> 00:01:37,440
+step That distinction prevents a misleading escalation
+
+35
+00:01:38,085 --> 00:01:40,190
+The developer harness corrects the controlled mapping
+
+36
+00:01:40,190 --> 00:01:42,795
+and runs the services again from reset
+
+37
+00:01:42,795 --> 00:01:46,060
+Currency now reaches Payments Payments and Inventory
+
+38
+00:01:46,060 --> 00:01:49,585
+succeed and Orders confirms The corrected case
+
+39
+00:01:49,585 --> 00:01:51,635
+shows six observed events and five supported
+
+40
+00:01:51,635 --> 00:01:54,320
+relationships with no violations in the supported
+
+41
+00:01:54,320 --> 00:01:55,450
+checks
+
+42
+00:01:56,085 --> 00:01:58,255
+Schema compatibility alone is not a verified
+
+43
+00:01:58,255 --> 00:02:01,605
+fix Imported investigations still say not tested
+
+44
+00:02:01,605 --> 00:02:04,650
+and schema only The separate execution report
+
+45
+00:02:04,650 --> 00:02:07,185
+records the corrected sandbox integration passing its
+
+46
+00:02:07,185 --> 00:02:10,930
+assertions That verifies this exercised local flow
+
+47
+00:02:10,930 --> 00:02:12,855
+not a production deployment
+
+48
+00:02:14,085 --> 00:02:16,010
+The same engine serves the visual workspace
+
+49
+00:02:16,010 --> 00:02:18,840
+and three MCP tools A real Python
+
+50
+00:02:18,840 --> 00:02:22,175
+SDK client checks matching facts and evidence
+
+51
+00:02:22,175 --> 00:02:25,230
+When identifiers are missing or ambiguous uncertainty
+
+52
+00:02:25,230 --> 00:02:27,255
+remains visible rather than becoming an invented
+
+53
+00:02:27,255 --> 00:02:28,610
+causal link
+
+54
+00:02:30,085 --> 00:02:32,300
+FlowTrace is a local prototype for developers
+
+55
+00:02:32,300 --> 00:02:35,230
+and integration analysts Planning and a separate
+
+56
+00:02:35,230 --> 00:02:38,610
+prototype predate the event This recording demonstrates
+
+57
+00:02:38,610 --> 00:02:41,135
+the event release candidate with synthetic evidence
+
+58
+00:02:41,135 --> 00:02:42,830
+and explicit limits

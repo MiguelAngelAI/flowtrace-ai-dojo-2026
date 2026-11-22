@@ -1,0 +1,75 @@
+{
+  "revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+  "title": "FlowTrace AI — Trace it. Understand it. Fix it.",
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "An order failed.\nWhat can we prove?",
+      "subtitle": "FlowTrace AI",
+      "body": "Trace it. Understand it. Fix it.",
+      "note": "Working title · Local hackathon release candidate",
+      "speaker": "A failed API transaction leaves a support engineer with fragments: exported logs, an error status and a contract. The hard part is deciding which conclusion those fragments actually support. FlowTrace brings that reasoning into one investigation. Source: docs/PRODUCT_POSITIONING.md; product need is a hypothesis, not validated customer demand."
+    },
+    {
+      "layout": "principles",
+      "title": "An investigation you can inspect",
+      "body": "One local case connects observed events, declared expectations and source evidence.",
+      "columns": [
+        {"title": "Trace it", "body": "Reconstruct supported relationships. Keep missing and conflicting identifiers visible."},
+        {"title": "Understand it", "body": "Read the discrepancy, the expectation and the uncertainty. Open the evidence behind each finding."},
+        {"title": "Fix it", "body": "Use a controlled test to verify a correction. Keep the claim scoped to what actually ran."}
+      ],
+      "note": "Deterministic engine · JSON / JSONL + OpenAPI JSON · No AI account required",
+      "speaker": "The shared Python engine performs the checks. The standalone workspace and MCP adapter consume the same case and revision. Technical explanations are deterministic. FlowTrace does not execute arbitrary production APIs or automatically patch code. Sources: docs/ARCHITECTURE.md, docs/INVESTIGATION_ENGINE.md, docs/T07_RELEASE_READINESS.md."
+    },
+    {
+      "layout": "capture",
+      "title": "Trace It — the failing transaction",
+      "image": "d01-graph.png",
+      "body": "Orders fails after Payments rejects its request.\n\nThe graph contains observed events and supported relationships.",
+      "note": "D01 · Actual local execution captured by Playwright",
+      "speaker": "The controlled D01 execution returns Payments 422 MISSING_CURRENCY and Orders 502 PAYMENT_REJECTED. The transaction graph contains four observed events and three confirmed links. Shared trace membership alone does not prove causality. Source: actual T08 run-1 D01 capture and execution report; release revision ed232255f09da83f684c8803f4bb862816e4443a."
+    },
+    {
+      "layout": "capture",
+      "title": "Understand It — evidence before conclusion",
+      "image": "d01-understand.png",
+      "body": "Observed: the Payments request omits currency.\n\nExpected: its contract requires currency.\n\nInventory is not applicable after payment fails.",
+      "note": "Exact request and contract references remain inspectable",
+      "speaker": "The verified discrepancy is specific: currency is required by the selected contract and absent from a complete captured Payments request. Inspect observation and expectation to see the original locators and hashes. The workflow declares Inventory conditional on successful payment. It is not an independent missing-step failure. This does not establish an arbitrary root cause or production fix. Sources: T08 d01-observation.png, d01-contract.png, d01-understand.png; docs/T06_VERIFICATION.md."
+    },
+    {
+      "layout": "capture",
+      "title": "Fix It — execute the correction",
+      "image": "d02-graph.png",
+      "body": "The corrected mapping forwards currency.\n\nPayments, Inventory and Orders return 201.\n\nThe local sandbox assertions pass.",
+      "note": "D02 · Sandbox: passed / integration_flow · Imported analysis: not_tested / schema_only",
+      "speaker": "The harness resets state and reruns the same synthetic Orders input with the controlled mapping correction. The D02 graph has six observed events and five confirmed links. The local execution report supports passed / integration_flow. Imported evidence in the UI still says not_tested / schema_only: a valid payload alone cannot prove a code fix. Sources: actual T08 D02 execution report and screenshot; docs/T06_EXECUTED_DEMO.md."
+    },
+    {
+      "layout": "interfaces",
+      "title": "One investigation. Two interfaces.",
+      "body": "Standalone workspace for people.\nMCP for compatible clients.",
+      "tools": ["load_investigation", "investigate_failure", "get_evidence"],
+      "note": "Same case · Same revision · Same findings and evidence identifiers",
+      "speaker": "Exactly three tools run through the official Python MCP SDK over stdio to a fixed authenticated loopback backend. The real SDK rehearsal checks REST parity for the demonstrated cases. The adapter does not implement its own diagnosis or SQLite writer. Only the tested SDK client is claimed compatible; universal desktop-client compatibility is not claimed. Sources: T08 SDK rehearsal summary; docs/T04_INTERFACES.md and docs/T07_RELEASE_READINESS.md."
+    },
+    {
+      "layout": "capture",
+      "title": "Built for investigation and handoff",
+      "image": "uncertainty.png",
+      "body": "For support engineers, integration analysts, QA and developers.\n\nThe focus: explain a bounded exported case and preserve what remains unknown.",
+      "note": "Missing evidence stays visible. No invented transaction hop.",
+      "speaker": "Our intended users need to hand off a defensible explanation, not just an error screenshot. Missing identifiers produce uncertainty instead of a guessed causal edge. This is a workflow focus, not a claim of exclusivity or superior benchmark accuracy. User demand and time savings remain hypotheses to validate. Source: actual T08 uncertainty control; docs/PRODUCT_POSITIONING.md."
+    },
+    {
+      "layout": "closing",
+      "title": "Make the next investigation\neasier to understand.",
+      "body": "Trace it. Understand it. Fix it.",
+      "subtitle": "Next milestone: a user independently explains a real sanitized case.",
+      "note": "Local synthetic demo · Supported JSON/OpenAPI profile · No production-fix claim",
+      "disclosure": "Pre-event planning and a separate T01 prototype are disclosed. Private prototype code/history was not imported. This deck shows the event release candidate. Codex assisted development and preparation.",
+      "speaker": "The current product is a local single-operator release candidate, tested on Windows and Chromium. Its strength is the connection between observation, expectation and uncertainty. The next validation milestone is an independently solved, sanitized real case. No customers, revenue, universal accuracy or public deployment are claimed. Registration, eligibility, licensing and submission details remain subject to confirmation. Sources: docs/T07_RELEASE_READINESS.md, docs/PRODUCT_POSITIONING.md, docs/SUBMISSION_REQUIREMENTS.md, HACKATHON_PROGRESS.md."
+    }
+  ]
+}

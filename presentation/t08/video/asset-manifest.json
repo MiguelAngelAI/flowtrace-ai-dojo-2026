@@ -1,0 +1,17 @@
+{
+  "revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+  "recording": "automated real browser captures, edited presentation",
+  "source_directory": "artifacts/t08/captures/final/run-1",
+  "images": {
+    "d01-contract.png": "80f10652f3cb7c55a4e5cc7c5be17cd3633cbcebaeb4c4381849441adc584c52",
+    "d01-graph.png": "bfb7c6a1a5d27b29567dd2ad3246dfad906bdedf004a3528f36945f76e946c7d",
+    "d01-inventory.png": "a81d659f3646060b8b2a5cf20c122c3ce7d4e4ec3e1f320c44f9865950c6cefc",
+    "d01-observation.png": "3f95ff15ff7a57e985a47ff1f1aefa1e160227652db8f2df820973226d598409",
+    "d01-understand.png": "9fa89665a0b5eede1ec878e97dc4fb5d45827ada9fd3b47b2c6beab09ab6fe75",
+    "d02-graph.png": "e2f4bfc3d74e201caeabcedaff51ff8c1369ce275e6759b18cf62b9c23db0d56",
+    "d02-understand.png": "e2f4bfc3d74e201caeabcedaff51ff8c1369ce275e6759b18cf62b9c23db0d56",
+    "uncertainty.png": "e62f726186d7f16f4b0ac0b14d2f16b659e8549a674c1759620f732764f23af5",
+    "workspace.png": "b02d5f227ecaeccc9a96bed6128e6fc617d5712d0605fb0d4985adef52d35128"
+  },
+  "current_index_sha256": "09c496e7a310ad3ff45ad61fa864363f70f47dcc5ab7bee2acd3d6fe428af0a9"
+}

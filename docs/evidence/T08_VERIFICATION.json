@@ -1,0 +1,843 @@
+{
+  "task": "T08",
+  "status": "PASS",
+  "scope": "Two automated reset rehearsals and local presentation assets. Human spoken rehearsal NOT RUN.",
+  "recorded_at": "2026-11-21T23:19:05.378350-06:00",
+  "timezone": "America/Costa_Rica",
+  "application_revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+  "presentation_commit_identity": "The local commit containing this manifest; exact SHA reported after commit. Application remains the recorded T07 revision.",
+  "baseline": {
+    "source_revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+    "branch": "codex/event-20261120",
+    "started_at": "2026-11-21T22:50:25.998622-06:00",
+    "t07_tested_source_hashes_verified": 86,
+    "main": "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+    "initial_status": "clean, verified before delegation",
+    "t07_manifest_sha256": "527b8b5a5b61ab4ecf3b31b9fb8edb3343eb7fc99b8b695c15da74cc8a71c556"
+  },
+  "application_source_integrity": {
+    "matched_T07_hashes": 86,
+    "manifest": "docs/evidence/T07_VERIFICATION.json",
+    "manifest_sha256": "527b8b5a5b61ab4ecf3b31b9fb8edb3343eb7fc99b8b695c15da74cc8a71c556",
+    "main_unchanged": "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+    "application_and_locks_unchanged": true
+  },
+  "rehearsals": {
+    "revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+    "reset": "Separate new temporary SQLite database and fresh Sandbox per D01/D02 execution; no operator database reused",
+    "source_guard_run2": 49,
+    "human_five_minute_narration": "NOT RUN; two automated complete browser/SDK rehearsals recorded",
+    "runs": [
+      {
+        "label": "run-1",
+        "directory": "artifacts/t08/captures/final/run-1",
+        "browser": {
+          "status": "PASS",
+          "recording_kind": "automated real browser rehearsal; not a human timed narration",
+          "revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+          "started_at": "2026-11-22T04:55:04.353Z",
+          "finished_at": "2026-11-22T04:56:03.298Z",
+          "elapsed_seconds": 58.9442426,
+          "browser": "159.0.8154.6",
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "timeline": [
+            {
+              "scene": "workspace",
+              "start_seconds": 1.3936598999999998,
+              "end_seconds": 6.4911203
+            },
+            {
+              "scene": "d01-graph",
+              "start_seconds": 7.9181393,
+              "end_seconds": 13.0037012
+            },
+            {
+              "scene": "d01-understand",
+              "start_seconds": 13.7098007,
+              "end_seconds": 18.809268499999998
+            },
+            {
+              "scene": "d01-observation",
+              "start_seconds": 19.5347103,
+              "end_seconds": 24.6325569
+            },
+            {
+              "scene": "d01-contract",
+              "start_seconds": 25.3731169,
+              "end_seconds": 30.489354199999998
+            },
+            {
+              "scene": "d01-inventory",
+              "start_seconds": 31.198503499999998,
+              "end_seconds": 36.285421400000004
+            },
+            {
+              "scene": "d02-graph",
+              "start_seconds": 37.28478870000001,
+              "end_seconds": 42.398211800000006
+            },
+            {
+              "scene": "d02-understand",
+              "start_seconds": 43.0430475,
+              "end_seconds": 48.1326928
+            },
+            {
+              "scene": "uncertainty",
+              "start_seconds": 49.0073153,
+              "end_seconds": 54.1134725
+            }
+          ],
+          "case_ids": [
+            "c7f9124303c34e3a997d97b909e4b44b",
+            "697a6e997eca4493a8325efd0d649761",
+            "2549272475c144978c7e19533acd3bb3"
+          ],
+          "D01": {
+            "nodes": 4,
+            "edges": 3,
+            "instance": "/currency",
+            "contract": "/components/schemas/Input/required/2",
+            "inventory": "not_applicable",
+            "exact_evidence": true
+          },
+          "D02": {
+            "nodes": 6,
+            "edges": 5,
+            "findings": 0,
+            "imported_fix_verification": "not_tested/schema_only",
+            "executed_verification": "passed/integration_flow"
+          },
+          "D06": {
+            "ui": "missing identifiers/unpaired request, zero edges",
+            "sdk": "configured multiple business candidates, zero confirmed or inferred edges"
+          }
+        },
+        "sdk": {
+          "status": "PASS",
+          "started_at": "2026-11-21T22:56:00.871959-06:00",
+          "finished_at": "2026-11-21T22:56:02.913283-06:00",
+          "sdk": "2.3.0",
+          "protocol": "2026-07-28",
+          "tools": [
+            "get_evidence",
+            "investigate_failure",
+            "load_investigation"
+          ],
+          "cases": [
+            {
+              "scenario": "D01",
+              "case": "c7f9124303c34e3a997d97b909e4b44b",
+              "revision": 1,
+              "analysis_id": "1569115e69f5f4d2d00beb04bd6c58b5",
+              "evidence_count": 21,
+              "parity": true
+            },
+            {
+              "scenario": "D02",
+              "case": "697a6e997eca4493a8325efd0d649761",
+              "revision": 1,
+              "analysis_id": "a32e4aeffc255e7bfc07e221d434a7c6",
+              "evidence_count": 28,
+              "parity": true
+            }
+          ],
+          "D06": {
+            "case": "2549272475c144978c7e19533acd3bb3",
+            "confirmed_edges": 0,
+            "inferred_edges": 0,
+            "ambiguity": "multiple_business_candidates",
+            "source": "synthetic missing-ID control"
+          }
+        },
+        "execution_started_at": "2026-11-21T22:54:57.922334-06:00",
+        "execution_finished_at": "2026-11-21T22:54:58.545746-06:00",
+        "playwright_stats": {
+          "startTime": "2026-11-22T04:54:55.942Z",
+          "duration": 69794.649,
+          "expected": 1,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "video": "artifacts/t08/captures/final/run-1/capture.webm",
+        "sha256": {
+          "artifacts/t08/captures/final/run-1/browser-results.json": "f53522a99c5eb4c1e0cfbceca9e3b58d068a4881939c252a34e36ffcdb03e157",
+          "artifacts/t08/captures/final/run-1/capture.webm": "345ea6400fa6179943a55f75aaa8e90151aba3c91580e4c9e4bd2fdf00a6ab38",
+          "artifacts/t08/captures/final/run-1/current.json": "09c496e7a310ad3ff45ad61fa864363f70f47dcc5ab7bee2acd3d6fe428af0a9",
+          "artifacts/t08/captures/final/run-1/d01-contract.png": "80f10652f3cb7c55a4e5cc7c5be17cd3633cbcebaeb4c4381849441adc584c52",
+          "artifacts/t08/captures/final/run-1/d01-graph.png": "bfb7c6a1a5d27b29567dd2ad3246dfad906bdedf004a3528f36945f76e946c7d",
+          "artifacts/t08/captures/final/run-1/d01-inventory.png": "a81d659f3646060b8b2a5cf20c122c3ce7d4e4ec3e1f320c44f9865950c6cefc",
+          "artifacts/t08/captures/final/run-1/d01-observation.png": "3f95ff15ff7a57e985a47ff1f1aefa1e160227652db8f2df820973226d598409",
+          "artifacts/t08/captures/final/run-1/d01-understand.png": "9fa89665a0b5eede1ec878e97dc4fb5d45827ada9fd3b47b2c6beab09ab6fe75",
+          "artifacts/t08/captures/final/run-1/d02-graph.png": "e2f4bfc3d74e201caeabcedaff51ff8c1369ce275e6759b18cf62b9c23db0d56",
+          "artifacts/t08/captures/final/run-1/d02-understand.png": "e2f4bfc3d74e201caeabcedaff51ff8c1369ce275e6759b18cf62b9c23db0d56",
+          "artifacts/t08/captures/final/run-1/execution/D01/checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+          "artifacts/t08/captures/final/run-1/execution/D01/execution.json": "d3392b9f5e7c0af17680aa6c684457289bd669a5a51339b81c089b52d695d9f4",
+          "artifacts/t08/captures/final/run-1/execution/D01/inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+          "artifacts/t08/captures/final/run-1/execution/D01/investigation.json": "99c90cd8860387868fe06a57fd372ee5e7d712999c18acef14a4d99d29227f26",
+          "artifacts/t08/captures/final/run-1/execution/D01/manifest.json": "e62b03440153e640cfbb7b92f6ae75607b6335001516afe5f96dbccf1f6a2b39",
+          "artifacts/t08/captures/final/run-1/execution/D01/orders.events.jsonl": "d9bd3cd874d7e40e3a5c9ed367072eb095cb77bf05a31d2cdba5558e985ca45e",
+          "artifacts/t08/captures/final/run-1/execution/D01/orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+          "artifacts/t08/captures/final/run-1/execution/D01/payments.events.jsonl": "f898ff707b7f72946df06d767b342f4d00bd481a0e930ec43ff52566118ee13f",
+          "artifacts/t08/captures/final/run-1/execution/D01/payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+          "artifacts/t08/captures/final/run-1/execution/D02/checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+          "artifacts/t08/captures/final/run-1/execution/D02/execution.json": "1382bcd8b55872f749e83008e721c57af529a25207f389ee6f37205313d1a240",
+          "artifacts/t08/captures/final/run-1/execution/D02/inventory.events.json": "2b5d9deaec1dbd676a3d511b416722f14778cfe9ae17eb6b1754987db3789b32",
+          "artifacts/t08/captures/final/run-1/execution/D02/inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+          "artifacts/t08/captures/final/run-1/execution/D02/investigation.json": "82154e773eaa371f90d3f0dff2ff9a4d1758f88bea3ebcb1ea01891c07736388",
+          "artifacts/t08/captures/final/run-1/execution/D02/manifest.json": "8875681543fd8b6fec6cb94e25ed7f98de5943c0568f91d149c7b1b29cec2407",
+          "artifacts/t08/captures/final/run-1/execution/D02/orders.events.json": "c48966c4602e98da54a15116b6c7474d0fa226cf2c5ea5fc58d82db80edce8ac",
+          "artifacts/t08/captures/final/run-1/execution/D02/orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+          "artifacts/t08/captures/final/run-1/execution/D02/payments.events.json": "f35d04b9f04841a95cf3666b92d7bc13953c647d62ea2a0ca105a9a7b9423f3e",
+          "artifacts/t08/captures/final/run-1/execution/D02/payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+          "artifacts/t08/captures/final/run-1/execution/run-report.json": "e1e5a4be7bb08e94dd15af36323e10cac80d14de39ee8f990572999623a3594c",
+          "artifacts/t08/captures/final/run-1/playwright.json": "a7cdb02a5ab29bb54894a76f4674b177ef7a9624123c1bbe7c9757a68b761cc2",
+          "artifacts/t08/captures/final/run-1/sdk-results.json": "150a85475d274046ad9f0c9083e19996ed5ed7a5b2ba6b1a8f80c6657232a71a",
+          "artifacts/t08/captures/final/run-1/sdk-stdout.txt": "7727d7eeb3af0f92b2d0e0eea6f6e1e3a3d63dd00771225853a2434897ef6483",
+          "artifacts/t08/captures/final/run-1/uncertainty.png": "e62f726186d7f16f4b0ac0b14d2f16b659e8549a674c1759620f732764f23af5",
+          "artifacts/t08/captures/final/run-1/workspace.png": "b02d5f227ecaeccc9a96bed6128e6fc617d5712d0605fb0d4985adef52d35128"
+        }
+      },
+      {
+        "label": "run-2",
+        "directory": "artifacts/t08/captures/guarded/run-2",
+        "browser": {
+          "status": "PASS",
+          "recording_kind": "automated real browser rehearsal; not a human timed narration",
+          "revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+          "started_at": "2026-11-22T04:57:34.036Z",
+          "finished_at": "2026-11-22T04:58:32.502Z",
+          "elapsed_seconds": 58.464778700000004,
+          "browser": "159.0.8154.6",
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "timeline": [
+            {
+              "scene": "workspace",
+              "start_seconds": 1.398307,
+              "end_seconds": 6.4822951
+            },
+            {
+              "scene": "d01-graph",
+              "start_seconds": 7.9521148,
+              "end_seconds": 13.0664702
+            },
+            {
+              "scene": "d01-understand",
+              "start_seconds": 13.757130199999999,
+              "end_seconds": 18.8516938
+            },
+            {
+              "scene": "d01-observation",
+              "start_seconds": 19.625997899999998,
+              "end_seconds": 24.7419476
+            },
+            {
+              "scene": "d01-contract",
+              "start_seconds": 25.4819038,
+              "end_seconds": 30.5835909
+            },
+            {
+              "scene": "d01-inventory",
+              "start_seconds": 31.2742085,
+              "end_seconds": 36.3815475
+            },
+            {
+              "scene": "d02-graph",
+              "start_seconds": 37.3964792,
+              "end_seconds": 42.5049036
+            },
+            {
+              "scene": "d02-understand",
+              "start_seconds": 43.156176800000004,
+              "end_seconds": 48.2530447
+            },
+            {
+              "scene": "uncertainty",
+              "start_seconds": 49.177690999999996,
+              "end_seconds": 54.2817724
+            }
+          ],
+          "case_ids": [
+            "4ad80d24d9a94900ba86557e8857f7e0",
+            "5afbb927473e444ca207962ae748376f",
+            "32839c90dd594ff0babdf47dd6af47fb"
+          ],
+          "D01": {
+            "nodes": 4,
+            "edges": 3,
+            "instance": "/currency",
+            "contract": "/components/schemas/Input/required/2",
+            "inventory": "not_applicable",
+            "exact_evidence": true
+          },
+          "D02": {
+            "nodes": 6,
+            "edges": 5,
+            "findings": 0,
+            "imported_fix_verification": "not_tested/schema_only",
+            "executed_verification": "passed/integration_flow"
+          },
+          "D06": {
+            "ui": "missing identifiers/unpaired request, zero edges",
+            "sdk": "configured multiple business candidates, zero confirmed or inferred edges"
+          }
+        },
+        "sdk": {
+          "status": "PASS",
+          "started_at": "2026-11-21T22:58:30.268314-06:00",
+          "finished_at": "2026-11-21T22:58:32.113410-06:00",
+          "sdk": "2.3.0",
+          "protocol": "2026-07-28",
+          "tools": [
+            "get_evidence",
+            "investigate_failure",
+            "load_investigation"
+          ],
+          "cases": [
+            {
+              "scenario": "D01",
+              "case": "4ad80d24d9a94900ba86557e8857f7e0",
+              "revision": 1,
+              "analysis_id": "1c03908544f442e38229a59734372c89",
+              "evidence_count": 21,
+              "parity": true
+            },
+            {
+              "scenario": "D02",
+              "case": "5afbb927473e444ca207962ae748376f",
+              "revision": 1,
+              "analysis_id": "9430b40f7e1c69b43e6e9700e065fd8f",
+              "evidence_count": 28,
+              "parity": true
+            }
+          ],
+          "D06": {
+            "case": "32839c90dd594ff0babdf47dd6af47fb",
+            "confirmed_edges": 0,
+            "inferred_edges": 0,
+            "ambiguity": "multiple_business_candidates",
+            "source": "synthetic missing-ID control"
+          }
+        },
+        "execution_started_at": "2026-11-21T22:57:28.587446-06:00",
+        "execution_finished_at": "2026-11-21T22:57:29.212755-06:00",
+        "playwright_stats": {
+          "startTime": "2026-11-22T04:57:26.412Z",
+          "duration": 68384.67499999999,
+          "expected": 1,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "video": "artifacts/t08/captures/guarded/run-2/capture.webm",
+        "sha256": {
+          "artifacts/t08/captures/guarded/run-2/browser-results.json": "5ec2b7b927f2b6c55bacfe9ef128931a14a7468334e442936441266ca7b5b84e",
+          "artifacts/t08/captures/guarded/run-2/capture.webm": "d5e48eb203d4fe78376f35e0c8539dc32680aa3ddbab9e91a4b9a20dd104c2de",
+          "artifacts/t08/captures/guarded/run-2/current.json": "a15d6aa7c580a9b7e4965bcd8e594f2f3c2b154d18b3dd16ff0c54e159466c70",
+          "artifacts/t08/captures/guarded/run-2/d01-contract.png": "21c4563d087f367b768737a7ea570f5199a65113def6e28a966146040784c876",
+          "artifacts/t08/captures/guarded/run-2/d01-graph.png": "552c3cdbfce869de57c5d166a3b6153a1d1b5ad601e381071d976fc0f85a9eb4",
+          "artifacts/t08/captures/guarded/run-2/d01-inventory.png": "e0978053c9615a7a041190c69359aa19e6115c0854d45f89755a796e493bb58b",
+          "artifacts/t08/captures/guarded/run-2/d01-observation.png": "a14b796ea4118a52dfd46015f97a440f6f8d628ed9c60cfbe9f293c69c447acf",
+          "artifacts/t08/captures/guarded/run-2/d01-understand.png": "15836ae2317b7e98dc4e08e63e070f420d0f35a58c201cbccd697b20c2a93625",
+          "artifacts/t08/captures/guarded/run-2/d02-graph.png": "5b0db669cab1efb7ea90a7aad1f1cdddf6fca1d8ba601d09cf52f370a2912eb2",
+          "artifacts/t08/captures/guarded/run-2/d02-understand.png": "5b0db669cab1efb7ea90a7aad1f1cdddf6fca1d8ba601d09cf52f370a2912eb2",
+          "artifacts/t08/captures/guarded/run-2/execution/D01/checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+          "artifacts/t08/captures/guarded/run-2/execution/D01/execution.json": "20baa4ca3913116ef49aa6b5ba3f84a4dc3c634f9e910e25031fb88817d92033",
+          "artifacts/t08/captures/guarded/run-2/execution/D01/inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+          "artifacts/t08/captures/guarded/run-2/execution/D01/investigation.json": "43c0c0deb1e2f61db21a8f01fcac36fda6c9928b391dd42da2149452e80709f6",
+          "artifacts/t08/captures/guarded/run-2/execution/D01/manifest.json": "e62b03440153e640cfbb7b92f6ae75607b6335001516afe5f96dbccf1f6a2b39",
+          "artifacts/t08/captures/guarded/run-2/execution/D01/orders.events.jsonl": "d6e16d435f30fe5b2fc3201c53b7a6f9e2e05108d5a2bfb13409b38df90ceea3",
+          "artifacts/t08/captures/guarded/run-2/execution/D01/orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+          "artifacts/t08/captures/guarded/run-2/execution/D01/payments.events.jsonl": "868cd6d6ec261e009f6e63e65233613b025ac5befaf390b102410fd40c8f8045",
+          "artifacts/t08/captures/guarded/run-2/execution/D01/payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+          "artifacts/t08/captures/guarded/run-2/execution/D02/checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+          "artifacts/t08/captures/guarded/run-2/execution/D02/execution.json": "8dfddd2ce09dbb7785dba8f3f6eae390452aa3cb3d099daaa589fc0f8393be96",
+          "artifacts/t08/captures/guarded/run-2/execution/D02/inventory.events.json": "e4865dd5291c3def48bbb9f602201977a5cb6adfae2a1914da44e253710df2d3",
+          "artifacts/t08/captures/guarded/run-2/execution/D02/inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+          "artifacts/t08/captures/guarded/run-2/execution/D02/investigation.json": "742bc96144d2caf2e3e555590b1f15186e85993442b1adc2793934328dd50e55",
+          "artifacts/t08/captures/guarded/run-2/execution/D02/manifest.json": "8875681543fd8b6fec6cb94e25ed7f98de5943c0568f91d149c7b1b29cec2407",
+          "artifacts/t08/captures/guarded/run-2/execution/D02/orders.events.json": "41c1ae0a43ca30f8369cf8d8eb7b7ec89b5b647bb81bfd2100ba94f853610452",
+          "artifacts/t08/captures/guarded/run-2/execution/D02/orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+          "artifacts/t08/captures/guarded/run-2/execution/D02/payments.events.json": "7aff44063735e87a5e9a07c2186e1ec9309b9db3f6fd4ca98d65cbc884ba726c",
+          "artifacts/t08/captures/guarded/run-2/execution/D02/payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+          "artifacts/t08/captures/guarded/run-2/execution/run-report.json": "ba2ebd94e9c85053496a369cf979d658f164551fa61d5a1ee8c6bbda8ce757a5",
+          "artifacts/t08/captures/guarded/run-2/playwright.json": "c300bcbdfe64877104bb2e831a3ab63e5d3ccf9ae9979f36092ee14345b5df2e",
+          "artifacts/t08/captures/guarded/run-2/sdk-results.json": "c92ad2fc224658ec0383137af5f3cca65f356e9dc969f1b4f0164eb251a1b2ad",
+          "artifacts/t08/captures/guarded/run-2/sdk-stdout.txt": "17a2f85f4f7af200cf7702e879532985bea3fe9dce1defa3c4195b932a3749c8",
+          "artifacts/t08/captures/guarded/run-2/source-verification.json": "284ca22b0ad653ee15175bf483c2478c0435b3779b3d2c00890cc7c1380ea1d9",
+          "artifacts/t08/captures/guarded/run-2/uncertainty.png": "1e14d3c39b17f98ee3ef4e614eb18522d03afe58320a76c48f9298fbda55bdce",
+          "artifacts/t08/captures/guarded/run-2/workspace.png": "b02d5f227ecaeccc9a96bed6128e6fc617d5712d0605fb0d4985adef52d35128"
+        }
+      }
+    ]
+  },
+  "capture_count": {
+    "original_1920x1080_PNG": 18,
+    "raw_WebM_recordings": 2,
+    "distinct_case_ids": 6,
+    "original_rehearsal_hashes_verified": 71
+  },
+  "commands": [
+    {
+      "command": "FLOWTRACE_T08_SESSION=final FLOWTRACE_T08_RUN=run-1 npm.cmd --prefix web run test:e2e -- --config=playwright.t08.config.ts",
+      "environment_notation": "Set the two environment variables separately in PowerShell, as documented.",
+      "exit_code": 0,
+      "result": "1 passed, 0 skipped/failed/flaky; actual D01/D02/D06 and SDK"
+    },
+    {
+      "command": "FLOWTRACE_T08_SESSION=guarded FLOWTRACE_T08_RUN=run-2 npm.cmd --prefix web run test:e2e -- --config=playwright.t08.config.ts",
+      "environment_notation": "Set the two environment variables separately in PowerShell, as documented.",
+      "exit_code": 0,
+      "result": "1 passed, 0 skipped/failed/flaky; actual D01/D02/D06 and SDK"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m py_compile scripts/t08_browser_backend.py scripts/t08_sdk.py",
+      "exit_code": 0
+    },
+    {
+      "command": "npm.cmd --prefix web run typecheck",
+      "exit_code": 0,
+      "log": "artifacts/t08/typecheck-final.log"
+    },
+    {
+      "command": "npm.cmd --prefix web run test:e2e -- --list",
+      "exit_code": 0,
+      "result": "22 original tests discovered; T08 capture is opt-in",
+      "log": "artifacts/t08/discovery-final.log"
+    },
+    {
+      "command": "npm.cmd --prefix presentation/t08/video run lint",
+      "exit_code": 0,
+      "result": "tsc --noEmit"
+    },
+    {
+      "command": "npm.cmd run build",
+      "cwd": "presentation/t08/video",
+      "exit_code": 0,
+      "result": "Remotion production bundle"
+    },
+    {
+      "command": "npm.cmd audit --json",
+      "cwd": "presentation/t08/video",
+      "exit_code": 0,
+      "result": "0 vulnerabilities"
+    },
+    {
+      "command": "npx.cmd remotion render FlowTraceDemo ../../../artifacts/t08/video/flowtrace-demo.mp4 --codec=h264 --concurrency=3 --log=error",
+      "cwd": "presentation/t08/video",
+      "exit_code": 0
+    },
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File presentation/t08/deck/build.ps1 -CaptureDir artifacts/t08/captures/final/run-1 -OutputDir artifacts/t08/deck/v5",
+      "exit_code": 0,
+      "result": "8 slides, PPTX reopened, PDF and PNG export verified"
+    },
+    {
+      "command": "git -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --cached --check",
+      "exit_code": 0,
+      "result": "Clean staged diff; native CRLF accepted explicitly without changing repository configuration."
+    }
+  ],
+  "video": {
+    "status": "PASS",
+    "render": {
+      "command": [
+        "npx.cmd",
+        "remotion",
+        "render",
+        "FlowTraceDemo",
+        "../../../artifacts/t08/video/flowtrace-demo.mp4",
+        "--codec=h264",
+        "--concurrency=3",
+        "--log=error"
+      ],
+      "started_at": "2026-11-21T23:06:32.617713-06:00",
+      "finished_at": "2026-11-21T23:10:19.790396-06:00",
+      "seconds": 227.17199999999866,
+      "exit_code": 0
+    },
+    "output": "artifacts/t08/video/flowtrace-demo.mp4",
+    "sha256": "9878d820ee01496a52de4dc8e18092e77d49677da6f6a3068c714bffb35ca237",
+    "bytes": 22014592,
+    "duration_seconds": 164.011,
+    "video": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30/1",
+      "nb_frames": "4920"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration": "164.011000"
+    },
+    "full_stream_decode_exit_code": 0,
+    "review_frames": [
+      "artifacts/t08/video/final-frame-23.png",
+      "artifacts/t08/video/final-frame-74.png",
+      "artifacts/t08/video/final-frame-154.png"
+    ],
+    "source_hashes": {
+      "presentation/t08/video/.gitignore": "fd2a8f13542696ff0a5cf9d75a1698cb65a8391c9778b872de1ac5b168635364",
+      "presentation/t08/video/.prettierrc": "10e86224d2f90945fbe57db21ac109bdb0ce9b5d7470e7b78fa5f8b6d49a1afd",
+      "presentation/t08/video/asset-manifest.json": "cb6122c170c3f4911fdeb22dd05072bb4de7434caa980f5bc14d73b32ca67577",
+      "presentation/t08/video/captions.json": "e79b45cadf8eb00f13e625f45a997d4850599c81df8d51d3971ff87d207218b7",
+      "presentation/t08/video/package-lock.json": "7b0d21a8541a3e4a273f53b10f382042764c9557f749a4ecc59422e52c4ede22",
+      "presentation/t08/video/package.json": "20e8b890d400349aadbec13b4b9c78cd308bbd5e32b7428d9c656de33b4961e3",
+      "presentation/t08/video/README.md": "922326a93c9f45399acbc389ed8cb7f2d2c446d0fb776b24bb4f928002a430a3",
+      "presentation/t08/video/remotion.config.ts": "af5ce97f98b2c91a7891f2bef4801f7dc700843f010fd81e1566d9eebf6f5ad1",
+      "presentation/t08/video/scenes.json": "9ee431e0e800674a9417e647d67687dbb9660df87a310cc1da216e9aff0fb3ba",
+      "presentation/t08/video/subtitles.srt": "0ae20099cff78266dbe29db01750463e48ee2869adb9bebf22fadac3a2749fac",
+      "presentation/t08/video/tsconfig.json": "a6fbcf514dbfd3d116c3f7f78b72949c8c2ff45bdbe17aeff4c97e16bc1327fa",
+      "presentation/t08/video/scripts/build-timeline.py": "2940b3331bbd94546f56aba67349185a9d3f7239ff7dd9dc0e1027c4e8eb2334",
+      "presentation/t08/video/scripts/narrate.ps1": "790f3bb21e2366103e5dfc029a4472b91c5318f18927bb018423c0ec7036a947",
+      "presentation/t08/video/scripts/prepare-media.py": "6bcfbec8d23399242e1f101eb2f6f6e63de971b7d83a39696202dc9894a13cce",
+      "presentation/t08/video/src/basic-captions.element.tsx": "845ef4135451032e82aec3366200c4d555a970f4760fbf5f6967278222b97df8",
+      "presentation/t08/video/src/Composition.tsx": "f476d8e66c4ba6c54c0a2b85b3e519637c8d23698c99edc3d2574fc2ae33bc24",
+      "presentation/t08/video/src/index.ts": "957e481dd33a29b4a55ae0e95dbf763b7e48c37c427ca4bd1275faf34bc07a74",
+      "presentation/t08/video/src/recorded-evidence.ts": "ad519f8d14ccb79d9867b2e2c51ed6a657cfcb34f2fb801d8b0b3b902fb1cb17",
+      "presentation/t08/video/src/Root.tsx": "7989669de8801ac90f2b40b57bbf4494c775a4fa15e556bcb4949d98fcbd6bbe",
+      "presentation/t08/video/src/Shot.tsx": "041350d8da7e6dd5a6fe1c287344a60dfcbacbafaa590f8e61dfa13fef754799"
+    },
+    "narration": "Real offline generated Microsoft Zira Desktop, not human recording. 10 explicit 16kHz PCM sources; non-silent and complete scene duration assertions pass.",
+    "captions": "All word intervals nonnegative/increasing/within audio; all audio fits scene. JSON/SRT and inline source editable.",
+    "capture_manifest": {
+      "revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+      "recording": "automated real browser captures, edited presentation",
+      "source_directory": "artifacts/t08/captures/final/run-1",
+      "images": {
+        "d01-contract.png": "80f10652f3cb7c55a4e5cc7c5be17cd3633cbcebaeb4c4381849441adc584c52",
+        "d01-graph.png": "bfb7c6a1a5d27b29567dd2ad3246dfad906bdedf004a3528f36945f76e946c7d",
+        "d01-inventory.png": "a81d659f3646060b8b2a5cf20c122c3ce7d4e4ec3e1f320c44f9865950c6cefc",
+        "d01-observation.png": "3f95ff15ff7a57e985a47ff1f1aefa1e160227652db8f2df820973226d598409",
+        "d01-understand.png": "9fa89665a0b5eede1ec878e97dc4fb5d45827ada9fd3b47b2c6beab09ab6fe75",
+        "d02-graph.png": "e2f4bfc3d74e201caeabcedaff51ff8c1369ce275e6759b18cf62b9c23db0d56",
+        "d02-understand.png": "e2f4bfc3d74e201caeabcedaff51ff8c1369ce275e6759b18cf62b9c23db0d56",
+        "uncertainty.png": "e62f726186d7f16f4b0ac0b14d2f16b659e8549a674c1759620f732764f23af5",
+        "workspace.png": "b02d5f227ecaeccc9a96bed6128e6fc617d5712d0605fb0d4985adef52d35128"
+      },
+      "current_index_sha256": "09c496e7a310ad3ff45ad61fa864363f70f47dcc5ab7bee2acd3d6fe428af0a9"
+    },
+    "dependency_audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "limitations": [
+      "Edited still-capture film with synthetic voice; raw actual browser WebM supplied separately as fallback.",
+      "No human voiceover or music; only Windows local speech/browser build tested.",
+      "Images may be cropped/enlarged; pixels/evidence are unchanged.",
+      "Report/MCP cards are editorial summaries, not fabricated application features."
+    ],
+    "failed_attempts": [
+      "Initial SAPI default output format produced invalid word timing; regenerated explicit 16kHz PCM and all caption intervals validated.",
+      "Nonconsecutive render-frame preview with audio hit EINVAL; muted visual preview succeeded. Full sequential audio render passed.",
+      "Early full renders intentionally stopped for UTF-8 label correction and footer/caption overlap; only final source accepted.",
+      "Scaffold unused ESLint dependency chain had 9 moderate advisories; removed before final audit 0."
+    ],
+    "visual_review": {
+      "status": "PASS",
+      "method": "Inspected PNG frames extracted from the accepted MP4 at 23, 74 and 154 seconds. Readable original UI, clean labels, subtitles within frame, no footer collision, closing revision and pre-event disclosure visible. Earlier source-frame reviews also checked exact request, contract, Inventory and report scenes.",
+      "limitation": "Sampled visual inspection; full audio/video stream decoding completed, but a human did not listen to the entire narration."
+    },
+    "studio_shutdown": "Stopped the owned port 3100 Studio process after preview; no listener remained.",
+    "full_stream_decode_command": [
+      "npx.cmd",
+      "remotion",
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "artifacts/t08/video/flowtrace-demo.mp4",
+      "-c:v",
+      "rawvideo",
+      "-c:a",
+      "pcm_s16le",
+      "-f",
+      "null",
+      "-"
+    ],
+    "project_checks": [
+      {
+        "command": "npm.cmd run lint",
+        "result": "tsc --noEmit",
+        "exit_code": 0
+      },
+      {
+        "command": "npm.cmd run build",
+        "result": "Remotion bundle generated successfully",
+        "exit_code": 0
+      },
+      {
+        "command": "npm.cmd audit --json",
+        "result": "0 vulnerabilities, all severities",
+        "exit_code": 0
+      }
+    ]
+  },
+  "narration_audio": [
+    {
+      "file": "01.wav",
+      "rms": 0.09146658524204986,
+      "peak": 0.6744384765625,
+      "sha256": "a67c22151130d7f7faab39f24ccb8001e23dcaa536d429f7819e052eaf2dd8f8"
+    },
+    {
+      "file": "02.wav",
+      "rms": 0.09014145700423855,
+      "peak": 0.6871337890625,
+      "sha256": "a7feac34129a806d5e53e0b2c9b7926bc4150641224520538876633d275e26b5"
+    },
+    {
+      "file": "03.wav",
+      "rms": 0.09253477080642285,
+      "peak": 0.682769775390625,
+      "sha256": "02fec580ee142eb38cd5d0e4825440bda509eb6771da53156d532de6b7cdaa2e"
+    },
+    {
+      "file": "04.wav",
+      "rms": 0.09287238310476313,
+      "peak": 0.65081787109375,
+      "sha256": "68223764c89c4fe5b14cde762fdfa1254d61f43e2a62ea4bc5d2eb2c4869845b"
+    },
+    {
+      "file": "05.wav",
+      "rms": 0.09372178233523942,
+      "peak": 0.6800537109375,
+      "sha256": "95489c78f7d7393656a10734a49daa1db5f52fa3aa829d01cb350af8bd45e68a"
+    },
+    {
+      "file": "06.wav",
+      "rms": 0.09439095038079208,
+      "peak": 0.646881103515625,
+      "sha256": "92507c1507a589ec7b084c692516599bd1bf6220d902e068e903fffea624edd7"
+    },
+    {
+      "file": "07.wav",
+      "rms": 0.09441416050629137,
+      "peak": 0.675262451171875,
+      "sha256": "36798aee813abdb1e2ee45cc60eea9c3e6ea7aaaeae07f59199e0663e486f1f9"
+    },
+    {
+      "file": "08.wav",
+      "rms": 0.09460539253580244,
+      "peak": 0.755340576171875,
+      "sha256": "bc415793161fab598635bf14d5efc5bbf8b1eea9cc52860216e93d9061e304f1"
+    },
+    {
+      "file": "09.wav",
+      "rms": 0.10085905724450249,
+      "peak": 0.72161865234375,
+      "sha256": "473c2b00a756fd910ccb035695ae90e12e1a0b58c72acfd540db4cb6e241fbe9"
+    },
+    {
+      "file": "10.wav",
+      "rms": 0.0917671867158422,
+      "peak": 0.64373779296875,
+      "sha256": "6b3d45ec70dcd15eec25b595612d9a1ec5cfe35cc6a3ea44a2ab24f6e5b99862"
+    }
+  ],
+  "deck": {
+    "build": {
+      "status": "PASS",
+      "slides": 8,
+      "powerPointVersion": "16.0",
+      "sourceRevision": "ed232255f09da83f684c8803f4bb862816e4443a",
+      "editableTextShapes": 37,
+      "overflow": 0,
+      "captureDirectory": "artifacts/t08/captures/final/run-1",
+      "outputDirectory": "artifacts/t08/deck/v5",
+      "outputs": [
+        {
+          "sha256": "baf086dc48a081344386b63789665dbf1603decfc429028973228d3f59f91d92",
+          "name": "FlowTrace-T08-Pitch.pptx"
+        },
+        {
+          "sha256": "644d0f35bc477f677905bc596a8600b83bc900e9df0fc107b1518b603d719e51",
+          "name": "FlowTrace-T08-Pitch.pdf"
+        }
+      ]
+    },
+    "package": {
+      "slides": 8,
+      "speaker_notes": 8,
+      "editable_text_runs": 37,
+      "embedded_original_capture_sha256": {
+        "d01-graph.png": "bfb7c6a1a5d27b29567dd2ad3246dfad906bdedf004a3528f36945f76e946c7d",
+        "d01-understand.png": "9fa89665a0b5eede1ec878e97dc4fb5d45827ada9fd3b47b2c6beab09ab6fe75",
+        "d02-graph.png": "e2f4bfc3d74e201caeabcedaff51ff8c1369ce275e6759b18cf62b9c23db0d56",
+        "uncertainty.png": "e62f726186d7f16f4b0ac0b14d2f16b659e8549a674c1759620f732764f23af5"
+      },
+      "external_links": 0,
+      "personal_path_hits": 0,
+      "author": "FlowTrace project"
+    },
+    "all_slides_visually_reviewed": true,
+    "text_bound_assertions": "All 37 text runs pass width and height checks; 0 overflow."
+  },
+  "artifact_sha256": {
+    "artifacts/t08/captures/final/run-1/browser-results.json": "f53522a99c5eb4c1e0cfbceca9e3b58d068a4881939c252a34e36ffcdb03e157",
+    "artifacts/t08/captures/final/run-1/capture.webm": "345ea6400fa6179943a55f75aaa8e90151aba3c91580e4c9e4bd2fdf00a6ab38",
+    "artifacts/t08/captures/final/run-1/current.json": "09c496e7a310ad3ff45ad61fa864363f70f47dcc5ab7bee2acd3d6fe428af0a9",
+    "artifacts/t08/captures/final/run-1/d01-contract.png": "80f10652f3cb7c55a4e5cc7c5be17cd3633cbcebaeb4c4381849441adc584c52",
+    "artifacts/t08/captures/final/run-1/d01-graph.png": "bfb7c6a1a5d27b29567dd2ad3246dfad906bdedf004a3528f36945f76e946c7d",
+    "artifacts/t08/captures/final/run-1/d01-inventory.png": "a81d659f3646060b8b2a5cf20c122c3ce7d4e4ec3e1f320c44f9865950c6cefc",
+    "artifacts/t08/captures/final/run-1/d01-observation.png": "3f95ff15ff7a57e985a47ff1f1aefa1e160227652db8f2df820973226d598409",
+    "artifacts/t08/captures/final/run-1/d01-understand.png": "9fa89665a0b5eede1ec878e97dc4fb5d45827ada9fd3b47b2c6beab09ab6fe75",
+    "artifacts/t08/captures/final/run-1/d02-graph.png": "e2f4bfc3d74e201caeabcedaff51ff8c1369ce275e6759b18cf62b9c23db0d56",
+    "artifacts/t08/captures/final/run-1/d02-understand.png": "e2f4bfc3d74e201caeabcedaff51ff8c1369ce275e6759b18cf62b9c23db0d56",
+    "artifacts/t08/captures/final/run-1/execution/D01/checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+    "artifacts/t08/captures/final/run-1/execution/D01/execution.json": "d3392b9f5e7c0af17680aa6c684457289bd669a5a51339b81c089b52d695d9f4",
+    "artifacts/t08/captures/final/run-1/execution/D01/inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+    "artifacts/t08/captures/final/run-1/execution/D01/investigation.json": "99c90cd8860387868fe06a57fd372ee5e7d712999c18acef14a4d99d29227f26",
+    "artifacts/t08/captures/final/run-1/execution/D01/manifest.json": "e62b03440153e640cfbb7b92f6ae75607b6335001516afe5f96dbccf1f6a2b39",
+    "artifacts/t08/captures/final/run-1/execution/D01/orders.events.jsonl": "d9bd3cd874d7e40e3a5c9ed367072eb095cb77bf05a31d2cdba5558e985ca45e",
+    "artifacts/t08/captures/final/run-1/execution/D01/orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+    "artifacts/t08/captures/final/run-1/execution/D01/payments.events.jsonl": "f898ff707b7f72946df06d767b342f4d00bd481a0e930ec43ff52566118ee13f",
+    "artifacts/t08/captures/final/run-1/execution/D01/payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+    "artifacts/t08/captures/final/run-1/execution/D02/checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+    "artifacts/t08/captures/final/run-1/execution/D02/execution.json": "1382bcd8b55872f749e83008e721c57af529a25207f389ee6f37205313d1a240",
+    "artifacts/t08/captures/final/run-1/execution/D02/inventory.events.json": "2b5d9deaec1dbd676a3d511b416722f14778cfe9ae17eb6b1754987db3789b32",
+    "artifacts/t08/captures/final/run-1/execution/D02/inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+    "artifacts/t08/captures/final/run-1/execution/D02/investigation.json": "82154e773eaa371f90d3f0dff2ff9a4d1758f88bea3ebcb1ea01891c07736388",
+    "artifacts/t08/captures/final/run-1/execution/D02/manifest.json": "8875681543fd8b6fec6cb94e25ed7f98de5943c0568f91d149c7b1b29cec2407",
+    "artifacts/t08/captures/final/run-1/execution/D02/orders.events.json": "c48966c4602e98da54a15116b6c7474d0fa226cf2c5ea5fc58d82db80edce8ac",
+    "artifacts/t08/captures/final/run-1/execution/D02/orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+    "artifacts/t08/captures/final/run-1/execution/D02/payments.events.json": "f35d04b9f04841a95cf3666b92d7bc13953c647d62ea2a0ca105a9a7b9423f3e",
+    "artifacts/t08/captures/final/run-1/execution/D02/payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+    "artifacts/t08/captures/final/run-1/execution/run-report.json": "e1e5a4be7bb08e94dd15af36323e10cac80d14de39ee8f990572999623a3594c",
+    "artifacts/t08/captures/final/run-1/playwright.json": "a7cdb02a5ab29bb54894a76f4674b177ef7a9624123c1bbe7c9757a68b761cc2",
+    "artifacts/t08/captures/final/run-1/sdk-results.json": "150a85475d274046ad9f0c9083e19996ed5ed7a5b2ba6b1a8f80c6657232a71a",
+    "artifacts/t08/captures/final/run-1/sdk-stdout.txt": "7727d7eeb3af0f92b2d0e0eea6f6e1e3a3d63dd00771225853a2434897ef6483",
+    "artifacts/t08/captures/final/run-1/uncertainty.png": "e62f726186d7f16f4b0ac0b14d2f16b659e8549a674c1759620f732764f23af5",
+    "artifacts/t08/captures/final/run-1/workspace.png": "b02d5f227ecaeccc9a96bed6128e6fc617d5712d0605fb0d4985adef52d35128",
+    "artifacts/t08/captures/guarded/run-2/browser-results.json": "5ec2b7b927f2b6c55bacfe9ef128931a14a7468334e442936441266ca7b5b84e",
+    "artifacts/t08/captures/guarded/run-2/capture.webm": "d5e48eb203d4fe78376f35e0c8539dc32680aa3ddbab9e91a4b9a20dd104c2de",
+    "artifacts/t08/captures/guarded/run-2/current.json": "a15d6aa7c580a9b7e4965bcd8e594f2f3c2b154d18b3dd16ff0c54e159466c70",
+    "artifacts/t08/captures/guarded/run-2/d01-contract.png": "21c4563d087f367b768737a7ea570f5199a65113def6e28a966146040784c876",
+    "artifacts/t08/captures/guarded/run-2/d01-graph.png": "552c3cdbfce869de57c5d166a3b6153a1d1b5ad601e381071d976fc0f85a9eb4",
+    "artifacts/t08/captures/guarded/run-2/d01-inventory.png": "e0978053c9615a7a041190c69359aa19e6115c0854d45f89755a796e493bb58b",
+    "artifacts/t08/captures/guarded/run-2/d01-observation.png": "a14b796ea4118a52dfd46015f97a440f6f8d628ed9c60cfbe9f293c69c447acf",
+    "artifacts/t08/captures/guarded/run-2/d01-understand.png": "15836ae2317b7e98dc4e08e63e070f420d0f35a58c201cbccd697b20c2a93625",
+    "artifacts/t08/captures/guarded/run-2/d02-graph.png": "5b0db669cab1efb7ea90a7aad1f1cdddf6fca1d8ba601d09cf52f370a2912eb2",
+    "artifacts/t08/captures/guarded/run-2/d02-understand.png": "5b0db669cab1efb7ea90a7aad1f1cdddf6fca1d8ba601d09cf52f370a2912eb2",
+    "artifacts/t08/captures/guarded/run-2/execution/D01/checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+    "artifacts/t08/captures/guarded/run-2/execution/D01/execution.json": "20baa4ca3913116ef49aa6b5ba3f84a4dc3c634f9e910e25031fb88817d92033",
+    "artifacts/t08/captures/guarded/run-2/execution/D01/inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+    "artifacts/t08/captures/guarded/run-2/execution/D01/investigation.json": "43c0c0deb1e2f61db21a8f01fcac36fda6c9928b391dd42da2149452e80709f6",
+    "artifacts/t08/captures/guarded/run-2/execution/D01/manifest.json": "e62b03440153e640cfbb7b92f6ae75607b6335001516afe5f96dbccf1f6a2b39",
+    "artifacts/t08/captures/guarded/run-2/execution/D01/orders.events.jsonl": "d6e16d435f30fe5b2fc3201c53b7a6f9e2e05108d5a2bfb13409b38df90ceea3",
+    "artifacts/t08/captures/guarded/run-2/execution/D01/orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+    "artifacts/t08/captures/guarded/run-2/execution/D01/payments.events.jsonl": "868cd6d6ec261e009f6e63e65233613b025ac5befaf390b102410fd40c8f8045",
+    "artifacts/t08/captures/guarded/run-2/execution/D01/payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+    "artifacts/t08/captures/guarded/run-2/execution/D02/checkout.workflow.json": "0ac9e3eeb3b55217950baa0a68c2afa7e1a124fa6815e1d8d8573a9579ecb3e7",
+    "artifacts/t08/captures/guarded/run-2/execution/D02/execution.json": "8dfddd2ce09dbb7785dba8f3f6eae390452aa3cb3d099daaa589fc0f8393be96",
+    "artifacts/t08/captures/guarded/run-2/execution/D02/inventory.events.json": "e4865dd5291c3def48bbb9f602201977a5cb6adfae2a1914da44e253710df2d3",
+    "artifacts/t08/captures/guarded/run-2/execution/D02/inventory.openapi.json": "76180e29743934cd692c3ea6c4fb28d090dc463a58aa3b0ae39c237283fd4a54",
+    "artifacts/t08/captures/guarded/run-2/execution/D02/investigation.json": "742bc96144d2caf2e3e555590b1f15186e85993442b1adc2793934328dd50e55",
+    "artifacts/t08/captures/guarded/run-2/execution/D02/manifest.json": "8875681543fd8b6fec6cb94e25ed7f98de5943c0568f91d149c7b1b29cec2407",
+    "artifacts/t08/captures/guarded/run-2/execution/D02/orders.events.json": "41c1ae0a43ca30f8369cf8d8eb7b7ec89b5b647bb81bfd2100ba94f853610452",
+    "artifacts/t08/captures/guarded/run-2/execution/D02/orders.openapi.json": "0e281a7b7efa0f4c9ea00954db5b52e7c60825edcc6831b1f6f33dcd49e9940b",
+    "artifacts/t08/captures/guarded/run-2/execution/D02/payments.events.json": "7aff44063735e87a5e9a07c2186e1ec9309b9db3f6fd4ca98d65cbc884ba726c",
+    "artifacts/t08/captures/guarded/run-2/execution/D02/payments.openapi.json": "d1fe0f1ef4e67b0483f4fa8730f060cabadb2db0ca9b6594f3de145ad5f82f03",
+    "artifacts/t08/captures/guarded/run-2/execution/run-report.json": "ba2ebd94e9c85053496a369cf979d658f164551fa61d5a1ee8c6bbda8ce757a5",
+    "artifacts/t08/captures/guarded/run-2/playwright.json": "c300bcbdfe64877104bb2e831a3ab63e5d3ccf9ae9979f36092ee14345b5df2e",
+    "artifacts/t08/captures/guarded/run-2/sdk-results.json": "c92ad2fc224658ec0383137af5f3cca65f356e9dc969f1b4f0164eb251a1b2ad",
+    "artifacts/t08/captures/guarded/run-2/sdk-stdout.txt": "17a2f85f4f7af200cf7702e879532985bea3fe9dce1defa3c4195b932a3749c8",
+    "artifacts/t08/captures/guarded/run-2/source-verification.json": "284ca22b0ad653ee15175bf483c2478c0435b3779b3d2c00890cc7c1380ea1d9",
+    "artifacts/t08/captures/guarded/run-2/uncertainty.png": "1e14d3c39b17f98ee3ef4e614eb18522d03afe58320a76c48f9298fbda55bdce",
+    "artifacts/t08/captures/guarded/run-2/workspace.png": "b02d5f227ecaeccc9a96bed6128e6fc617d5712d0605fb0d4985adef52d35128",
+    "artifacts/t08/deck/v5/FlowTrace-T08-Pitch.pptx": "baf086dc48a081344386b63789665dbf1603decfc429028973228d3f59f91d92",
+    "artifacts/t08/deck/v5/FlowTrace-T08-Pitch.pdf": "644d0f35bc477f677905bc596a8600b83bc900e9df0fc107b1518b603d719e51",
+    "artifacts/t08/video/flowtrace-demo.mp4": "9878d820ee01496a52de4dc8e18092e77d49677da6f6a3068c714bffb35ca237",
+    "artifacts/t08/captures/rehearsal-manifest.json": "c21fd5558bc6beb849bcb52c605749405d36fb69d3f6f62064da6664e0e80e43",
+    "artifacts/t08/video/render-verification.json": "973d050c81cab9fa1ae12d51464295828ec2b30a08c93fecf70aabcae7cb702d",
+    "artifacts/t08/video/audio-verification.json": "ecc6e413d4bcf8c32ca00fc280aa3f5169ae823fa6169603fe2469218dfc859c",
+    "artifacts/t08/video/npm-audit-final.json": "4a6c4098892b56194649b7fa2deb6a33531f6a531d4102061ed67a542446cdf6",
+    "artifacts/t08/deck/v5/build-report.json": "4f4abb0e72528bc1663a0cf29b9eef63c77a9d1d04516caa6c2c359cd6c03546",
+    "artifacts/t08/deck/v5/package-verification.json": "3367532c46594901bb6af79c561de3d7d732f7aee37e3da99cf223b7308bbb8d",
+    "artifacts/t08/deck/v5/text-bounds.json": "913fccbffa4d39737f283aba728790597966086d57324bb94b404986c2b47e19"
+  },
+  "independent_review": "Capture reviewer confirmed evidence counts, commands/reset guards, scopes, disclosures and canonical T08 gates with no blocking mismatch; no edits or product reruns.",
+  "not_run": [
+    "Human spoken five-minute rehearsal",
+    "Full human listening to final narration",
+    "Full T07 regression suite during T08: application unchanged; dated T07 results remain separate",
+    "Other operating systems/browsers, desktop MCP clients and slide-app imports"
+  ],
+  "limitations": [
+    "Synthetic local data and bounded engine support only",
+    "Unsigned sandbox integration verification; no production fix claim",
+    "Edited screenshot film with local synthetic voice; raw actual browser recordings retained separately",
+    "Generated media and databases remain ignored local artifacts, not Git content",
+    "Organizer eligibility, licensing and exact submission requirements remain pending; T09 not started"
+  ],
+  "failed_attempts": [
+    "Recording-helper selectors/collapsed controls corrected; earlier failures and interrupted pre-guard attempt excluded from accepted recordings",
+    "Earlier Office metadata/XML/text-format automation failed; final sanitized deck reopened and passed",
+    "Initial SAPI default output format produced invalid word timing; regenerated explicit 16kHz PCM and all caption intervals validated.",
+    "Nonconsecutive render-frame preview with audio hit EINVAL; muted visual preview succeeded. Full sequential audio render passed.",
+    "Early full renders intentionally stopped for UTF-8 label correction and footer/caption overlap; only final source accepted.",
+    "Scaffold unused ESLint dependency chain had 9 moderate advisories; removed before final audit 0."
+  ],
+  "disclosure": "Pre-event planning, the separate private November 16 prototype and LATE_CAPTURE remain disclosed. Private code/history/original repository/backups were not accessed or imported.",
+  "external_changes": "No push, merge, deployment, publication, Marketplace action or submission.",
+  "source_review": {
+    "files_reviewed": [
+      "HACKATHON_PROGRESS.md",
+      "README.md",
+      "docs/ROADMAP.md",
+      "docs/T08_DEMO_READINESS.md",
+      "docs/evidence/T08_VERIFICATION.json",
+      "docs/t08/LIVE_DEMO.md",
+      "docs/t08/VIDEO_PLAN.md",
+      "presentation/t08/deck/README.md",
+      "presentation/t08/deck/REVIEW.md",
+      "presentation/t08/deck/build.ps1",
+      "presentation/t08/deck/slides.json",
+      "presentation/t08/deck/verify_package.py",
+      "presentation/t08/video/.gitignore",
+      "presentation/t08/video/.prettierrc",
+      "presentation/t08/video/README.md",
+      "presentation/t08/video/asset-manifest.json",
+      "presentation/t08/video/captions.json",
+      "presentation/t08/video/package-lock.json",
+      "presentation/t08/video/package.json",
+      "presentation/t08/video/remotion.config.ts",
+      "presentation/t08/video/scenes.json",
+      "presentation/t08/video/scripts/build-timeline.py",
+      "presentation/t08/video/scripts/narrate.ps1",
+      "presentation/t08/video/scripts/prepare-media.py",
+      "presentation/t08/video/src/Composition.tsx",
+      "presentation/t08/video/src/Root.tsx",
+      "presentation/t08/video/src/Shot.tsx",
+      "presentation/t08/video/src/basic-captions.element.tsx",
+      "presentation/t08/video/src/index.ts",
+      "presentation/t08/video/src/recorded-evidence.ts",
+      "presentation/t08/video/subtitles.srt",
+      "presentation/t08/video/tsconfig.json",
+      "scripts/t08_browser_backend.py",
+      "scripts/t08_sdk.py",
+      "web/e2e/t08.capture.ts",
+      "web/playwright.t08.config.ts"
+    ],
+    "personal_path_or_secret_pattern_hits": [],
+    "scan_scope": "Changed/new source, portable evidence and presentation metadata; pattern scan plus review, not universal PII detection.",
+    "local_markdown_targets_checked": 75,
+    "broken_local_markdown_targets": [],
+    "nested_video_git_repository": false,
+    "generated_media_excluded": true,
+    "staged_diff_review": "Reviewed all 36 file paths and documentation/capture/presentation changes; application code, runtime locks and generated media excluded. Native Windows CRLF is accepted by the one-command whitespace check."
+  }
+}

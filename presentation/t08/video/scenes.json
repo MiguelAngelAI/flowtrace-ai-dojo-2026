@@ -1,0 +1,102 @@
+[
+  {
+    "id": "01",
+    "start": 0,
+    "duration": 12,
+    "title": "An error is only the beginning.",
+    "chapter": "FLOWTRACE AI",
+    "image": "d01-graph.png",
+    "focus": "overview",
+    "voice": "An order failed. The error is visible, but the explanation is scattered. FlowTrace brings the transaction, its contract, and the supporting evidence into one local investigation workspace."
+  },
+  {
+    "id": "02",
+    "start": 12,
+    "duration": 17,
+    "title": "Trace the observed transaction.",
+    "chapter": "01 / TRACE IT",
+    "image": "d01-graph.png",
+    "focus": "full",
+    "voice": "This is a recorded investigation of a real, synthetic sandbox run. Orders calls Payments. Payments rejects the request, and Orders returns an error. Every observed node links back to captured source evidence. The graph does not invent a missing hop."
+  },
+  {
+    "id": "03",
+    "start": 29,
+    "duration": 18,
+    "title": "The request is missing currency.",
+    "chapter": "OBSERVED EVIDENCE",
+    "image": "d01-observation.png",
+    "focus": "right",
+    "voice": "The selected finding identifies a required field: currency. Open the observation to inspect the actual Payments request. It contains an order identifier and an amount, but no currency. The source locator and hashes preserve where this observation came from."
+  },
+  {
+    "id": "04",
+    "start": 47,
+    "duration": 16,
+    "title": "The contract supplies the expectation.",
+    "chapter": "DECLARED EXPECTATION",
+    "image": "d01-contract.png",
+    "focus": "right",
+    "voice": "Now open the expectation. The selected OpenAPI contract requires currency. This is a traceable discrepancy between a captured request and a declared contract. It is not a guess from an error message, and it does not prove a universal root cause."
+  },
+  {
+    "id": "05",
+    "start": 63,
+    "duration": 20,
+    "title": "Understand the difference.",
+    "chapter": "02 / UNDERSTAND IT",
+    "image": "d01-understand.png",
+    "focus": "understand",
+    "voice": "Understand It connects what happened, what was expected, and what differs. It keeps the evidence, uncertainty, and next investigation step together. These technical explanations come from the deterministic engine. No external AI account is needed to investigate this case in the standalone workspace."
+  },
+  {
+    "id": "06",
+    "start": 83,
+    "duration": 15,
+    "title": "A missing event is not another failure.",
+    "chapter": "CONDITIONAL WORKFLOW",
+    "image": "d01-inventory.png",
+    "focus": "inventory",
+    "voice": "Inventory is configured to run only after successful payment. Here payment failed, so Inventory is not applicable. FlowTrace does not report it as an independent missing or failed step. That distinction prevents a misleading escalation."
+  },
+  {
+    "id": "07",
+    "start": 98,
+    "duration": 18,
+    "title": "Execute the controlled correction.",
+    "chapter": "03 / FIX IT",
+    "image": "d02-graph.png",
+    "focus": "full",
+    "voice": "The developer harness corrects the controlled mapping and runs the services again from reset. Currency now reaches Payments. Payments and Inventory succeed, and Orders confirms. The corrected case shows six observed events and five supported relationships, with no violations in the supported checks."
+  },
+  {
+    "id": "08",
+    "start": 116,
+    "duration": 18,
+    "title": "Verification has a scope.",
+    "chapter": "SANDBOX EXECUTION EVIDENCE",
+    "image": "d02-graph.png",
+    "focus": "report",
+    "voice": "Schema compatibility alone is not a verified fix. Imported investigations still say not tested and schema only. The separate execution report records the corrected sandbox integration passing its assertions. That verifies this exercised local flow, not a production deployment."
+  },
+  {
+    "id": "09",
+    "start": 134,
+    "duration": 16,
+    "title": "One investigation. Two interfaces.",
+    "chapter": "STANDALONE + MCP",
+    "image": "uncertainty.png",
+    "focus": "tools",
+    "voice": "The same engine serves the visual workspace and three MCP tools. A real Python SDK client checks matching facts and evidence. When identifiers are missing or ambiguous, uncertainty remains visible rather than becoming an invented causal link."
+  },
+  {
+    "id": "10",
+    "start": 150,
+    "duration": 14,
+    "title": "Trace it. Understand it. Fix it.",
+    "chapter": "EVIDENCE BEFORE CONCLUSIONS",
+    "image": "d01-graph.png",
+    "focus": "close",
+    "voice": "FlowTrace is a local prototype for developers and integration analysts. Planning and a separate prototype predate the event. This recording demonstrates the event release candidate, with synthetic evidence and explicit limits."
+  }
+]
