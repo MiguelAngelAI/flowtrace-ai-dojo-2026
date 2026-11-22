@@ -5,9 +5,8 @@ type Props={title:string;chapter:string;image:string;mode:string};
 const ShotContent:React.FC<Props>=({title,chapter,image,mode})=>{
  const frame=useCurrentFrame();const cover=mode==='close';
  return <AbsoluteFill style={{backgroundColor:'#09111d',color:'#eef4fc',fontFamily:'Segoe UI, Arial, sans-serif'}}>
-  <div style={{position:'absolute',left:90,top:54,fontSize:25,fontWeight:600,letterSpacing:2,color:'#83b4ff'}}>{chapter}</div>
-  <div style={{position:'absolute',right:90,top:56,fontSize:20,color:'#9babbe'}}>RECORDED RC  /  ed23225</div>
-  <Interactive.H1 name="Scene headline" style={{position:'absolute',left:90,top:100,margin:0,fontSize:cover?83:62,fontWeight:600,letterSpacing:-2,opacity:interpolate(frame,[0,9],[0,1],{extrapolateRight:'clamp'})}}>{title}</Interactive.H1>
+  {!cover&&<div style={{position:'absolute',left:90,top:54,fontSize:25,fontWeight:600,letterSpacing:2,color:'#83b4ff'}}>{chapter}</div>}
+  <Interactive.H1 name="Scene headline" style={{position:'absolute',left:90,top:cover?235:100,margin:0,fontSize:cover?104:62,fontWeight:600,letterSpacing:-2,opacity:interpolate(frame,[0,9],[0,1],{extrapolateRight:'clamp'})}}>{title}</Interactive.H1>
   {!cover&&<div style={{position:'absolute',left:90,top:210,width:1740,height:660,overflow:'hidden',border:'1px solid #34465e',borderRadius:10,backgroundColor:'#0b111c'}}>
    <CanvasImage src={image} style={{position:'absolute',width:mode==='right'?2600:1740,height:'auto',left:mode==='right'?-860:0,top:mode==='right'?-100:mode==='inventory'?-300:mode==='understand'?interpolate(frame,[0,450],[0,-300],{extrapolateRight:'clamp'}):mode==='full'?-230:0}}/>
   </div>}
@@ -22,7 +21,12 @@ const ShotContent:React.FC<Props>=({title,chapter,image,mode})=>{
    <div style={{fontFamily:'Consolas, monospace',fontSize:44,lineHeight:1.8,marginTop:15}}>load_investigation<br/>investigate_failure<br/>get_evidence</div>
    <div style={{fontSize:27,color:'#a5d9bd',marginTop:20}}>Same revision. Same facts. Same evidence.</div>
   </div>}
-  {cover&&<><div style={{position:'absolute',left:95,top:340,fontSize:44,lineHeight:1.6,color:'#bcc9d8'}}>For developers and integration analysts.<br/>Observed behavior. Declared expectations.<br/><span style={{color:'#83b4ff'}}>Evidence you can inspect.</span></div><div style={{position:'absolute',left:95,top:640,fontSize:25,lineHeight:1.6,color:'#9babbe'}}>Local prototype  /  synthetic sandbox  /  supported JSON/OpenAPI profile<br/>Planning and a separate prototype predate the event.<br/>Recorded application revision: ed232255f09da83f684c8803f4bb862816e4443a</div></>}
+  {cover&&<>
+   <Interactive.Div name="Product tagline" style={{position:'absolute',left:95,top:390,fontSize:58,fontWeight:500,color:'#83b4ff'}}>Trace it. Understand it. Fix it.</Interactive.Div>
+   <Interactive.Div name="Product description" style={{position:'absolute',left:95,top:530,fontSize:36,color:'#bcc9d8'}}>Evidence-driven API investigation</Interactive.Div>
+   <Interactive.Div name="Product interfaces" style={{position:'absolute',left:95,top:595,fontSize:32,color:'#bcc9d8'}}>MCP + standalone workspace</Interactive.Div>
+   <Interactive.Div name="Product audience" style={{position:'absolute',left:95,top:670,fontSize:28,color:'#9babbe'}}>For developers and integration analysts</Interactive.Div>
+  </>}
  </AbsoluteFill>;
 };
 export const Shot=Interactive.create({Component:ShotContent,layout:'absolute-fill',schema:{title:{type:'string',default:''},chapter:{type:'string',default:''},image:{type:'asset',default:''},mode:{type:'string',default:'full'}}});

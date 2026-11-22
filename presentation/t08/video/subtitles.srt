@@ -219,21 +219,13 @@ you can distinguish what the evidence supports
 from what still needs investigation.
 
 56
-00:02:41,000 --> 00:02:43,218
-FlowTrace AI is a local prototype for
+00:02:41,000 --> 00:02:45,795
+FlowTrace AI. Evidence-driven API investigation. MCP and
 
 57
-00:02:43,264 --> 00:02:46,108
-developers and integration analysts. Planning and a
+00:02:45,830 --> 00:02:48,500
+a standalone workspace, for developers and integration
 
 58
-00:02:46,178 --> 00:02:49,359
-separate prototype predate the event. This recording
-
-59
-00:02:49,406 --> 00:02:52,053
-demonstrates the event release candidate, with synthetic
-
-60
-00:02:52,111 --> 00:02:54,003
-evidence and explicit limits.
+00:02:48,546 --> 00:02:51,635
+analysts. Trace it. Understand it. Fix it.

@@ -9,7 +9,7 @@ parts=["import {AbsoluteFill,Composition,Sequence,staticFile,useVideoConfig} fro
 allcaptions=[];srt=[];counter=0
 for s in shots:
  audio_directory=s.get('audio_directory','audio')
- assert audio_directory in ('audio','audio-elevenlabs'),'Unsupported narration directory'
+ assert audio_directory in ('audio','audio-elevenlabs','audio-public'),'Unsupported narration directory'
  words=json.loads((project/f'public/{audio_directory}/{s["id"]}.words.json').read_text(encoding='utf-8-sig'))
  with wave.open(str(project/f'public/{audio_directory}/{s["id"]}.wav')) as w:audio_ms=w.getnframes()/w.getframerate()*1000
  assert audio_ms < s['duration']*1000,(s['id'],audio_ms)

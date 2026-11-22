@@ -95,7 +95,7 @@
       "target_start_seconds": 150,
       "target_duration_seconds": 14,
       "image": "d01-graph.png",
-      "text": "FlowTrace AI is a local prototype for developers and integration analysts. Planning and a separate prototype predate the event. This recording demonstrates the event release candidate, with synthetic evidence and explicit limits."
+      "text": "FlowTrace AI. Evidence-driven API investigation. MCP and a standalone workspace, for developers and integration analysts. Trace it. Understand it. Fix it."
     }
   ],
   "generation": {
@@ -124,5 +124,10 @@
     "caption_method": "Real ASR word timestamps matched to the reviewed script; no interpolated word timings",
     "rights_review": "See THIRD_PARTY_NOTICES.md and release verification for the verified paid account and provider usage conditions. This record grants no additional rights.",
     "human_listening": "NOT RUN; real provider ASR, waveform and complete audio/video decoding checked."
+  },
+  "closing_revision": {
+    "task": "T09.3",
+    "scope": "Replace only closing narration with approved product copy; scenes 01-09 unchanged",
+    "disclosure_location": "docs/HACKATHON.md"
   }
 }

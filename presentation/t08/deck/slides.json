@@ -7,7 +7,7 @@
       "title": "An order failed.\nWhat can we prove?",
       "subtitle": "FlowTrace AI",
       "body": "Trace it. Understand it. Fix it.",
-      "note": "Local hackathon release candidate",
+      "note": "Evidence-driven API investigation",
       "speaker": "A failed API transaction leaves a support engineer with fragments: exported logs, an error status and a contract. The hard part is deciding which conclusion those fragments support. FlowTrace AI brings that reasoning into one investigation. Source: docs/HACKATHON.md; product need remains a hypothesis, not validated customer demand."
     },
     {
@@ -64,12 +64,12 @@
     },
     {
       "layout": "closing",
-      "title": "Make the next investigation\neasier to understand.",
+      "title": "FlowTrace AI",
       "body": "Trace it. Understand it. Fix it.",
-      "subtitle": "Next milestone: a user independently explains a real sanitized case.",
-      "note": "Local synthetic demo · Supported JSON/OpenAPI profile · No production-fix claim",
-      "disclosure": "Pre-event planning and a separate T01 prototype are disclosed. Private prototype code/history was not imported. This deck shows the event release candidate. Codex assisted development and preparation.",
-      "speaker": "The current product is a local single-operator release candidate, tested on Windows and Chromium. It connects observation, expectation and uncertainty. The next validation milestone is an independently solved, sanitized real case. No customers, revenue, universal accuracy or public deployment are claimed. Registration, eligibility, licensing and submission details remain subject to confirmation. Sources: docs/evidence/T07_VERIFICATION.json, docs/HACKATHON.md, HACKATHON_PROGRESS.md."
+      "subtitle": "MCP + standalone workspace",
+      "note": "Demo shown with a synthetic sandbox scenario",
+      "disclosure": "For developers and integration analysts",
+      "speaker": "The current product is a local single-operator release candidate, tested on Windows and Chromium. It connects observation, expectation and uncertainty. The next validation milestone is an independently solved, sanitized real case. No customers, revenue, universal accuracy or public deployment are claimed. Registration, eligibility, licensing and submission details remain subject to confirmation. Sources: docs/evidence/T07_VERIFICATION.json, docs/HACKATHON.md, HACKATHON_PROGRESS.md. Disclosure retained from the prior public closing slide: Pre-event planning and a separate T01 prototype are disclosed. Private prototype code/history was not imported. This deck shows the event release candidate. Codex assisted development and preparation."
     }
   ]
 }

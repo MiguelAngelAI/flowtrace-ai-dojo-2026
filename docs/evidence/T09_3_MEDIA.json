@@ -1,0 +1,1116 @@
+{
+  "task": "T09.3",
+  "status": "PASS_local_media_polish_no_publication",
+  "recorded_at": "2026-11-22T02:31:58.997177-06:00",
+  "timezone": "America/Costa_Rica",
+  "starting_commit": "ffff7059855cd8921f915a3480a12b36a5706e1a",
+  "branch": "codex/event-20261120",
+  "recorded_application_revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+  "changes": [
+    "Removed persistent top-right revision badge",
+    "Replaced closing card, narration and subtitles with approved public-facing copy",
+    "Adjusted pitch cover/closing; retained exact pre-event disclosure in notes and documentation"
+  ],
+  "video": {
+    "status": "PASS",
+    "checked_at": "2026-11-22T02:30:31.503299-06:00",
+    "video": {
+      "path": "artifacts/t093/video/flowtrace-ai-public-1080p.mp4",
+      "bytes": 22579072,
+      "sha256": "4c4d869fc98a9a0e43383123e692dad81b6784d9fbc1904a383e7d80d4c6a536",
+      "duration_seconds": 175.019,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "frames": 5250,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    "full_stream_decode_exit_code": 0,
+    "all_frame_badge_absence": {
+      "status": "PASS",
+      "frames_checked": 5250,
+      "crop_xywh": [
+        1390,
+        35,
+        450,
+        60
+      ],
+      "maximum_gray_luminance": 15,
+      "minimum_gray_luminance": 15,
+      "threshold": 48,
+      "old_badge_positive_control_max": 188,
+      "method": "Decode every frame crop to PNG; each pixel remains below the bright-text threshold. Previous video crop fails the threshold as a positive control. Source contains no badge element."
+    },
+    "captions": {
+      "scenes": 10,
+      "word_intervals": 372,
+      "closing_word_intervals": 21,
+      "exact_script_match": true,
+      "within_decoded_audio": true,
+      "first_nine_scenes_unchanged": true,
+      "all_scene_start_duration_values_unchanged": true,
+      "srt_path": "artifacts/t093/video/flowtrace-ai-public-1080p.srt",
+      "srt_sha256": "88af9d9d6c77a6c7ce4cdcab65950826445e1a293700ecb37f6e094ec811448c",
+      "closing_boundary_adjustments": [
+        {
+          "caption_unit_index": 20,
+          "provider_end_ms": 10635.0,
+          "bounded_end_ms": 10634.739,
+          "difference_ms": 0.261,
+          "reason": "Provider millisecond rounding at the gapless PCM boundary"
+        }
+      ]
+    },
+    "waveform_checks": [
+      {
+        "scene": "01",
+        "audio_ms": 11377.778,
+        "sha256": "f1c9932d6da7086b9c6f58237aeb32b56bcfd475ed2febc670e50cfabf37092d",
+        "peak": 0.740662,
+        "rms": 0.065837
+      },
+      {
+        "scene": "02",
+        "audio_ms": 16532.608,
+        "sha256": "68c346a011bd934dbd14d6d24504557fb4ed011ee60687101d1e1e6fd65c4352",
+        "peak": 0.649048,
+        "rms": 0.064493
+      },
+      {
+        "scene": "03",
+        "audio_ms": 16346.848,
+        "sha256": "3e9248657c0b99dc133226995f3cbc644f0193b6817ce48ee06aa360a4380256",
+        "peak": 0.670532,
+        "rms": 0.061322
+      },
+      {
+        "scene": "04",
+        "audio_ms": 16904.127,
+        "sha256": "06ca5b1303a99b78778d5665cf34e5acb3f992247256f5706321c2200cb31f34",
+        "peak": 0.798737,
+        "rms": 0.072841
+      },
+      {
+        "scene": "05",
+        "audio_ms": 18529.524,
+        "sha256": "3fad796a46bd08567c6d21cb217fdb9b249457a13ae80606387afa5c7bb0b605",
+        "peak": 0.662964,
+        "rms": 0.059776
+      },
+      {
+        "scene": "06",
+        "audio_ms": 16857.687,
+        "sha256": "9873439c6545a61aea0ae9c2496a428dfbb992e6cb877c03d00a1939e67b2fa4",
+        "peak": 0.847168,
+        "rms": 0.06888
+      },
+      {
+        "scene": "07",
+        "audio_ms": 17786.485,
+        "sha256": "0c4efbddf31463719349c098d06a8cf4c7970f989b67c4fd949b540d88a5e9fd",
+        "peak": 0.751099,
+        "rms": 0.06535
+      },
+      {
+        "scene": "08",
+        "audio_ms": 20712.2,
+        "sha256": "036c5b94f9fbf0188dd2bfd46fa61cc0cdd65700ca556f8f0f33452218ce1325",
+        "peak": 0.685303,
+        "rms": 0.064537
+      },
+      {
+        "scene": "09",
+        "audio_ms": 16346.848,
+        "sha256": "645d3ae85fb1d2334a34a6d5f4820a34db4034e84755172f3f7e63ef76e812d9",
+        "peak": 0.754639,
+        "rms": 0.065083
+      },
+      {
+        "scene": "10",
+        "audio_ms": 10634.739,
+        "sha256": "f2d0df7760f65ed9f0ada53f7eb506d52a5f33af7900b4f59f690bc51b77fe39",
+        "peak": 0.797333,
+        "rms": 0.06996
+      }
+    ],
+    "preservation": {
+      "previous_t092_mp4": true,
+      "original_audio_files": 30,
+      "capture_images": 9,
+      "decoded_first_160_seconds_audio_identical": true,
+      "decoded_prefix_wav_sha256": "2bb7dec7524182c37649fe5e601b4093de752fab9049ea4598d946bba735b9a3",
+      "exact_render_source_hashes_match": true
+    },
+    "closing_approved_visible_copy": [
+      "FlowTrace AI",
+      "Trace it. Understand it. Fix it.",
+      "Evidence-driven API investigation",
+      "MCP + standalone workspace",
+      "For developers and integration analysts"
+    ],
+    "review_frames": [
+      {
+        "path": "artifacts/t093/video/frames/scene-01-006.png",
+        "second": "6",
+        "sha256": "023e2170180b2e3725f5c182b1d0443919ae9b601e780beb80b0ea610b830a01"
+      },
+      {
+        "path": "artifacts/t093/video/frames/scene-02-021.png",
+        "second": "21",
+        "sha256": "272e5c7283990058eb86a103800af3970beb25470d2bba864af94a4d8c59b4a6"
+      },
+      {
+        "path": "artifacts/t093/video/frames/scene-03-038.png",
+        "second": "38",
+        "sha256": "bb5ff3d5f51f655ea5eca2088b779f6aa9d8703d4cc6717080824a6ebfcee9e1"
+      },
+      {
+        "path": "artifacts/t093/video/frames/scene-04-056.png",
+        "second": "56",
+        "sha256": "4b3514da99dc9dbcf5e34dbc73794f80903d26b787d636e51e59996695255175"
+      },
+      {
+        "path": "artifacts/t093/video/frames/scene-05-074.png",
+        "second": "74",
+        "sha256": "104a0df22495db76471c58a316e6fdeb3edec1c7f58d3e3fb202194f18ff09ee"
+      },
+      {
+        "path": "artifacts/t093/video/frames/scene-06-094.png",
+        "second": "94",
+        "sha256": "51fb06324f26a37a0269cb711da13b1e6261f0fbed82beb475372fd6b44f297f"
+      },
+      {
+        "path": "artifacts/t093/video/frames/scene-07-112.png",
+        "second": "112",
+        "sha256": "b394595f639b7810d0cd2af66a6a2aaf8a5d66e21ae15428931fae74613f3e6c"
+      },
+      {
+        "path": "artifacts/t093/video/frames/scene-08-131.png",
+        "second": "131",
+        "sha256": "94b8d61f0175d0474c18d96b86e6295aa8dc74590153674f975960ac84a60242"
+      },
+      {
+        "path": "artifacts/t093/video/frames/scene-09-152.png",
+        "second": "152",
+        "sha256": "1c8da313fa1c8bccd2d3cc7fd8e058193405212b4eb057a55b9e018cdd625a08"
+      },
+      {
+        "path": "artifacts/t093/video/frames/scene-10-168.png",
+        "second": "168",
+        "sha256": "9a2a0f736963b9695e9113be4f527d4ec4e41c8271cba715cc1c367cb9174b3a"
+      },
+      {
+        "path": "artifacts/t093/video/frames/closing-start.png",
+        "second": "161.5",
+        "sha256": "ee09b0618c70dfd3b0f755815149d829c74c6e0bf5b9421ea05034f9458b16f6"
+      },
+      {
+        "path": "artifacts/t093/video/frames/closing-end.png",
+        "second": "174",
+        "sha256": "b7b3400fa50cea41dab37233a19608ef6f7138b70e152a9ef6bcb5a38bae02b3"
+      }
+    ],
+    "commands": [
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffprobe.exe",
+          "-v",
+          "error",
+          "-show_format",
+          "-show_streams",
+          "-of",
+          "json",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4"
+        ],
+        "exit_code": 0,
+        "seconds": 0.072
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-c:v",
+          "rawvideo",
+          "-c:a",
+          "pcm_s16le",
+          "-f",
+          "null",
+          "-"
+        ],
+        "exit_code": 0,
+        "seconds": 5.507
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<event-root>\\artifacts\\t092\\media\\video\\flowtrace-ai-final-1080p.mp4",
+          "-vf",
+          "crop=450:60:1390:35",
+          "-frames:v",
+          "1",
+          "-c:v",
+          "png",
+          "-f",
+          "image2pipe",
+          "pipe:1"
+        ],
+        "exit_code": 0,
+        "seconds": 0.152
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-vf",
+          "crop=450:60:1390:35",
+          "-c:v",
+          "png",
+          "-f",
+          "image2pipe",
+          "pipe:1"
+        ],
+        "exit_code": 0,
+        "seconds": 4.345
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<event-root>\\artifacts\\t092\\media\\video\\flowtrace-ai-final-1080p.mp4",
+          "-t",
+          "160",
+          "-vn",
+          "-c:a",
+          "pcm_s16le",
+          "-f",
+          "wav",
+          "pipe:1"
+        ],
+        "exit_code": 0,
+        "seconds": 0.34
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-t",
+          "160",
+          "-vn",
+          "-c:a",
+          "pcm_s16le",
+          "-f",
+          "wav",
+          "pipe:1"
+        ],
+        "exit_code": 0,
+        "seconds": 0.325
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "6",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\scene-01-006.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.334
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "21",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\scene-02-021.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.215
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "38",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\scene-03-038.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.377
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "56",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\scene-04-056.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.24
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "74",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\scene-05-074.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.246
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "94",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\scene-06-094.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.192
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "112",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\scene-07-112.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.195
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "131",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\scene-08-131.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.264
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "152",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\scene-09-152.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.398
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "168",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\scene-10-168.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.306
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "161.5",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\closing-start.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.182
+      },
+      {
+        "command": [
+          "<event-root>\\presentation\\t08\\video\\node_modules\\@remotion\\compositor-win32-x64-msvc\\ffmpeg.exe",
+          "-nostdin",
+          "-v",
+          "error",
+          "-ss",
+          "174",
+          "-i",
+          "<event-root>\\artifacts\\t093\\video\\flowtrace-ai-public-1080p.mp4",
+          "-frames:v",
+          "1",
+          "-n",
+          "<event-root>\\artifacts\\t093\\video\\frames\\closing-end.png"
+        ],
+        "exit_code": 0,
+        "seconds": 0.504
+      }
+    ],
+    "failed_attempts": [
+      {
+        "command": "Initial rawvideo pipe method with bundled FFmpeg",
+        "exit_code": 1,
+        "reason": "This bundled FFmpeg omits the rawvideo muxer; used supported PNG image2pipe instead. No media input was changed."
+      }
+    ],
+    "limitations": [
+      "Full human listening and complete real-time manual playback NOT RUN. Automated full-stream decoding, audio equivalence, waveform and subtitle interval assertions executed.",
+      "Pixel assertion covers the previous badge location; source review and sampled visual inspection complement it."
+    ],
+    "visual_review": {
+      "status": "PASS",
+      "frames_inspected": 12,
+      "method": "Individually inspected full-resolution MP4 frame exports for all ten scenes plus closing start and end. Closing midpoint is scene10 sample.",
+      "observations": "No top-right badge or replacement badge. Closing start/mid/end show only approved brand, tagline, evidence-driven description, MCP/workspace and audience copy, plus matching public narration subtitles during speech. Internal disclosure/hash text absent. Authentic product captures, conditional Inventory state, evidence references, sandbox verification scope and MCP tool names preserved. Subtitles fit the frame without obscuring source evidence.",
+      "human_listening": "NOT RUN; this is sampled visual review and full automated media validation."
+    }
+  },
+  "deck": {
+    "status": "PASS",
+    "checked_at": "2026-11-22T02:25:50.730595-06:00",
+    "source_sha256": "7a74e067c941ff5bb4a1870fe361d61e56669e31b5f860b01c0772eb6b4d22a8",
+    "demonstrated_revision": "ed232255f09da83f684c8803f4bb862816e4443a",
+    "slides": 8,
+    "speaker_notes": 8,
+    "edited_slides": [
+      1,
+      8
+    ],
+    "unchanged_slides_pixel_identical": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pdf_pixel_parity_to_t092": {
+      "1": false,
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true,
+      "8": false
+    },
+    "powerpoint_pixel_parity_to_t092": {
+      "1": false,
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true,
+      "8": false
+    },
+    "prior_disclosure_retained_exactly_in_notes": true,
+    "trace_revision_retained_in_all_notes": true,
+    "forbidden_visible_phrase_hits": 0,
+    "closing_visible_text": "FlowTrace AI Trace it. Understand it. Fix it. MCP + standalone workspace For developers and integration analysts Demo shown with a synthetic sandbox scenario",
+    "prior_T092_pptx_pdf_preserved": true,
+    "artifacts": {
+      "FlowTrace-T08-Pitch.pptx": {
+        "path": "artifacts/t093/deck/FlowTrace-T08-Pitch.pptx",
+        "bytes": 623631,
+        "sha256": "7a684714e738c5ce37a924af543871b6db7ad259032e0959f82d9d1b41599f94"
+      },
+      "FlowTrace-T08-Pitch.pdf": {
+        "path": "artifacts/t093/deck/FlowTrace-T08-Pitch.pdf",
+        "bytes": 498704,
+        "sha256": "a359f90fc8a7cdb484a2ee581b329b1e09258975df22df7beb72ac26962177d1"
+      }
+    },
+    "rendered_pdf_pages": 8,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "renderer": "pypdfium2 4.30.0 reused isolated environment and Pillow 11.2.1 from existing Python 3.12",
+    "commands": [
+      {
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File presentation/t08/deck/build.ps1 -CaptureDir artifacts/t08/captures/final/run-1 -OutputDir artifacts/t093/deck",
+        "exit_code": 0
+      },
+      {
+        "command": "python artifacts/t093/deck/verify_final.py",
+        "exit_code": 0
+      }
+    ],
+    "failed_attempts": [
+      {
+        "command": "Initial verifier through application .venv",
+        "exit_code": 1,
+        "reason": "Pillow unavailable in application environment; reused existing system Python/Pillow and isolated PDFium, installed nothing."
+      }
+    ],
+    "source_only_changed": "presentation/t08/deck/slides.json",
+    "notes": "No layout, capture, dependency or application changes; existing exporter used. New files do not overwrite accepted T09.2 assets.",
+    "visual_review": {
+      "status": "PASS",
+      "method": "Inspected the eight-page PDF contact sheet and full-resolution changed PDF pages 1 and 8; pages 2-7 are byte-identical raster images to the previously inspected deck in both PDF and PowerPoint exports.",
+      "observations": "Existing dark typography, spacing and screenshots preserved. Cover footer now states evidence-driven API investigation. Closing contains only approved product copy and optional synthetic-sandbox footer. No clipping or overflow observed."
+    },
+    "skills_applied": [
+      "presentations: existing template/design guidance",
+      "pdf: rasterization and visual review"
+    ]
+  },
+  "browser_playback": {
+    "status": "PASS",
+    "browser": "159.0.8154.6",
+    "metadata": {
+      "duration": 175.019,
+      "width": 1920,
+      "height": 1080
+    },
+    "seeks": [
+      {
+        "start": 3,
+        "time": 3.629583,
+        "error": null,
+        "paused": false
+      },
+      {
+        "start": 74,
+        "time": 74.626868,
+        "error": null,
+        "paused": false
+      },
+      {
+        "start": 164,
+        "time": 164.62595,
+        "error": null,
+        "paused": false
+      }
+    ],
+    "errors": [],
+    "scope": "Actual Chromium playback advancement and seeking at three positions; not a full human listening review"
+  },
+  "render": {
+    "status": "PASS",
+    "command": [
+      "npx.cmd",
+      "--no-install",
+      "remotion",
+      "render",
+      "FlowTraceDemo",
+      "../../../artifacts/t093/video/flowtrace-ai-public-1080p.mp4",
+      "--codec=h264",
+      "--concurrency=3",
+      "--port=3100",
+      "--license-key=free-license",
+      "--log=error"
+    ],
+    "cwd": "presentation/t08/video",
+    "started_at": "2026-11-22T02:26:27.342336-06:00",
+    "finished_at": "2026-11-22T02:30:06.802529-06:00",
+    "seconds": 219.46,
+    "exit_code": 0,
+    "output": "artifacts/t093/video/flowtrace-ai-public-1080p.mp4",
+    "render_source_sha256": {
+      "scenes.json": "9b71b2a6a920901ff36df3c841ccd7810180d16c68beff835498ce0a29f95363",
+      "captions.json": "a6fc0ae726a9a5f23a268c65d1496f88083ed765f515870ec17351c025351bf5",
+      "subtitles.srt": "88af9d9d6c77a6c7ce4cdcab65950826445e1a293700ecb37f6e094ec811448c",
+      "src/Composition.tsx": "ca32b7645d187b2339f691366959e9e9ce0bd2a9d402e86baf92916f4d637f91",
+      "src/Shot.tsx": "2e33c574c1f27fa1b2a3a55b1ddd4d166082423204e620a1bcb4498578db09ac",
+      "src/recorded-evidence.ts": "ad519f8d14ccb79d9867b2e2c51ed6a657cfcb34f2fb801d8b0b3b902fb1cb17",
+      "package-lock.json": "7b0d21a8541a3e4a273f53b10f382042764c9557f749a4ecc59422e52c4ede22"
+    }
+  },
+  "closing_audio": {
+    "generated_at": "2026-11-22T02:26:06.411857-06:00",
+    "provider": "ElevenLabs official MCP plugin",
+    "voice": "River",
+    "voice_id": "SAz9YHcvj6GT2YYXdXww",
+    "model": "eleven_multilingual_v2",
+    "actual_takes": 1,
+    "credits": 154,
+    "script": "FlowTrace AI. Evidence-driven API investigation. MCP and a standalone workspace, for developers and integration analysts. Trace it. Understand it. Fix it.",
+    "actual_asr_words": 21,
+    "audio_ms": 10634.739229024943,
+    "boundary_adjustments": [
+      {
+        "caption_unit_index": 20,
+        "provider_end_ms": 10635.0,
+        "bounded_end_ms": 10634.739,
+        "difference_ms": 0.261,
+        "reason": "Provider millisecond rounding at the gapless PCM boundary"
+      }
+    ],
+    "mapping": [
+      {
+        "script_text": "FlowTrace",
+        "script_word_indexes": [
+          0
+        ],
+        "transcript_indexes": [
+          0
+        ],
+        "transcript_text": [
+          "FlowTrace"
+        ],
+        "start_ms": 0,
+        "end_ms": 569.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "AI.",
+        "script_word_indexes": [
+          1
+        ],
+        "transcript_indexes": [
+          1
+        ],
+        "transcript_text": [
+          "AI."
+        ],
+        "start_ms": 592.0,
+        "end_ms": 1068.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "Evidence-driven",
+        "script_word_indexes": [
+          2
+        ],
+        "transcript_indexes": [
+          2
+        ],
+        "transcript_text": [
+          "Evidence-driven"
+        ],
+        "start_ms": 1277.0,
+        "end_ms": 1997.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "API",
+        "script_word_indexes": [
+          3
+        ],
+        "transcript_indexes": [
+          3
+        ],
+        "transcript_text": [
+          "API"
+        ],
+        "start_ms": 2078.0,
+        "end_ms": 2519.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "investigation.",
+        "script_word_indexes": [
+          4
+        ],
+        "transcript_indexes": [
+          4
+        ],
+        "transcript_text": [
+          "investigation."
+        ],
+        "start_ms": 2577.0,
+        "end_ms": 3425.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "MCP",
+        "script_word_indexes": [
+          5
+        ],
+        "transcript_indexes": [
+          5
+        ],
+        "transcript_text": [
+          "MCP"
+        ],
+        "start_ms": 3866.0,
+        "end_ms": 4458.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "and",
+        "script_word_indexes": [
+          6
+        ],
+        "transcript_indexes": [
+          6
+        ],
+        "transcript_text": [
+          "and"
+        ],
+        "start_ms": 4667.0,
+        "end_ms": 4795.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "a",
+        "script_word_indexes": [
+          7
+        ],
+        "transcript_indexes": [
+          7
+        ],
+        "transcript_text": [
+          "a"
+        ],
+        "start_ms": 4830.0,
+        "end_ms": 4853.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "standalone",
+        "script_word_indexes": [
+          8
+        ],
+        "transcript_indexes": [
+          8
+        ],
+        "transcript_text": [
+          "standalone"
+        ],
+        "start_ms": 4899.0,
+        "end_ms": 5399.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "workspace,",
+        "script_word_indexes": [
+          9
+        ],
+        "transcript_indexes": [
+          9
+        ],
+        "transcript_text": [
+          "workspace,"
+        ],
+        "start_ms": 5422.0,
+        "end_ms": 6107.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "for",
+        "script_word_indexes": [
+          10
+        ],
+        "transcript_indexes": [
+          10
+        ],
+        "transcript_text": [
+          "for"
+        ],
+        "start_ms": 6258.0,
+        "end_ms": 6385.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "developers",
+        "script_word_indexes": [
+          11
+        ],
+        "transcript_indexes": [
+          11
+        ],
+        "transcript_text": [
+          "developers"
+        ],
+        "start_ms": 6432.0,
+        "end_ms": 6885.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "and",
+        "script_word_indexes": [
+          12
+        ],
+        "transcript_indexes": [
+          12
+        ],
+        "transcript_text": [
+          "and"
+        ],
+        "start_ms": 6920.0,
+        "end_ms": 6989.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "integration",
+        "script_word_indexes": [
+          13
+        ],
+        "transcript_indexes": [
+          13
+        ],
+        "transcript_text": [
+          "integration"
+        ],
+        "start_ms": 7036.0,
+        "end_ms": 7500.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "analysts.",
+        "script_word_indexes": [
+          14
+        ],
+        "transcript_indexes": [
+          14
+        ],
+        "transcript_text": [
+          "analysts."
+        ],
+        "start_ms": 7546.0,
+        "end_ms": 8104.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "Trace",
+        "script_word_indexes": [
+          15
+        ],
+        "transcript_indexes": [
+          15
+        ],
+        "transcript_text": [
+          "Trace"
+        ],
+        "start_ms": 8348.0,
+        "end_ms": 8696.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "it.",
+        "script_word_indexes": [
+          16
+        ],
+        "transcript_indexes": [
+          16
+        ],
+        "transcript_text": [
+          "it."
+        ],
+        "start_ms": 8742.0,
+        "end_ms": 8905.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "Understand",
+        "script_word_indexes": [
+          17
+        ],
+        "transcript_indexes": [
+          17
+        ],
+        "transcript_text": [
+          "Understand"
+        ],
+        "start_ms": 9021.0,
+        "end_ms": 9543.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "it.",
+        "script_word_indexes": [
+          18
+        ],
+        "transcript_indexes": [
+          18
+        ],
+        "transcript_text": [
+          "it."
+        ],
+        "start_ms": 9601.0,
+        "end_ms": 9764.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "Fix",
+        "script_word_indexes": [
+          19
+        ],
+        "transcript_indexes": [
+          19
+        ],
+        "transcript_text": [
+          "Fix"
+        ],
+        "start_ms": 9938.0,
+        "end_ms": 10182.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      },
+      {
+        "script_text": "it.",
+        "script_word_indexes": [
+          20
+        ],
+        "transcript_indexes": [
+          20
+        ],
+        "transcript_text": [
+          "it."
+        ],
+        "start_ms": 10252.0,
+        "end_ms": 10635.0,
+        "timing_method": "actual ASR interval boundaries; no interpolation"
+      }
+    ],
+    "wav_sha256": "f2d0df7760f65ed9f0ada53f7eb506d52a5f33af7900b4f59f690bc51b77fe39",
+    "scene01_to09_unchanged": true,
+    "all_scene_start_and_duration_values_unchanged": true
+  },
+  "focused_checks": [
+    {
+      "command": "npm.cmd --prefix presentation/t08/video run lint",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/Scripts/python.exe presentation/t08/video/scripts/test_import_elevenlabs.py",
+      "exit_code": 0,
+      "passed": 16
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/check_repository_docs.py",
+      "exit_code": 0,
+      "markdown_count": 12,
+      "archive_records": 53
+    }
+  ],
+  "preservation": {
+    "application_and_dependency_locks_unchanged": true,
+    "main_unchanged": "8fd506fccaa617f0dd47f9db4d455c5e695f044d",
+    "original_media_preserved": true,
+    "private_prototype_accessed": false,
+    "previous_zip_unchanged": true
+  },
+  "not_performed": [
+    "Application feature or behavior changes",
+    "New submission ZIP",
+    "Push, merge, deployment or public hosting",
+    "Dojo or Marketplace submission",
+    "Full human listening review"
+  ],
+  "failed_attempts": [
+    {
+      "check": "Initial whitespace check",
+      "cause": "CRLF in modified Shot.tsx",
+      "resolution": "Normalized that changed source to LF before the final render; final diff check passed."
+    },
+    {
+      "check": "Video badge experiment",
+      "cause": "Bundled FFmpeg does not offer rawvideo muxing or signalstats filters",
+      "resolution": "Used supported PNG image2pipe output and existing Pillow; all5250frames inspected numerically with old-badge positive control."
+    },
+    {
+      "check": "Initial deck raster verification",
+      "cause": "Application venv has no Pillow",
+      "resolution": "Used existing system Python/Pillow and isolated existing PDFium; no new dependency installation."
+    }
+  ],
+  "skills_applied": [
+    "Remotion markup, interactivity, captions and render",
+    "stop-slop",
+    "presentation and PDF review",
+    "Playwright for actual local video playback"
+  ],
+  "disclosure_location": "docs/HACKATHON.md#t093--public-video-polish",
+  "existing_zip_note": "T09.2 ZIP is preserved with its earlier media; the new files are separate reviewed replacements."
+}

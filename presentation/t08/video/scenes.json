@@ -102,11 +102,11 @@
     "id": "10",
     "start": 161,
     "duration": 14,
-    "title": "Trace it. Understand it. Fix it.",
-    "chapter": "EVIDENCE BEFORE CONCLUSIONS",
+    "title": "FlowTrace AI",
+    "chapter": "FLOWTRACE AI",
     "image": "d01-graph.png",
     "focus": "close",
-    "voice": "FlowTrace AI is a local prototype for developers and integration analysts. Planning and a separate prototype predate the event. This recording demonstrates the event release candidate, with synthetic evidence and explicit limits.",
-    "audio_directory": "audio-elevenlabs"
+    "voice": "FlowTrace AI. Evidence-driven API investigation. MCP and a standalone workspace, for developers and integration analysts. Trace it. Understand it. Fix it.",
+    "audio_directory": "audio-public"
   }
 ]

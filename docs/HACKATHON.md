@@ -191,6 +191,35 @@ preserved. Public GitHub/media hosting and Dojo/Marketplace submission require
 separate approval; [third-party notices](../THIRD_PARTY_NOTICES.md) retain the
 remaining platform and owner entitlement decisions.
 
+## T09.3 — public video polish
+
+Status: **completed: local media verified; publication pending**. Started from clean
+`ffff7059855cd8921f915a3480a12b36a5706e1a` on `codex/event-20261120`.
+Removed the persistent build/revision badge and replaced the closing card with
+FlowTrace AI, its tagline, product description, interfaces and intended users.
+The same ElevenLabs River voice replaces only the closing narration; scenes
+01–09, their captures, narration and timing are preserved. Disclosure and
+revision provenance remain in this record and the description draft below.
+
+The pitch cover/closing received matching wording changes. Original pre-event
+disclosure remains in speaker notes; the other six slides and all four product
+captures are unchanged. T09.2 videos, deck, PDF and ZIP remain preserved.
+The T09.2 ZIP still contains its earlier media; the T09.3 files are separate
+reviewed replacements, not a rebuilt submission package.
+
+The [media verification](evidence/T09_3_MEDIA.json) records the new 175.019-second,
+1920x1080/30 fps MP4, deck/PDF, hashes and commands. Complete audio/video decoding,
+all 5,250 badge-region frames, 372 caption intervals and actual Chromium playback
+at three positions passed. Decoded audio for the first 160 seconds is byte-identical.
+Twelve video samples and the changed deck pages were visually reviewed. Full human
+listening remains NOT RUN. Video TypeScript, 16 offline narration tests and
+documentation/archive checks passed; no application regression rerun was needed
+for these media-only edits.
+
+Video description draft:
+
+> FlowTrace AI: Trace it. Understand it. Fix it. Evidence-driven API investigation through a standalone workspace and MCP. This recorded demonstration uses authentic captures of an executed synthetic sandbox scenario. The corrected-flow assertions verify that local sandbox; production behavior remains untested. Planning and a separate private prototype predated the event. Their code/history was not imported into the independent event implementation. Codex assisted development and presentation. Recorded application revision: ed232255f09da83f684c8803f4bb862816e4443a.
+
 ## GitHub and publication boundary
 
 A fresh T09.2 read-only `git ls-remote --heads --tags` found only
