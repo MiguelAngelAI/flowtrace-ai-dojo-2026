@@ -1,6 +1,6 @@
 # Workspace design
 
-The local analyst investigates one immutable case revision. The [PRD](../docs/PRD.md) and [T05 specification](../docs/prompts/T05_VISUAL_WORKSPACE.md) own product scope. This refinement follows the user request for a polished product whose visible controls work.
+The local analyst investigates one immutable case revision. The [architecture](../docs/ARCHITECTURE.md) and [scenario gates](../docs/DEMO_SCENARIOS.md) own product scope. This refinement follows the user request for a polished product whose visible controls work.
 
 ## Visual language
 
@@ -16,6 +16,6 @@ Controls use one stroke-icon vocabulary, visible focus and consistent hover/disa
 
 ## Verification boundaries
 
-See the [refinement record](../docs/T05_UI_REFINEMENT.md) for executed checks and fresh Playwright captures. Existing T05 results remain in [the original record](../docs/T05_WORKSPACE.md). Automated axe and sampled contrast measurements supplement real keyboard tests; they do not certify complete accessibility. Manual screen-reader and additional browser engines remain NOT RUN. The zoom checks explicitly distinguish CSS magnification from a 640px reflow viewport; they do not claim a manually operated browser zoom test.
+See the [refinement evidence](../docs/evidence/T05_UI_REFINEMENT.json) for executed checks and fresh Playwright captures. Existing T05 results remain in [the original verification manifest](../docs/evidence/T05_VERIFICATION.json). Automated axe and sampled contrast measurements supplement real keyboard tests; they do not certify complete accessibility. Manual screen-reader and additional browser engines remain NOT RUN. The zoom checks explicitly distinguish CSS magnification from a 640px reflow viewport; they do not claim a manually operated browser zoom test.
 
 Guidance used: Impeccable Operate/polish/craft-floor, accessibility-review and existing React/browser testing guidance. The stack, security boundary and canonical task scope take precedence. No remote design service, hosted backend or T06 implementation was introduced.

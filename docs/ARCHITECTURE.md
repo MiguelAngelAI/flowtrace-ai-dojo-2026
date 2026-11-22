@@ -1,162 +1,250 @@
-# Architecture and Decision Record
+# Architecture and supported semantics
 
-**T05 event update, 2026-11-21:** the standalone Next.js workspace consumes the shared REST engine with import, transaction graph, findings, exact evidence and Understand It. See [setup, real browser verification and limitations](T05_WORKSPACE.md). Main remains unchanged. T06 has not started; older notices below are historical snapshots.
+FlowTrace is a deterministic, single-operator investigation workspace. It analyzes
+imported evidence; it does not observe production, execute user-supplied requests,
+inspect arbitrary repositories or prove production fixes. The implemented P0 is
+the maintenance baseline. Deferred P1/P2 plans in the historical archive are not
+implemented requirements.
 
-**T04 event update:** shared REST and exactly three official-SDK stdio tools are implemented and tested against a fixed authenticated local backend. See [configuration, verification and limitations](T04_INTERFACES.md). T05 has not started; main remains unchanged. Earlier notices below are dated snapshots.
-
-**T03 event update:** the shared `TransactionService` performs read-only analysis over immutable T02 revisions, with typed graph/findings and no new REST/MCP routes. Analysis caching/persistence is deferred; deterministic recomputation preserves historical input semantics. See [implemented boundaries](T03_TRANSACTIONS.md) and [verification](T03_VERIFICATION.md).
-
-**T02 event update:** persisted intake and local REST guards are implemented on the competitive branch. SQLite uses bounded immutable JSON revision snapshots rather than prematurely split domain tables; see [implemented protocol and storage decision](T02_INTAKE.md) and [actual verification](T02_VERIFICATION.md). T03 analysis and product MCP/UI remain unimplemented.
-
-**T01 dependency decision, 2026-11-20:** the tested foundation pins Python 3.12.6, Pydantic 2.14.4, both OpenAPI validators 0.9.0 and official MCP 2.3.0. The exact Windows dependency graph has a hashed lock. Next.js 16.4.6 / React 19.3.1 / React DOM 19.3.1 are selected by Node/peer compatibility; actual UI build verification remains T05. See [dependency selection and tests](T01_FOUNDATION_RECORD.md). No REST server, persistence or product MCP adapter is implemented by T01.
-
-Status: planned architecture, originally 2026-11-15; T00.5 clarifications dated 2026-11-16. No components are included on main. Separate pre-event T01 work is disclosed in [HACKATHON_PROGRESS.md](../HACKATHON_PROGRESS.md). Decisions below are defaults for execution, not invitations to redesign the stack during every task.
-
-## A local modular monolith
-
-Use one Python Investigation Engine behind a FastAPI application. A Next.js client is the independent workspace. A small official-SDK MCP stdio adapter calls the same local REST API. Only the backend owns SQLite and business logic. This adds a local HTTP hop for MCP, but avoids two writers, divergent engines, and duplicate authorization rules.
-
-```mermaid
-flowchart LR
-    Files[Authorized evidence files] --> API[FastAPI REST adapter]
-    Web[Next.js visual workspace] --> API
-    AI[Compatible AI client] --> MCP[Official SDK stdio adapter]
-    MCP --> API
-    API --> Engine[Investigation Engine]
-    Engine --> Intake[Normalize and redact]
-    Engine --> Correlate[Correlate observed events]
-    Engine --> Validate[Validate selected contracts]
-    Engine --> Diagnose[Findings and graph projections]
-    Engine --> DB[(SQLite and sanitized artifacts)]
-    Harness[Local synthetic test harness] --> Files
-```
-
-P0 runtime: loopback backend, loopback web development server, and an MCP subprocess launched by the AI client when used. The optional demo harness is a separate local process/test runner, not another production service. There are three domain services in the demonstration, but they may run as three FastAPI subapplications in one process. They exchange real request/response data through an ASGI test transport. This demonstrates integration semantics, not distributed infrastructure reliability.
-
-## Stack decisions
-
-| Technology | Decision and justification |
-|---|---|
-| Python | Keep. Default Python 3.12; confirm installed runtime in T01. One backend language for parsing, validation, tests, and MCP contracts. |
-| FastAPI / Pydantic | Keep. Pydantic v2 models define our input/output envelopes and generate schemas; strict payload validation must not coerce an invalid incoming body into validity. |
-| Official Python MCP SDK | Keep. Pin a tested release and its dependency lock in T01; follow that major version's documentation. Do not copy APIs from a different major version or substitute a third-party similarly named SDK. |
-| Next.js / TypeScript | Keep. One client application, no server-side investigation logic or database access. Default Node 22 and an exact compatible stable Next.js/React pair selected in T01. No server actions are required. |
-| Tailwind / shadcn/ui | Keep Tailwind; use only a few needed shadcn components if setup is quick. Native controls are an acceptable fallback. No design-system project. |
-| React Flow | Keep for selectable actual-event graphs. Use the official `@xyflow/react` package and a simple deterministic service-column layout; no graph database or layout service. |
-| OpenAPI libraries | Use `openapi-spec-validator` for document structure and `openapi-schema-validator` for version-aware payload schemas. Own the small operation matcher and coverage bookkeeping. Defer `openapi-core` until full HTTP serialization semantics justify its adapter cost. |
-| SQLite | Keep via standard library `sqlite3`; single writer, foreign keys, explicit transactions, schema version table. No ORM, Redis, queue, or separate database server. |
-| Pytest / Playwright | Keep. Backend deterministic tests and one Chromium end-to-end suite. Tests run in temporary data directories and without internet. |
-
-The [official SDK installation guide](https://py.sdk.modelcontextprotocol.io/get-started/installation/) currently documents v2 and warns about migration from v1. T01 must select and record an exact version after a real client smoke test; “latest” is not a reproducible dependency. The [Next.js installation guide](https://nextjs.org/docs/app/getting-started/installation) lists platform/runtime prerequisites. This blueprint does not claim those versions were installed or tested.
-
-The two validation libraries distinguish [specification validation](https://openapi-spec-validator.readthedocs.io/en/latest/) from [schema validation](https://openapi-schema-validator.readthedocs.io/en/latest/). `openapi-core` supports [request/response validation](https://python-openapi.org/openapi-core/docs/latest/validation/), but that broader support is not automatically a FlowTrace feature. React Flow provides the [interactive graph foundation](https://reactflow.dev/learn); all investigation semantics stay in Python.
-
-## Proposed package boundaries
-
-Future layout, not directories created in T00:
+## Components and data flow
 
 ```text
-backend/flowtrace/domain/        canonical models and pure rules
-backend/flowtrace/application/   import, analyze, evidence, and case services
-backend/flowtrace/adapters/      JSON/JSONL, OpenAPI, SQLite, future AST scanner
-backend/flowtrace/api/           FastAPI routes and local access guards
-backend/flowtrace/mcp/           SDK schemas and REST forwarding only
-web/                            Next.js client and presentation mapping
-demo/                           three synthetic services and repeatable runner
-tests/                          fixtures, unit, integration, MCP, security
-web/e2e/                        Playwright journeys
-artifacts/                      ignored local outputs and run records
+JSON / JSONL + OpenAPI JSON + optional workflow
+    -> bounded intake -> redaction -> immutable SQLite revision
+    -> deterministic catalog / correlation / contract analysis
+    -> shared REST DTOs -> Next.js workspace or MCP stdio adapter
 ```
 
-Domain code must not import FastAPI, SDK objects, React concepts, filesystem globals, or an LLM provider. Repository and file access live in adapters. Application functions return versioned DTOs. Generate or check TypeScript DTOs against backend JSON Schema; do not maintain a competing frontend definition of a finding.
+The canonical models are Pydantic classes in [domain](../backend/flowtrace/domain/).
+Transport DTOs live in [transport.py](../backend/flowtrace/domain/transport.py);
+[the schema snapshot](evidence/T04_SCHEMAS.json) and generated
+frontend types are checked against them. Domain rules have no transport,
+storage-framework or LLM dependency. The application layer selects case/revision,
+resolves sources and constructs results. FastAPI owns persistence; the MCP
+adapter calls that same backend, not a second engine/database.
 
-## Data flow and persistence
+The UI uses Next.js/React, Tailwind and React Flow. It renders the returned facts
+and deterministic Technical Understand It templates; it does not independently
+diagnose a case. There is no beginner/expert model, hosted LLM, job queue, graph
+database, ORM, vector search, multi-user authentication or request-execution API.
+Dependencies are pinned in the Python and application lockfiles. The separate
+Remotion project is presentation tooling only.
 
-1. Create a case and upload bounded files, each with a declared type and source service/environment when known. Upload filenames are display labels, never storage paths.
-2. Compute a digest of input bytes in memory, parse, redact designated sensitive fields, and persist only sanitized evidence. Discard original bytes after the import. A digest proves byte identity, not authenticity or completeness.
-3. Validate the contract document with all external reference resolution disabled. Produce operation records and explicit support coverage. Invalid contracts remain intake errors and cannot be used for diagnosis.
-4. Commit evidence, normalized events, contracts, and the new case revision atomically. Partial JSONL success requires user-visible rejected-record counts. A failed database write exposes no half-imported revision.
-5. Analyze a selected transaction against the selected contract/workflow revisions. Store immutable results keyed by case revision, selector, engine/rule version, and redaction policy version. Repeating an identical request returns the same semantic result.
-6. Expose graph, findings, coverage, unknowns, and evidence through REST/MCP. Subsequent imports create a new revision; old findings keep their original evidence and remain inspectable.
+## Persistence and identity
 
-Minimal tables: `investigations`, `sources`, `evidence`, `events`, `contracts`, `workflows`, `analyses`, `schema_version`. IDs are case-scoped or composite-key constrained; no lookup by bare evidence ID across cases. Store bounded JSON fields rather than prematurely normalizing every nested attribute. Index case/revision plus trace and request keys. Use a short busy timeout and a single analysis/import lock; return a retriable busy error instead of silently losing writes. P0 harness verification records are separate local test artifacts linked to imported case/revision IDs; no public route can assert a trusted passed run. Add a `verification_runs` table only with a separately gated trusted executor.
+SQLite stores investigations and immutable revision snapshots, plus schema version
+and durable bundle mappings. Writes use `BEGIN IMMEDIATE`, foreign keys and a
+250 ms busy timeout. Revision update/delete triggers protect snapshots. Explicit
+whole-case deletion removes its revisions and bundle mappings atomically, temporarily
+dropping/restoring the revision-delete guard within that transaction.
 
-No background worker in P0. Synchronous requests are bounded to the published input limits. Deleting a case removes its stored sanitized evidence and analyses through one local explicit action; original user files are never removed. Do not promise forensic secure erasure from SQLite or operating-system backups.
+There are no separate normalized evidence/analysis tables or persisted analysis
+cache. Analysis is recomputed for the selected revision. Contract preparation is
+reused only within that analysis, keyed by case, revision, source, binding, digest
+and schema bytes; each event still executes its own checks. No cross-request cache
+can substitute another case's expectation.
 
-## REST contract v1
+Imports specify `base_revision`; stale writers receive a conflict. An identical
+repeat at the current base is idempotent. A new filename can identify a separate
+source even with identical bytes. Raw-byte SHA-256 identifies input content, not
+authenticity or permission to retain raw evidence. Persistence contains sanitized
+canonical JSON, availability and provenance, not a raw upload copy.
 
-Every success/error envelope carries `schema_version`, `request_id`, and applicable `investigation_id`/`revision`. A result carries `coverage`, `warnings`, and `truncated` where appropriate. Pagination uses revision-bound opaque cursors, default 50/max 200 records; invalidated cursors fail explicitly. IDs are opaque strings, not file paths.
+Source identity includes case, digest, filename, binding, kind, mapping and
+redaction configuration. Event identity uses source and locator. Evidence identity
+includes case, revision, source, locator, excerpt hash and availability. Evidence
+IDs are deliberately revision-scoped; a bare ID cannot retrieve another case.
+Physical JSONL lines and JSON array indices are retained despite rejected records.
 
-| Route | Request | Result |
-|---|---|---|
-| `POST /api/v1/investigations` | name, optional description | New case ID, revision 0 |
-| `POST /api/v1/investigations/{id}/imports` | multipart files + JSON manifest with file types and service bindings | New revision, accepted/rejected counts, source IDs and diagnostics |
-| `POST /api/v1/bundles/{bundle_id}/load` | no paths; server-configured sanitized demo bundle ID | Idempotently loaded case/revision; the MCP load operation maps here |
-| `GET /api/v1/investigations/{id}` | optional revision | Metadata, source inventory, coverage summary |
-| `GET /api/v1/investigations/{id}/transactions` | revision, cursor | Selectable transaction keys, ambiguous/unassigned counts |
-| `GET /api/v1/investigations/{id}/operations` | revision, cursor | Contract-derived operations with provenance |
-| `POST /api/v1/investigations/{id}/analyses` | revision, transaction selector | AnalysisResult: graph, findings, unknowns, technical explanation |
-| `GET /api/v1/investigations/{id}/evidence` | revision, evidence IDs (max 50) | Sanitized excerpts, locators, redactions, digests |
-| `DELETE /api/v1/investigations/{id}` | local explicit action | Removal confirmation |
+## Intake contract and limits
 
-Analysis graph maximum: 200 observed events. Exceeding it returns `LIMIT_EXCEEDED` and asks for a narrower selector; do not show an apparently complete truncated graph. Paginated transaction catalogs can contain more events. Default errors: `INVALID_INPUT` (400), `FORBIDDEN` (403), `NOT_FOUND` (404), `REVISION_CONFLICT`/`BUSY` (409), `LIMIT_EXCEEDED` (413), `UNSUPPORTED_FORMAT` (415), `INVALID_CONTRACT` (422), `INTERNAL_ERROR` (500). Invalid individual records appear as structured import diagnostics. Missing evidence for analysis is a successful `insufficient_evidence` outcome, not a server crash. Internal errors return sanitized messages plus a local request ID.
+The `flowtrace-v1` mapping accepts a multipart `manifest` JSON field and one file
+field per declared `upload_id`. The manifest contains `schema_version`,
+`base_revision`, `files` and optional `contract_selections`; selection-only
+imports can send an empty files array. Consult the canonical intake models and
+[synthetic fixture generator](../scripts/t05_browser_fixtures.py) for executable
+examples. Unknown mapping/manifest fields are rejected.
 
-## Minimal MCP contract
+| Kind | Accepted content |
+|---|---|
+| `events_json` | JSON array of captured events |
+| `events_jsonl` | One captured JSON event per physical line |
+| `openapi_json` | OpenAPI 3.0.x / 3.1.x JSON document |
+| `http_example_json` | A declared HTTP example, never observed graph evidence |
+| `workflow_json` | Expected operations and conditional ordering, not execution |
 
-### T00.5 clarification: selecting expectations without a new endpoint
+YAML, archives, URLs and filesystem paths are not input formats. Uploaded names
+and payloads are data, never paths to follow. Each source has a manifest-declared
+service, environment and API version; missing event bindings remain unknown,
+whereas contracts require all three.
 
-The existing import route accepts a manifest with required `base_revision` and optional `contract_selections`. Each selection names `(service, environment, api_version)` and exactly one contract reference: an existing same-case `source_id` or an `upload_id` in this request. A selection-only request has an empty file list. The application resolves upload IDs to source IDs before atomically committing the next revision. Return 409 on a stale base revision and 422 for invalid, unbound or cross-case selections; preserve the previous revision on failure. Omitted selections retain existing choices. If an operation has one applicable contract, record that automatic selection in the revision; conflicting candidates without a selection remain unresolved. Repeating an identical import/selection is idempotent. Analysis always references the resulting immutable selection snapshot, never the latest mutable contract. This specifies the already-planned contract-binding behavior; it is not implemented in T00.5.
+| Boundary | Limit |
+|---|---|
+| Raw uploaded bytes / files | 10 MiB total / 20 files |
+| Imported and retained events | 5,000 per case revision |
+| JSONL line | 256 KiB |
+| Parsed JSON | depth 32; 50,000 nodes per document |
+| Manifest / multipart overhead | 128 KiB / 256 KiB |
+| Retained sources / snapshot | 100 sources / 32 MiB |
 
-### P0 tools
+Request bodies are bounded before persistence and do not spool raw files to disk.
+Resource-limit failures are atomic. Malformed JSONL records can produce safe
+partial-intake diagnostics, without echoing raw text; an accepted partial import
+is not a claim that every input record was understood.
 
-Exactly three P0 tools. SDK-generated input/output schemas are tested over a real stdio transport. Domain errors return a consistent tool error envelope; insufficient evidence is normal structured output. Client/library field spelling follows the pinned SDK, not guessed casing.
+Events use `event_type`, `direction`, `timestamp`, `trace_id`, `span_id`,
+`parent_span_id`, `request_id`, `parent_request_id`, `attempt` and `http`.
+Aware timestamps normalize to UTC and retain `timestamp_raw`; naive/malformed
+values never receive an invented zone. Blank/all-zero IDs are unavailable;
+otherwise spelling is preserved. Attempts are nonnegative. A normalized HTTP
+path drops its query string; this does not prove complete query capture.
 
-| Tool | Input | Output and behavior |
-|---|---|---|
-| `load_investigation` | Exactly one of `bundle_id` or `investigation_id`; optional revision for existing case | Case metadata, operation/transaction summaries, counts and cursors. Bundles are allowlisted at server startup; this is not arbitrary filesystem access. Bundle load is idempotent but creates local state; existing-case load is read-only. |
-| `investigate_failure` | Case ID, exact revision, transaction selector | Same AnalysisResult as REST, including normalized graph and explanation. May persist a derived analysis; performs no target HTTP requests. |
-| `get_evidence` | Case ID, exact revision, 1–50 evidence IDs | Sanitized evidence only, with source/locator/coverage metadata. |
+Captured values distinguish `present` (including JSON null), `not_captured`,
+`absent_on_wire`, `redacted`, `truncated` and `unparseable`. Unavailable
+captures cannot carry an ordinary observed value. Redacted parts conservatively
+make the affected body unavailable to checks; a replacement null is never evidence
+that null was sent. Captured headers/query are retained, but parameter-validation
+semantics are outside P0.
 
-Read-only catalog pagination is accessible through `load_investigation` with optional `catalog` (`transactions` or `operations`) and `cursor` on an existing-case request. First response contains at most 50 of each. Reject bundle ID plus cursor. Validate mutually exclusive inputs in the tool schema and handler. No separate tracing, logs, visualization, export, discovery, or execution tool is needed initially; the analysis already supplies the useful facts.
+## Redaction and source selection
 
-The stdio adapter forwards a fixed startup-configured backend URL and local access token; tool arguments cannot change the destination. Backend unavailability produces a clear startup/actionable connection error. Diagnostics go to stderr; stdout is reserved for protocol messages. P0 targets one explicitly tested desktop MCP client plus the official SDK test client. Generic compatibility is a goal, not a claim that all clients were tested.
+Redaction recognizes configured sensitive keys, authorization/cookies/passwords,
+tokens/API keys/card fields, Bearer/Basic text, PEM, URL user information, selected
+query assignments and configured RFC 6901 pointers. Pointer context can be record-
+or document-relative. This is bounded sanitization, not a universal PII detector.
+
+Secret-bearing keys, bindings and pointers that cannot be safely represented are
+rejected instead of silently renamed. Schema property definitions such as
+`password` are not automatically removed; concealed contract assertions cannot
+be treated as known expectations. Import rules do not retroactively sanitize an
+existing database. Keep real sensitive evidence out of the demo and tests.
+
+Contract selection is keyed by service/environment/API version. A unique candidate
+can be selected automatically or explicitly by `upload_id`/`source_id`.
+Adding a second candidate makes an automatic choice unresolved; a valid explicit
+selection persists. Missing/ambiguous selection is uncertainty, not a guessed
+contract or permission to combine incompatible expectations.
+
+## Supported OpenAPI body profile
+
+Operation resolution uses method and normalized path; literal routes take
+precedence over templates. Template segments match nonempty path segments without
+backtracking. Response selection uses exact status, then status class, then
+default. An observed error status and a contract violation are separate findings:
+a declared 422 is not a schema discrepancy merely because it reports failure.
+
+Supported JSON body assertions include `type`, `properties`, `required`,
+`items`, `enum`, `minimum`, `maximum`, `minLength`, `maxLength`,
+`additionalProperties`, internal `$ref`, OpenAPI nullable and direction-aware
+readOnly/writeOnly. There is no implicit coercion. Absent-on-wire, unavailable,
+empty object and present null have different meanings. Annotations/defaults
+never execute or fill missing observed fields.
+
+Preflight inspects internal references, including unused components, without
+external resolution handlers. Remote/file refs, cycles and excessive expansion
+are rejected or reported unavailable. Limits include expansion depth 64, reference
+hops 16, 20,000 expanded nodes and 200 validation errors; exceeding a limit cannot
+silently count as success. Literal examples/enum data are not interpreted as refs.
+
+Unsupported assertions include format/pattern, compositions/conditionals, custom
+dialects and boolean schemas. Their affected body checks are conservatively skipped;
+supported unrelated operations can still be inspected. Query/header/path/cookie
+parameter semantics, serialization styles and binary/multipart bodies are outside
+this profile. A result without findings means only no violations in supported,
+available checks; completeness remains explicit.
+
+## Transaction correlation and workflow
+
+Selectors specify environment, namespace, identifier and optional inclusive aware
+start/end bounds. Namespaces include `trace_id`, `request_id:<service>`,
+`event_id` and `business:<declared namespace>`. Unknown environments partition by
+source instead of globally merging unknown data. A selection above 200 events
+fails explicitly; it is not silently truncated. Catalogs default to 50, maximum
+200, with signed cursors bound to case/revision/catalog/offset. Token rotation
+invalidates existing cursors.
+
+A shared trace provides membership, not causality. Request/response pairing
+requires compatible service/environment/method/path/attempt and a shared request
+ID or trace/span, uniqueness on both sides and absence of conflicting identifiers.
+Exact duplicate identified observations may coalesce with all provenance retained;
+unidentified events remain separate. Retries cannot be collapsed into one success.
+
+Parent-span relationships require a unique parent in the same trace. Parent-request
+relationships require explicit propagation configuration. Conflicts/cycles are
+suppressed as a set, never resolved by convenient ordering. Off-selection evidence
+can preserve an unresolved conflict without adding unselected graph nodes, so
+selection cannot hide a competing parent.
+
+Business associations require a declared namespace, configured complete string
+request-body pointer and explicit source/target service/method/path rules. Up to
+50 rules use a bounded time window (default 2 seconds, range 0–30). They do not
+correct clock skew. A unique candidate is inferred/dashed, not established
+causality or automatic membership expansion. Multiple alternatives stay unresolved;
+there is no nearest-time guess or fallback over a conflicting explicit parent.
+
+A workflow contains up to 100 unique steps and 200 DAG edges, using `always` or
+`source_response_2xx` prerequisites. One source can be automatic; ambiguity needs
+explicit selection. It must belong to the same case/revision/environment.
+States: `observed`, `expected_but_not_observed`, `not_applicable`, `unknown`,
+`conflict`. Prerequisites combine conjunctively: paired response attempts all
+successful are true, failed are false, mixed or missing are unknown. An observed
+successor contradicting a false prerequisite is a conflict. Every expectation
+keeps its workflow source/pointer. Missing observation never means proven nonexecution.
+
+## Results, graph and evidence
+
+Outcomes are `issues_detected`, `no_issues_in_supported_checks` or
+`insufficient_evidence`. Findings separate `verified_fact`,
+`inferred_hypothesis` and `unknown` from fix verification. Imported results
+remain `not_tested / schema_only`; only the separate bundled execution report
+can assert `passed / integration_flow` for its own actual sandbox run.
+
+All observed nodes and supported edges carry source evidence. Timestamp ordering
+is presentation only. Safe Mermaid output uses generated IDs and bounded,
+escaped labels; the UI uses plain React text, never arbitrary HTML. The graph
+has a keyboard-accessible event/relationship alternative. Case, revision,
+selection, partial evidence and error states stay visible across UI requests.
+
+## REST and MCP boundary
+
+REST exposes case create/read/delete, revision import, operation/transaction
+catalogs, evidence lookup, analysis and durable loading of the built-in foundation-demo bundle.
+See [API source](../backend/flowtrace/api/app.py) for exact routes and
+[transport schemas](evidence/T04_SCHEMAS.json) for payloads.
+
+All successful or handled error responses use an envelope with `schema_version`,
+`request_id`, applicable `investigation_id`/`revision`, `data` and `error`.
+Parity compares scoped content, not per-call request IDs. Unavailable observations during analysis produce structured insufficient-evidence
+results. Unknown/cross-case/cross-revision IDs in evidence lookup return NOT_FOUND
+for the whole request, not partial excerpts. The adapter exposes exactly:
+
+| Tool | Request and scope |
+|---|---|
+| `load_investigation` | Exactly one of case ID or bundle ID; case catalog pagination requires revision; bundle mode disallows revision/catalog/cursor |
+| `investigate_failure` | Case ID, revision, transaction selector and explicit correlation config |
+| `get_evidence` | Case ID, revision and 1–50 evidence IDs |
+
+Each tool accepts a typed `request` object. MCP schema/validation errors are tool
+errors; a successfully transported backend envelope can still contain `error`.
+Clients must inspect it. Official SDK 2.3.0/protocol 2026-07-28 was exercised with
+real stdio calls; broader client compatibility remains unverified.
+
+The backend URL is fixed to `http://127.0.0.1:8000`; alternate hosts, ports,
+paths, proxy routing and redirects are rejected. Forwarding has a 10 second
+timeout and 32 MiB cap. Stdout belongs to JSON-RPC; diagnostics go to stderr.
 
 ## Local security boundary
 
-- Bind services to `127.0.0.1`; reject unexpected Host headers and browser Origins. Exact web origin allowlist, no wildcard CORS. Loopback alone is insufficient authorization against hostile web pages.
-- Generate a short-lived local session token at startup, pass it to the MCP subprocess through its environment, and let the user paste it into the local web session (memory only). Do not include it in URLs, bundles, logs, screenshots, or tracked files. Require it on evidence and mutation endpoints; compare safely. This is local access protection, not multi-user auth.
-- Import defaults: at most 10 MiB total, 5,000 events, 20 files, 256 KiB per JSONL record, depth 32, bounded schema traversal. No archives, compressed inputs, URL imports, or executable content. JSON only for OpenAPI/workflow in P0. Reject non-finite numbers, invalid UTF-8, duplicate JSON keys, unsafe reference resolution, and excessive nesting.
-- All `$ref` values must be internal fragments. Preflight before invoking validators, supply a resolver with no network or filesystem retrieval, and cap recursive expansion. File/HTTP references are rejected, even when a library could resolve them.
-- Redact Authorization, Cookie/Set-Cookie, passwords, tokens, API keys, card fields, configured JSON pointers, and query secrets before persistence. No claim of universal PII detection. P0 demo data must be entirely synthetic. Redacted portions are marked unavailable for validation; do not replace them with a string and validate that string as real data.
-- Treat logs, contract descriptions, repository comments, and model output as untrusted text. They cannot grant access, change the tool destination, or authorize actions. Escape UI/Mermaid labels, disallow HTML, and do not interpolate evidence into shell commands.
-- P1 repository scanning: explicit startup-approved roots only; canonical containment checks on Windows, case-insensitive boundary comparison, reject junctions/reparse points and symlinks, exclude `.git`, `.env*`, dependency/build trees and binary files. Cap 200 `.py` files/5 MiB total. Read AST only; never import or run the target repository. MCP access does not imply code access.
+Backend and adapter share `FLOWTRACE_LOCAL_TOKEN`; the browser keeps it only in
+memory. The persistent CLI backend uses ignored `artifacts/data/flowtrace.sqlite3`.
+Tests inject temporary paths with `create_app(path, token=...)`.
 
-## Test Lab design and execution policy
+Allowed Hosts are 127.0.0.1:8000 and localhost:8000. Browser Origins are
+http://127.0.0.1:3000 and http://localhost:3000. Native clients without Origin still
+need authorization. Duplicate security headers are rejected. CORS allows
+GET/POST/DELETE and authorization/content-type only. Redaction, input limits,
+internal refs and source isolation are enforced server-side.
 
-P0 has no HTTP execution endpoint or arbitrary request executor. The developer-owned demonstration runner uses only its bundled services and synthetic payloads. It sends generated observations through ordinary import routes and writes a separate test report with those case/revision IDs, code/input digests, actual assertions and exit status. Show the report beside the UI; importing a report cannot create a verified badge. This is enough to verify the controlled correction without building a general-purpose proxy.
-
-P1 generation flow: choose a documented operation → display contract source and observed evidence → choose an explicitly configured environment → fill required path/query/header inputs → create a synthetic body → validate supported constraints → preview method, URL, headers, side effects, and auth placeholders → export. OpenAPI server URLs are suggestions labeled unverified until the operator binds an environment. No URL is guessed from a service name. Auth requirements come from the selected contract; absence means unspecified, not anonymous access proven. Examples are proposed inputs, not known valid business records.
-
-Default export is Bash cURL plus separate JSON body file (`--data-binary @request.json`); label the shell and do not claim PowerShell compatibility. Generate through a quoting routine, not concatenation of log content. Secrets use named environment placeholders with restricted identifiers. Preserve a visible list of unset variables. Postman export is P2. Test command-injection payloads, quotes, newlines, and secret exclusion before shipping export.
-
-Integrated execution is a separate P1 gate with a high likelihood of deferral. If attempted, allow only the fixed synthetic origin `http://127.0.0.1:9080`, approved methods and exact path templates. Forbid DNS names, alternate IP spellings, credentials in URLs, proxies, redirects, external references, arbitrary ports and schemes. Validate the final serialized destination and operation, ignore environment proxy settings, set a 3-second total timeout and 1 MiB response cap, and capture evidence. Use no real credentials. Require one-shot human confirmation of method, final URL, body digest, and possible mutations; changes invalidate approval. Never auto-retry state-changing calls. The allowlist must be narrower than “all localhost,” since local machines host sensitive services. Remote sandbox execution is post-MVP. These controls follow the allowlist and redirect concerns in the [OWASP SSRF guidance](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).
-
-## Delivery and tradeoffs
-
-Deliver a local runnable repository, dependency locks, synthetic demo, and recorded demo evidence. No cloud deployment in T00 or by default during the event. An independently accessible web UI means independent of an AI chat client, not publicly hosted. Public hosting requires a separately authorized design for authentication, tenant isolation, retention, and outbound access.
-
-Tradeoffs accepted: SQLite and synchronous analysis limit concurrency; imported snapshots are not live truth; supported OpenAPI constraints are narrower than full specification compliance; deterministic explanations are less conversational; stdio needs a local backend. These are deliberate scope limits.
-
-## Unresolved choices with executable defaults
-
-| Choice | Default | Resolve when |
-|---|---|---|
-| Exact dependency versions | Python 3.12 / Node 22; tested stable SDK and frontend releases, locked | T01 smoke test; record versions and host |
-| MCP demonstration host | One installed client supporting local stdio; SDK client is integration test | T04; if no UI host is available, record SDK invocation and disclose it |
-| Organizer/Marketplace packaging | Local demo and generic MCP setup; no assumed store API | T01 verify organizer details; T09 package according to confirmed instructions |
-| Remote MCP | Deferred; future Streamable HTTP with real authentication | After event, only if a verified distribution requirement needs it |
-| Hosted LLM explanations | None; deterministic web templates and external MCP client | After demand and privacy validation |
-| Branding and license | Temporary name; no distribution license asserted | Before public release, user decision required |
-| Source discovery depth | FastAPI literal syntax only; imported OpenAPI is authoritative for validation | T10 only after P0 gates |
-
-No unresolved choice should block the first deterministic slice. A changed default must be recorded here and in the progress log with impact on scope and tests.
+These controls protect the tested local workflow, not Internet authentication,
+tenant isolation or an arbitrary target runner. A hosted/multi-user service would
+require separately authorized design and security work, not a public tunnel.

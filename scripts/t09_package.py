@@ -15,6 +15,8 @@ import re
 import subprocess
 import zipfile
 
+from check_repository_docs import archive_records, check as check_documentation
+
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "8fd506fccaa617f0dd47f9db4d455c5e695f044d"
 RECORDED = "ed232255f09da83f684c8803f4bb862816e4443a"
@@ -35,7 +37,8 @@ def safe_name(name: str) -> None:
 
 
 def check_text(name: str, data: bytes) -> None:
-    if Path(name).suffix not in {".json", ".jsonl", ".md", ".txt", ".patch", ".py", ".ts", ".tsx", ".ps1", ".srt"}:
+    if Path(name).suffix not in {".json", ".jsonl", ".md", ".txt", ".patch", ".py", ".ts", ".tsx", ".ps1", ".srt",
+                                 ".tsv", ".mjs", ".cjs", ".toml", ".lock", ".css", ".html", ".svg", ".xml"} and Path(name).name != ".gitignore":
         return
     text = data.decode("utf-8-sig")
     # The only user-directory literal is an intentionally fictional traversal
@@ -65,9 +68,17 @@ def build(ref: str, output: Path) -> dict:
         raise ValueError("Existing package; choose a new output")
 
     t07 = json.loads(git("show", commit + ":docs/evidence/T07_VERIFICATION.json"))
+    historical_docs = {}
+    archive_name = "docs/archive/pre-t09.1.jsonl"
+    archive_data = git("show", commit + ":" + archive_name)
+    for record in map(json.loads, archive_data.decode("utf-8").splitlines()):
+        historical_docs[record["path"]] = record
+    updated_guidance = []
     for name, expected in t07["tested_source_sha256"].items():
         if sha(git("show", commit + ":" + name)) != expected:
-            raise ValueError("Application changed since tested recording: " + name)
+            if name not in {"web/DESIGN.md", "web/PRODUCT.md"} or sha(historical_docs[name]["content_utf8"].encode("utf-8")) != expected:
+                raise ValueError("Application changed since tested recording: " + name)
+            updated_guidance.append(name)
     t08 = json.loads(git("show", commit + ":docs/evidence/T08_VERIFICATION.json"))
     entries: dict[str, bytes] = {}
     with zipfile.ZipFile(io.BytesIO(git("archive", "--format=zip", commit))) as archive:
@@ -107,6 +118,15 @@ def build(ref: str, output: Path) -> dict:
             raise ValueError("Accepted artifact changed: " + name)
         entries[destination] = data
     entries["media/subtitles.srt"] = git("show", commit + ":presentation/t08/video/subtitles.srt")
+    # Portable original T07 measurements supplement its unchanged manifest.
+    # Raw JUnit/install logs can contain operator paths and stay local.
+    for name, expected in t07["artifacts"].items():
+        if Path(name).name not in {"performance.json", "render.json", "graph-200.png", "run-report.json"}:
+            continue
+        data = (ROOT / name).read_bytes()
+        if sha(data) != expected:
+            raise ValueError("T07 evidence changed: " + name)
+        entries["evidence/release-t07/" + Path(name).name] = data
     verification_name = "source/docs/evidence/T09_VERIFICATION.json"
     if verification_name in entries:
         verified = json.loads(entries[verification_name])["clean_package"]
@@ -122,30 +142,40 @@ def build(ref: str, output: Path) -> dict:
         entries["evidence/package-install/run-report.json"] = data
     history = git("log", "--reverse", "--format=%H%x09%P%x09%aI%x09%an%x09%ae%x09%s", commit).decode()
     entries["history/commits.tsv"] = history.encode()
-    entries["history/baseline-to-candidate.patch"] = git("diff", "--binary", BASELINE, commit)
     identity = {
         "source_commit": commit, "application_recording_commit": RECORDED,
         "starting_public_baseline": BASELINE,
         "assembled_at": datetime.now(timezone(timedelta(hours=-6))).isoformat(),
-        "timezone": "America/Costa_Rica", "T07_source_hashes_verified": 86,
+        "timezone": "America/Costa_Rica",
+        "T07_current_source_hashes_verified": len(t07["tested_source_sha256"]) - len(updated_guidance),
+        "T07_original_guidance_hashes_verified_in_archive": updated_guidance,
         "publication": "Not performed; local reviewer package only",
-        "clearance": "Project license, narration/media rights, owner approvals and event form requirements remain subject to the T09 review.",
+        "clearance": "Project license, narration/media rights, owner approvals and event form requirements remain unresolved; see source/THIRD_PARTY_NOTICES.md and source/docs/HACKATHON.md.",
         "not_included": [".git", "private prototype", "backup bundles", "databases", "environment files", "tokens", "venv", "node_modules", ".next", "font binaries", "browser or FFmpeg binaries", "raw installation logs"],
     }
     entries["PACKAGE.json"] = (json.dumps(identity, indent=2) + "\n").encode()
     entries["README-FIRST.md"] = (
         "# FlowTrace reviewer package\n\n"
-        "Local preparation only. Read source/docs/T09_SUBMISSION_READINESS.md and "
-        "source/docs/T09_LICENSE_REVIEW.md before any redistribution.\n\n"
-        "Application/setup: source/README.md. Run commands from source/. "
+        "Local preparation only. Read [release status](source/docs/HACKATHON.md) and "
+        "[third-party decisions](source/THIRD_PARTY_NOTICES.md) before redistribution.\n\n"
+        "Application/setup: [README](source/README.md). Run commands from source/. "
         "Install pinned dependencies separately; no environment or database is bundled.\n\n"
         "media/ contains the edited recorded demonstration and editable pitch. "
         "evidence/ contains two actual reset rehearsals and intentionally synthetic "
         "service observations. These are not production data or proof of a production fix.\n\n"
         "Source commit: " + commit + ". Recording: " + RECORDED + ".\n"
-        "history/ preserves a readable event delta; original Git history stays in the repository. "
+        "history/ preserves full chronological commit identities; original Git history stays in the repository. "
+        "source/docs/archive/pre-t09.1.jsonl preserves the exact original documentation. "
         "No private prototype or backup is included.\n"
     ).encode()
+    required = {"media/flowtrace-demo.mp4", "media/FlowTrace-T08-Pitch.pptx",
+                "media/FlowTrace-T08-Pitch.pdf", "media/subtitles.srt",
+                "source/README.md", "source/PUBLIC_BASELINE.md",
+                "source/docs/DEVELOPMENT.md", "source/docs/HACKATHON.md",
+                "source/requirements-win-py312.lock", "source/web/package-lock.json",
+                "source/docs/archive/pre-t09.1.jsonl", "source/docs/evidence/T09_1_VERIFICATION.json"}
+    if required - entries.keys():
+        raise ValueError("Missing required deliverables: " + ", ".join(sorted(required - entries.keys())))
     inventory = []
     for name, data in sorted(entries.items()):
         safe_name(name)
@@ -157,6 +187,8 @@ def build(ref: str, output: Path) -> dict:
         path = target / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
+    documentation = check_documentation(target / "source")
+    archive_records(target / "source")
     zip_path = target.with_suffix(".zip")
     with zipfile.ZipFile(zip_path, "x", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in sorted(entries.items()):
@@ -171,7 +203,7 @@ def build(ref: str, output: Path) -> dict:
               "zip": zip_path.relative_to(ROOT).as_posix(), "files": len(entries),
               "source_files": sum(name.startswith("source/") for name in entries),
               "zip_bytes": zip_path.stat().st_size, "zip_sha256": sha(zip_path.read_bytes()),
-              "all_entry_hashes_and_crc_verified": True}
+              "all_entry_hashes_and_crc_verified": True, "documentation": documentation}
     zip_path.with_suffix(".verification.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return result
 

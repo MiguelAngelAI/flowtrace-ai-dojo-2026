@@ -3,7 +3,7 @@
 This notice identifies third-party material and dependencies. It does **not**
 license FlowTrace's original code, documentation or presentation content. No
 public software license has been selected for this project. See the
-[T09 license review](docs/T09_LICENSE_REVIEW.md) before distribution.
+distribution decisions below before distribution.
 
 ## Source material included in this repository
 
@@ -53,11 +53,55 @@ Screenshots and graphs are captures of the event implementation with synthetic
 data. The icon paths in `web/components/icon.tsx` are repository-authored SVG
 geometry; no external icon pack is imported. No stock photography, music or
 customer data was used. System fonts are referenced by name; font files are not
-included. PowerPoint/PDF embedding and media permissions are described in the
-license review.
+included. PowerPoint/PDF embedding and media permissions are reviewed below.
 
 The current MP4 uses Microsoft Zira Desktop through local System.Speech. It is
 synthetic speech. Public redistribution rights for that desktop voice output
 remain unconfirmed in this audit; this notice grants no such rights. Clear the
 rights or replace narration before public hosting. Existing raw browser
 recordings and the pitch PDF provide an offline visual fallback.
+
+## Distribution decisions still pending
+
+The original T09 review (November 21, 2026) remains byte-for-byte in
+[the historical archive](docs/archive/pre-t09.1.jsonl), record
+`docs/T09_LICENSE_REVIEW.md`. T09.1 preserves its unresolved status and does not
+supply new rights, select a project license or change any dependency.
+
+| Decision | Current boundary |
+|---|---|
+| FlowTrace license | Owner must choose any software/content license and confirm organizer compatibility; none is added by cleanup. |
+| Remotion eligibility | Confirm entity/headcount eligibility under the actual pinned 4.0.545 terms or the required Company License. |
+| Zira narration | No authoritative grant for public distribution of this exact desktop voice output has been established; clear or replace it before hosting the MP4. |
+| Windows/Office | Confirm installed entitlements cover intended use; successful export/activation is not an entitlement audit. |
+| Marketplace | Confirm actual delivery type, organizer/seller terms and the rights needed for submission/public listing. |
+
+The reviewed inventory contains 48 Python distributions, 152 frontend lock
+locations (101 installed) and 298 video lock locations (249 installed; 17 custom
+Remotion terms). These are locations, not unique packages. Python metadata includes
+MIT/BSD/Apache/PSF-family terms. Frontend dependencies include MPL-2.0
+axe/lightningcss, LGPL-3.0-or-later sharp/libvips bundles and CC BY caniuse-lite;
+video helpers include MPL Mediabunny. Installed metadata and discovered license
+hashes are evidence, not certification of every embedded/native dependency.
+`httpx2==2.16.2` is the pinned Pydantic-maintained distribution, not a spelling error.
+
+For any future binary/container/installer release, retain upstream copyright,
+license and NOTICE material and review relevant source-availability/relinking
+obligations. The current package contains no dependency/runtime binaries or
+standalone font files. The accepted PPTX has no embedded font parts; the PDF has
+four font-file references from PowerPoint export. Editable fonts can substitute
+on other machines. No Windows/Office entitlement or trademark/patent clearance is
+claimed by these observations.
+
+The local rendering FFmpeg reports n7.1 GPL v2 or later. Its executable/DLLs are
+excluded; generated media does not establish clearance for its voice/fonts/content.
+The exact Remotion license file remains unchanged. Consult the applicable
+[v4 terms](https://www.remotion.dev/docs/terms-4-0),
+[eligibility guidance](https://www.remotion.dev/docs/license/faq),
+[Microsoft font FAQ](https://learn.microsoft.com/en-us/typography/fonts/font-faq),
+[product license portal](https://www.microsoft.com/en-us/useterms) and
+[FFmpeg guidance](https://ffmpeg.org/legal.html). The v4 terms and Microsoft portal
+were reachable at T09.1's read-only review; no owner-specific entitlement was verified.
+Azure Speech output terms concern a different service and do not settle Zira
+Desktop rights. A human recording or separately cleared provider is a possible
+future replacement, not work performed here. Full human listening remains NOT RUN.
