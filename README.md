@@ -5,7 +5,7 @@ Import captured requests and responses, follow a call across services, and compa
 the payload with its OpenAPI contract. The visual workspace and three MCP tools
 share one deterministic Python engine. You can run the entire demo without an AI account.
 
-[Run the demo](#quickstart) · [Connect MCP](#mcp) · [Explore the architecture](docs/ARCHITECTURE.md)
+**[Demo Video (2:55)](https://youtu.be/ds5OvxnoyTk)** · [Download MP4](https://github.com/MiguelAngelAI/flowtrace-ai-dojo-2026/releases/download/v0.1.0/flowtrace-ai-demo-1080p.mp4) · [Run locally](#quickstart) · [Connect MCP](#mcp) · [Explore the architecture](docs/ARCHITECTURE.md)
 
 ## Why did checkout return 502?
 
