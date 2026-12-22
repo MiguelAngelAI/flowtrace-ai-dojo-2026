@@ -1,10 +1,23 @@
-# Hackathon record and submission status
+# Dojo AI Hackathon 2026 record
 
-All event times use America/Costa_Rica (UTC−06:00). The user-supplied window is
-November 20, 2026 at 09:00 through **November 22, 2026 at 23:59**.
-This is an evidence-backed local record, not proof of organizer eligibility or a
-submission receipt. Release preparation remains local; no implementation publication or submission
-was performed. The current documentation audit is recorded under T09.5 below.
+Use the [README](../README.md) to run FlowTrace AI and the [development guide](DEVELOPMENT.md)
+for current tests. The sections below describe past work. Dates use
+America/Costa_Rica (UTC-06:00). The event window ran from November 20, 2026
+at 09:00 through November 22 at 23:59.
+
+## Publication and submission
+
+At the start of portfolio maintenance, GitHub served the implementation on
+both `main` and `codex/event-20261120` at
+[`975495b`](https://github.com/MiguelAngelAI/flowtrace-ai-dojo-2026/tree/975495bf901aeb775cad1524f3221e921ff6285a).
+Earlier T00-only branch checks and publication restrictions describe the state
+at each review. The owner reports completing the Dojo submission. The repository
+contains no organizer receipt or independent confirmation of a Marketplace
+listing. The application runs locally.
+
+The [original preparation notes](https://github.com/MiguelAngelAI/flowtrace-ai-dojo-2026/blob/975495bf901aeb775cad1524f3221e921ff6285a/docs/HACKATHON.md#submission-values-and-unresolved-fields)
+retain the draft form fields, platform questions and approval sequence.
+See [third-party notices](../THIRD_PARTY_NOTICES.md) for distribution considerations.
 
 ## Baseline and disclosure
 
@@ -21,8 +34,7 @@ the full initial Git/file/version inventory is preserved in the archive's
 checks and pre-event references also remain byte-for-byte in
 [the historical archive](archive/pre-t09.1.jsonl), sourced from
 `883450550615b5e89bc431c2428c421bf1d057b3`. Existing authors, dates, parents and
-commits remain unchanged. The event branch is `codex/event-20261120`; main remains
-T00. The original private repository and its backups remain separately preserved.
+commits remain unchanged. The original private repository and its backups remain separate.
 
 Codex assisted planning, implementation, review, tests and presentation preparation.
 The owner selected scope and approvals. Generated explanations are not execution
@@ -89,6 +101,9 @@ its SRT sibling, and `artifacts/t093/deck/FlowTrace-T08-Pitch.pptx` with its PDF
 sibling. [T09.4](#t094--final-submission-package) packages these exact assets.
 Original T08 media and earlier reviewer ZIPs remain local backups; they are not
 overwritten or included as redundant media/packages.
+
+<details>
+<summary>Detailed release notes from T09.1 through T09.5</summary>
 
 ## T09.1 — documentation cleanup
 
@@ -269,82 +284,153 @@ original evidence and media are unchanged. No license or publication was added.
 The audit records actual link/archive, notice, history, selector and bounded
 secret-scan results. The selector suite passed 9 tests with one Windows skip.
 
-Rebuild the committed source with the unchanged `T09_4_PACKAGE_MEDIA.json` into
-`artifacts/t09/flowtrace-t095-final.zip`. Its adjacent verification/audit sidecars
-and `artifacts/t095/package-smoke-results.json` record the final commit, checksum
-and extracted-source SDK/demo results after execution. Previous packages remain
-intact. No fresh installation, frontend/browser rerun, render or human listening
-is claimed by this documentation audit.
+The final reviewer ZIP used commit `975495bf901aeb775cad1524f3221e921ff6285a`
+and the unchanged `T09_4_PACKAGE_MEDIA.json`. Its verification and audit sidecars
+beside `artifacts/t09/flowtrace-t095-final.zip` and the extracted-source smoke
+report in `artifacts/t095/package-smoke-results.json` stayed outside Git.
+The audit did not rerun installation, browser tests, rendering or human listening.
 
-## GitHub and publication boundary
+</details>
 
-A fresh T09.2 read-only `git ls-remote --heads --tags` found only
-`refs/heads/main` at `8fd506fccaa617f0dd47f9db4d455c5e695f044d` in
-[the public repository](https://github.com/MiguelAngelAI/flowtrace-ai-dojo-2026).
-The implementation is still local. No remote was added or changed.
+## Historical reproduction
 
-After final user approval, publish only the exact reviewed event commit to
-`refs/heads/codex/event-20261120` in that repository. An optional
-`t00-public-baseline` tag at the full T00 SHA requires inclusion in that approval.
-Use a normal non-force push, then verify anonymous URL, branch SHA and inventory.
-Main integration is a separate approved action preserving history; no squash,
-rebase, force push or backdating is prepared. The local reviewer package does not
-authorize any of these external mutations.
+<details>
+<summary>Performance, recording and reviewer package instructions</summary>
 
-## Submission values and unresolved fields
+These procedures describe the event checkout. Use an isolated copy of the
+recorded revision with the original local assets. The public source tree
+excludes the full recordings and private inputs.
 
-T09's public HTTP review found the event deadline, registration cutoff, team and
-Marketplace statements in [Dojo's event page](https://www.trydojo.io/hackathons/dojo-ai-hack)
-and its deployed form/localization code. Exact retrievals/hashes remain in the
-original T09 evidence and archive. T09.1's browser-readable retrieval returned
-generic public site text; it did not reconfirm event-specific form configuration.
-**The authenticated active form, registration/team/captain status, eligible track,
-custom questions and final terms remain unverified.** Historical default form
-fields are preparation evidence, not proof of current event requiredness.
+### T07 measurements
 
-| Field | Prepared value / missing action |
-|---|---|
-| Name | FlowTrace AI |
-| Track | Select an actual eligible track after checking the active form |
-| Platform | Web: local dashboard with Python backend and stdio MCP |
-| Description | The 452-character prepared text below; historical default limit 500 |
-| Logo | Approved original logo missing; historical default required it when enabled, ≤5 MiB PNG/JPEG/WebP/SVG |
-| Banner | Dedicated approved banner missing; historical default required it when enabled, ≤10 MiB |
-| Demo video URL | Missing: new 175s ElevenLabs-narrated MP4 prepared; review the final file and approve hosting |
-| Pitch deck URL | Missing: local PPTX/PDF exists; approve hosting and verify viewer access |
-| Live app URL | No hosted app; leave blank if permitted, never enter localhost as public delivery |
-| Technologies | Python, FastAPI, Pydantic, SQLite, OpenAPI, JSON Schema, MCP Python SDK, Next.js, React, TypeScript, Tailwind CSS, React Flow, Pytest, Playwright |
-| GitHub repository | Existing URL above; publish approved implementation and verify anonymous visibility first |
-| Social links | Leave empty unless owner supplies approved links |
-| Marketplace category | Proposed Tool, subject to active form and owner confirmation |
-| Tagline | Trace it. Understand it. Fix it. |
-| Custom questions / terms | Unknown until active authenticated form is reviewed |
+Historical T07 measurements used 5,000 JSONL events (250 transactions × 20),
+1,883,748 uploaded bytes plus the contract. Three warm runs took 5.06–5.50 seconds
+for import+analysis, with import 2.04–2.39s and analysis 3.03–3.14s.
+The 200-event Chromium graph took 936 ms click-to-render on the measured machine.
+These are local observations, not production guarantees or new T09.1 benchmarks.
+Peak RAM was not measured; the SQLite file reached 15,204,352 bytes after warmup
+and three cases. Early slow/failed runs remain in the original evidence.
+Use [t07_performance.py](../scripts/t07_performance.py) and the T07 Playwright
+config only in a fresh output environment when benchmarking again.
 
-Prepared description:
+### T08 rehearsal
 
-> FlowTrace AI helps developers and IT analysts investigate failed API transactions from imported JSON/JSONL evidence and OpenAPI contracts. A deterministic Python engine reconstructs supported relationships, identifies contract discrepancies and explains what is verified or still unknown. Explore the same revisioned case in a standalone visual workspace or through three MCP tools. The demo executes a failing and corrected three-service sandbox flow.
+For the recording workflow, build the UI first, choose a new session, then run:
 
-For longer answers: users are developers/integration/support analysts; the
-differentiator is an inspectable observation/expectation/uncertainty handoff across
-one deterministic visual and MCP engine. There are no measured adoption, revenue,
-accuracy or productivity claims. Explain pre-event work and Codex assistance as
-above. The complete original adaptable submission copy is archived under
-`docs/T09_SUBMISSION_DRAFT.md`.
+```powershell
+$env:FLOWTRACE_T08_SESSION = 'review-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+$env:FLOWTRACE_T08_RUN = 'run-1'
+npm.cmd --prefix web run test:e2e -- --config=playwright.t08.config.ts
+```
 
-## Decisions before external actions
+The capture journey starts fresh bundled cases and a missing-ID control, exercises
+the UI and invokes the actual SDK during the same live backend session. For a
+second independent reset use `run-2`. Accepted historical captures are kept at
+`artifacts/t08/captures/final/run-1/` and `artifacts/t08/captures/guarded/run-2/`;
+new sessions must not overwrite them.
 
-[THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) consolidates the license review.
-The owner intends proprietary distribution; no open-source license or new reuse
-grant was added. Remotion individual eligibility relies on the owner's sole-developer
-statement. Windows/Office entitlement and organizer/Marketplace distribution terms
-remain owner decisions. The final
-narration uses the verified paid ElevenLabs account and a premade voice. The old
-Zira video remains a local backup; its public-output rights were not established.
+For manual presentation use a new session/run label, set a private
+`FLOWTRACE_E2E_TOKEN`, copy it privately to the clipboard, and run
+`.venv/Scripts/python.exe scripts/t08_browser_backend.py`. Start the UI separately,
+paste the token and clear the clipboard. The helper prints cases, records the
+execution and owns a temporary database until shutdown. While it runs,
+`.venv/Scripts/python.exe scripts/t08_sdk.py` exercises the same cases using the
+same session/run/token environment.
 
-Remaining sequence: confirm those decisions and registration/track/form; approve
-the exact GitHub destination, refs and updated repository description; approve media hosting;
-verify resulting public links; review final values and terms; explicitly approve
-Dojo submission/Marketplace publication. Dojo's historical public copy says delivery
-also publishes the Marketplace listing, so final approval must cover both.
-No production deployment is needed for the proposed recorded/local-run delivery,
-subject to the active form accepting it.
+A five-minute sequence: introduce the case (30s), D01 graph (35s), exact request
+and contract evidence (45s), Understand It and conditional Inventory (45s),
+missing-ID uncertainty (30s), freshly executed D02 and separate assertions (55s),
+actual SDK parity (35s), scope/disclosure (25s). The full original narration is
+retrievable as `docs/t08/LIVE_DEMO.md` from the historical archive. A timed human
+delivery and full listening review remain NOT RUN. When using offline video,
+PDF or SDK output, identify it as a timestamped recording, not a live call.
+
+### Presentation source and package rebuild
+
+The approved public MP4, PowerPoint/PDF and subtitles are recorded in
+[T09_3_MEDIA.json](evidence/T09_3_MEDIA.json); their package paths and exact hashes
+are selected by [T09_4_PACKAGE_MEDIA.json](evidence/T09_4_PACKAGE_MEDIA.json).
+[T08_VERIFICATION.json](evidence/T08_VERIFICATION.json) preserves the original
+rehearsals and captures. Do not regenerate accepted assets merely to rebuild a
+submission ZIP. New narration or captures require a new review and hash manifest.
+Distribution is subject to [third-party and narration decisions](../THIRD_PARTY_NOTICES.md).
+
+Video source is in `presentation/t08/video/`; its dependencies are isolated from
+the application. Use `npm.cmd ci` and `npm.cmd run lint` there. Preview with
+`npm.cmd run dev -- --port=3100`. Pass `--port=3100` explicitly to render commands
+as well; the default can occupy the browser-test port 3000. Always choose a new render path.
+The legacy `npm run render` and Zira narration helper target the original output;
+do not run them over accepted assets.
+
+The original storyboard is archived as `docs/t08/VIDEO_PLAN.md`. Editable scene
+timing, JSX and captions remain in the project. The reviewed replacement script
+is [narration-en.json](../presentation/t08/video/narration-en.json); current scene
+lengths and subtitles follow the generated audio and actual ASR word timings. The offline
+[ElevenLabs importer](../presentation/t08/video/scripts/import-elevenlabs.py)
+accepts authorized per-scene audio/alignment responses and creates a separate
+candidate. Use `--timing-format transcript` for the actual MCP/Scribe MP3 and
+word-timing files. It cannot authenticate, generate speech or certify voice rights.
+Run it with `--help` for the required paths. Current narration uses
+`public/audio-elevenlabs` for scenes 01–09 and `public/audio-public` for the revised
+closing scene 10; the legacy helper rejects both directories before writing.
+Original Zira files and private
+provider responses stay outside Git and the reviewer ZIP. A rerender requires
+the actual local capture/audio assets, not just the source checkout.
+
+Deck source is `presentation/t08/deck/slides.json`. With installed PowerPoint,
+run from root, choosing a fresh output:
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File presentation/t08/deck/build.ps1 -CaptureDir artifacts/t08/captures/final/run-1 -OutputDir artifacts/t08/deck/rebuild-1`.
+Use its [package verifier](../presentation/t08/deck/verify_package.py) and inspect
+all rendered slides, editable text, notes and screenshot hashes. Do not replace
+the approved T09.3 PPTX/PDF without a new evidence record.
+
+To reproduce the T09.5 source selection, use its exact commit with the approved local assets.
+
+```powershell
+.venv/Scripts/python.exe scripts/t09_package.py --ref 975495bf901aeb775cad1524f3221e921ff6285a --media-manifest docs/evidence/T09_4_PACKAGE_MEDIA.json --output artifacts/t09/new-review-name
+```
+
+The packager refuses existing outputs, checks source/accepted asset hashes,
+collects source/locks/evidence/approved media and writes a ZIP plus a verification
+sidecar. The media manifest must be committed with the reviewed hashes; it selects
+only the four approved deliverables and rejects linked/escaping replacements.
+It does not publish. The sidecar records exact source commit, inventory,
+CRC verification, size and SHA-256. Keep the prior ZIP until replacement validation.
+No virtual environment, dependencies, database, credentials, private prototype or
+duplicate baseline patch is distributed. Original reports are preserved in one
+historical archive, not dozens of active planning pages.
+
+### Historical documentation
+
+[pre-t09.1.jsonl](archive/pre-t09.1.jsonl) contains all 53 original Markdown files
+from commit `883450550615b5e89bc431c2428c421bf1d057b3`. Each record stores original
+path, commit, Git blob ID, SHA-256 and exact UTF-8 content, including line endings.
+It is historical data, not a current instruction file. Inspect one record without
+loading the whole archive into an agent's context:
+
+```powershell
+.venv/Scripts/python.exe scripts/check_repository_docs.py --history docs/T07_RELEASE_READINESS.md
+```
+
+This writes that original text to stdout. Original Git commits remain accessible
+as well. The documentation checker validates archive hashes and current local
+Markdown links. Historical paths inside archived content and immutable evidence
+are intentionally retained as references to the original revision.
+
+</details>
+
+## Portfolio maintenance
+
+**P01, December 22, 2026, completed after the event.** The portfolio refresh
+started from `975495b`. It uses the Trace identity from the T09.7 brand kit
+and three unchanged Playwright captures from T08 run 1 at `ed23225`. The
+[original manifest](evidence/T08_VERIFICATION.json) records their SHA-256 hashes.
+The [social preview](assets/social-preview.png) uses the same banner artwork.
+Codex assisted the documentation, asset preparation and verification.
+
+The first Windows checkout converted the generated schemas to CRLF, which
+failed the byte comparison. Pinning LF for those two files fixed the check
+without changing either blob. Verification covered a fresh install, 308 backend
+passes (one Windows symlink permission skip), eight web unit tests, type-check,
+production build, 22 browser tests, two executed checkout journeys and real
+stdio parity. The local run summary is `artifacts/p01/verification.json`.

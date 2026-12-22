@@ -1,15 +1,14 @@
-# Public baseline
+# Historical public baseline
 
-The independent planning-only T00 baseline is
-`8fd506fccaa617f0dd47f9db4d455c5e695f044d`, created November 16, 2026.
-The competitive implementation follows on `codex/event-20261120`; main and the
-separate private pre-event prototype/backups are preserved. Private prototype
-code and Git history were not imported. Existing commit dates and history remain
-unchanged.
+The planning-only baseline is commit
+[`8fd506fccaa617f0dd47f9db4d455c5e695f044d`](https://github.com/MiguelAngelAI/flowtrace-ai-dojo-2026/tree/8fd506fccaa617f0dd47f9db4d455c5e695f044d)
+from November 16, 2026. The public `main` branch subsequently incorporated the
+implementation from `codex/event-20261120`. Use the commit above to inspect T00.
 
-[The canonical hackathon record](docs/HACKATHON.md#baseline-and-disclosure) retains
-the pre-event and AI-assisted development disclosure, actual **LATE_CAPTURE**
-timestamp, event window, original inventory and archival provenance.
+Planning and a separate private prototype predated the event. The public project
+does not include that prototype's code or Git history. The [event record](docs/HACKATHON.md#baseline-and-disclosure)
+preserves the actual late capture time, original inventory and AI-assisted
+development disclosure.
 
-The bundled demo requires this root-level marker beside `pyproject.toml`.
-Its presence does not certify eligibility or submission.
+Keep this marker beside `pyproject.toml`. The bundled demo checks for both
+files, and the historical packaging script requires this path.
