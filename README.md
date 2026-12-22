@@ -1,28 +1,49 @@
-# FlowTrace AI
+# ![FlowTrace AI. Trace it. Understand it. Fix it.](docs/assets/flowtrace-banner-1600x640.png)
 
-**Trace it. Understand it. Fix it.**
+**FlowTrace AI** helps you investigate failed API transactions on your own machine.
+Import captured requests and responses, follow a call across services, and compare
+the payload with its OpenAPI contract. The visual workspace and three MCP tools
+share one deterministic Python engine. You can run the entire demo without an AI account.
 
-FlowTrace AI is a local workspace for investigating failed API transactions. Import
-JSON/JSONL observations and supported OpenAPI JSON contracts, select a transaction,
-and inspect the evidence behind its graph and findings. The Python engine keeps
-verified facts, hypotheses and unavailable evidence separate. It needs no LLM or
-external AI account.
+[Run the demo](#quickstart) · [Connect MCP](#mcp) · [Explore the architecture](docs/ARCHITECTURE.md)
 
-The workspace includes operation and transaction catalogs, an interactive graph,
-findings and an evidence inspector. **Understand It** explains the engine's
-observations, expectations, discrepancies and uncertainty at a technical level.
-REST and three MCP tools expose the same revisioned cases and evidence. Intake
-redacts sensitive fields before SQLite persistence; contract checks report their
-supported scope and unavailable evidence.
-This is a single-operator loopback preview, with no production connector,
-arbitrary URL import, repository scanner, automatic patch or public deployment.
+## Why did checkout return 502?
 
-## Install
+In the bundled demo, Orders calls Payments without `currency`. Payments returns
+`422` and Orders returns `502`. Select the required-field finding. **Understand It**
+shows the missing field and links to the rule in the contract.
 
-Tested environment: Windows 11 x64, Python 3.12.6, Node 22.20.0 / npm 10.9.3.
-Run from a fresh source directory; installation needs network access.
+![Four observed events in Orders and Payments. The selected finding links /currency to the required field in the Payments contract.](docs/assets/d01-understand.png)
+
+| Failed checkout (D01) | Corrected checkout (D02) |
+| --- | --- |
+| [![Evidence inspector showing currency in the OpenAPI required list](docs/assets/d01-contract.png)](docs/assets/d01-contract.png) | [![Six observed events across Orders, Payments and Inventory](docs/assets/d02-graph.png)](docs/assets/d02-graph.png) |
+| Inventory requires successful payment. Its step is **not applicable**. | The demo forwards `currency` and runs again. This time the trace includes Inventory. |
+
+The demo harness checks both executions in a synthetic sandbox. The workspace
+only evaluates the evidence you import. A clean schema check cannot establish
+that a production fix works.
+
+## What you can investigate
+
+- Follow confirmed calls and inferred associations in the graph or keyboard-accessible event list. A shared trace ID alone cannot prove which service called another.
+- Compare an observation with a contract rule down to the JSON pointer. Inspect source hashes and see where missing data or conflicting contracts limit the result.
+- Reopen an earlier case revision to review its evidence and contract selections after a new import.
+
+## Quickstart
+
+Use two PowerShell terminals on Windows 11 x64. The tested setup uses Python
+3.12.6, Node.js 22.20.0 and npm 10.9.3. Installation needs network access.
+Keep ports 3000 and 8000 free.
+
+### 1. Install and start the workspace
+
+In **terminal 1**, clone the repository and build the frontend. If you already
+have a checkout, start at the repository root with the `py` command.
 
 ```powershell
+git clone https://github.com/MiguelAngelAI/flowtrace-ai-dojo-2026.git
+Set-Location flowtrace-ai-dojo-2026
 py -3.12 -m venv .venv
 .venv/Scripts/python.exe -m pip download --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r requirements-win-py312.lock --dest artifacts/wheels
 .venv/Scripts/python.exe -m pip install --no-index --find-links artifacts/wheels --require-hashes --only-binary=:all: -r requirements-win-py312.lock
@@ -30,73 +51,77 @@ py -3.12 -m venv .venv
 .venv/Scripts/python.exe -m pip check
 npm.cmd --prefix web ci --no-audit --no-fund
 npm.cmd --prefix web run build
+npm.cmd --prefix web run start
 ```
 
-## Run the dashboard and D01/D02 demo
+Open [the workspace](http://127.0.0.1:3000). Leave terminal 1 running.
 
-In the first terminal, generate a private token and start the bundled execution:
+### 2. Set your local session token
+
+In **terminal 2**, open the same repository folder. Run both lines together.
+They create a random token for this shell and copy it to your clipboard without printing it.
 
 ```powershell
 $env:FLOWTRACE_LOCAL_TOKEN = (.venv/Scripts/python.exe -c 'import secrets; print(secrets.token_urlsafe(32))')
 Set-Clipboard -Value $env:FLOWTRACE_LOCAL_TOKEN
+```
+
+**Before copying anything else**, paste into **Local session token** and select
+**Use token**. The browser holds it in memory until you reload or clear the
+session. Opening a case will authenticate the request. If you missed the paste,
+rerun just the `Set-Clipboard` line in terminal 2.
+
+### 3. Run the two cases
+
+Back in **terminal 2**, launch the demo backend. Copying this command replaces
+the token on your clipboard. Clear clipboard history if enabled.
+
+```powershell
 .venv/Scripts/python.exe -m flowtrace.demo.run --serve
 ```
 
-In a second terminal, run `npm.cmd --prefix web run start`. Open
-`http://127.0.0.1:3000`, paste the token, select **Use token**, then clear the
-clipboard. Open a printed case ID at revision 1 and select its transaction.
-Keep ports 8000 and 3000 free before starting; stop servers with Ctrl+C.
+Wait for `T06 assertions: PASS`. Each run prints fresh D01 and D02 case IDs.
 
-- **D01:** the actual Payments request lacks `currency`. Select the required-field
-  finding, then **Inspect observation** and **Inspect expectation**. Inventory is
-  conditional on payment success, so the engine marks it not applicable.
-- **D02:** the corrected bundled mapping executes again: six observations, five
-  supported relationships and no violations in the supported checks. The separate
-  harness verifies this sandbox integration; imported UI/MCP results remain
-  `not_tested / schema_only`, not proof of a production fix.
+1. Expand **Investigations → Open an existing case**. Paste the D01 **case ID** (the 32 characters after `case`), enter revision `1` and select **Open case**.
+2. Under **Transactions**, select the trace. In **Findings**, choose `REQ_REQUIRED_FIELD`. Use **Inspect observation** and **Inspect expectation** to compare the request with the contract.
+3. Reopen **Investigations** and repeat with D02. Select its trace to see six events and five confirmed relationships.
 
-For persistent user-created cases, run
-`.venv/Scripts/python.exe -m flowtrace.api.app` instead of the temporary demo server.
-Use the same token configuration, then:
+Stop each server with **Ctrl+C**. For a lost token, a port conflict or your own
+evidence, see [the local setup guide](docs/DEVELOPMENT.md#local-sessions-and-saved-cases).
 
-1. Enter a name under **New investigation** and select **Create case**.
-2. Open **Import evidence**, choose files and set each **File type**. For contracts,
-   supply **Service**, **Environment** and **API version**, then import. Earlier
-   revisions remain available; conflicting contracts require an explicit selection.
-3. Select a transaction, follow its graph or keyboard-accessible event list, then
-   inspect a finding's observation and expectation. **Understand It** summarizes
-   the supported conclusions and what the evidence cannot establish.
+## MCP
 
-Imports accept `flowtrace-v1` JSON event arrays or JSONL, OpenAPI 3.0.x/3.1.x
-**JSON**, and the documented workflow/HTTP-example JSON formats. The limit is
-20 files and 10 MiB total per import. Arbitrary log formats, YAML, archives and
-external OpenAPI references are unsupported. See [mapping, schema support and
-limits](docs/ARCHITECTURE.md) before importing your own evidence.
+A Model Context Protocol (MCP) client can inspect the same case and revision
+through the local stdio adapter. Use `load_investigation` to find a transaction,
+`investigate_failure` to retrieve its graph and findings, and `get_evidence` to
+read the cited excerpts. [Configure the client and try a request](docs/DEVELOPMENT.md#mcp).
 
-## Connect MCP
+## Architecture and tests
 
-A compatible stdio client launches the installed interpreter with
-`-m flowtrace.mcp.server`, `FLOWTRACE_BACKEND_URL=http://127.0.0.1:8000` and the
-same private `FLOWTRACE_LOCAL_TOKEN` as the running backend. Use an absolute
-interpreter path and keep credentials out of shared configuration.
+FastAPI redacts imports before storing immutable revisions in SQLite. The
+[Python engine](backend/flowtrace/domain/) reconstructs transactions and evaluates
+contracts and workflows. Both the [Next.js workspace](web/) and the
+[MCP adapter](backend/flowtrace/mcp/) consume the same REST results.
 
-The tools are `load_investigation`, `investigate_failure` and `get_evidence`.
-They forward to the same local REST backend and database. See
-[configuration and examples](docs/DEVELOPMENT.md#mcp). Actual official Python SDK
-calls are tested; compatibility with every desktop client is not claimed.
+After installation, stop the demo and run `.venv/Scripts/python.exe -m pytest -q`
+for backend and real MCP stdio tests. The [verification guide](docs/DEVELOPMENT.md#verification)
+covers schema parity, TypeScript, the production build and Playwright.
+See [demo scenarios](docs/DEMO_SCENARIOS.md) for expected results and negative controls.
 
-## Developer and reviewer guide
+## Limits
 
-- [Development, verification, demos and troubleshooting](docs/DEVELOPMENT.md)
-- [Architecture, data semantics and security boundaries](docs/ARCHITECTURE.md)
-- [Scenario oracles and verification gates](docs/DEMO_SCENARIOS.md)
-- [Hackathon history, evidence, package and submission status](docs/HACKATHON.md)
-- [Third-party notices and unresolved distribution decisions](THIRD_PARTY_NOTICES.md)
+This is a single-user, loopback-only tool. Use sanitized data. Imports accept
+`flowtrace-v1` JSON arrays or JSONL and a [subset of OpenAPI 3.0/3.1 JSON](docs/ARCHITECTURE.md#supported-openapi-body-profile).
+Each import allows up to 20 files and 10 MiB total. There is no live traffic
+collection, external reference fetching, automatic patching or hosted service.
 
-Planning and a separate private prototype predated the event; its code and history
-were not imported. The [hackathon record](docs/HACKATHON.md) documents the late
-baseline capture, AI-assisted development and verification history.
-The intended distribution is proprietary; no open-source license or public reuse
-grant has been added for original FlowTrace AI code. See the third-party notices
-for dependency terms and pending platform decisions. This local checkout does not imply
-publication or submission. Do not expose the loopback application with a public tunnel.
+## Background and licensing
+
+FlowTrace AI began as a Dojo AI Hackathon 2026 project. Planning and a separate
+private prototype predated the event. The event implementation started from a
+[clean baseline](PUBLIC_BASELINE.md) without that prototype's code or history.
+Codex assisted development, tests and presentation. The [event record](docs/HACKATHON.md)
+preserves the timeline, disclosure and [screenshot provenance](docs/evidence/T08_VERIFICATION.json).
+
+The original code is proprietary. No open-source license has been granted.
+See [third-party notices](THIRD_PARTY_NOTICES.md) for dependency and media terms.

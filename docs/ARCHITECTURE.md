@@ -1,10 +1,9 @@
 # Architecture and supported semantics
 
-FlowTrace AI is a deterministic, single-operator investigation workspace. It analyzes
-imported evidence; it does not observe production, execute user-supplied requests,
-inspect arbitrary repositories or prove production fixes. The implemented P0 is
-the maintenance baseline. Deferred P1/P2 plans in the historical archive are not
-implemented requirements.
+FlowTrace AI runs locally for a single operator. The engine analyzes imported
+observations and contracts. Only the bundled demo executes requests against its
+own synthetic services. The workspace has no production connector, repository
+scanner or general request runner.
 
 ## Components and data flow
 
@@ -103,8 +102,8 @@ Captured values distinguish `present` (including JSON null), `not_captured`,
 `absent_on_wire`, `redacted`, `truncated` and `unparseable`. Unavailable
 captures cannot carry an ordinary observed value. Redacted parts conservatively
 make the affected body unavailable to checks; a replacement null is never evidence
-that null was sent. Captured headers/query are retained, but parameter-validation
-semantics are outside P0.
+that null was sent. The engine retains captured headers and query data without validating them
+against OpenAPI parameter definitions.
 
 ## Redaction and source selection
 
@@ -221,7 +220,7 @@ for the whole request, not partial excerpts. The adapter exposes exactly:
 | Tool | Request and scope |
 |---|---|
 | `load_investigation` | Exactly one of case ID or bundle ID; case catalog pagination requires revision; bundle mode disallows revision/catalog/cursor |
-| `investigate_failure` | Case ID, revision, transaction selector and explicit correlation config |
+| `investigate_failure` | Case ID, revision, transaction selector and optional correlation config |
 | `get_evidence` | Case ID, revision and 1–50 evidence IDs |
 
 Each tool accepts a typed `request` object. MCP schema/validation errors are tool
